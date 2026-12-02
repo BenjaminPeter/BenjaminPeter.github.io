@@ -6,7 +6,7 @@
   </div>
   <div class="shell profile-detail">
     {{ with .Params.photo }}
-      <img class="portrait" src="{{ printf "images/teampic/%s" . | relURL }}" alt="">
+      <img class="portrait" src="{{ printf "images/teampic/%s" . | relURL }}" alt=""{{ with $.Params.photo_position }} style="object-position: {{ . }}"{{ end }}>
     {{ end }}
     <article class="prose">
       {{ .Content }}

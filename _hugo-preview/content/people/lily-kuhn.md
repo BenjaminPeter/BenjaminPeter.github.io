@@ -2,6 +2,7 @@
 title: Lily Kuhn
 role: PhD Student · UCLA
 photo: lily-kuhn.jpg
+photo_position: "32% center"
 summary: "Evolutionary human genetics, ancient demography, and archaic introgression in Indigenous Americans."
 weight: 25
 ---

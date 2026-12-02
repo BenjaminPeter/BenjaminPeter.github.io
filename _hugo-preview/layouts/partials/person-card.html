@@ -1,6 +1,6 @@
 <article class="person-card">
   {{ with .Params.photo }}
-    <img class="portrait" src="{{ printf "images/teampic/%s" . | relURL }}" alt="" loading="lazy">
+    <img class="portrait" src="{{ printf "images/teampic/%s" . | relURL }}" alt="" loading="lazy"{{ with $.Params.photo_position }} style="object-position: {{ . }}"{{ end }}>
   {{ end }}
   <div>
     <p class="citation">{{ .Params.role }}</p>
