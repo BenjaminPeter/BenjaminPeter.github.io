@@ -24,6 +24,7 @@ exclude:
   - _pages/publications.md
   - _pages/software.md
   - _pages/allnews.md
+  - _pages/research.md
 
 sass:
   sass_dir: _sass

@@ -188,7 +188,7 @@
   highlight: 2
 
 - title: "Initial Upper Palaeolithic humans in Europe had recent Neanderthal ancestry."
-  authors: "Mateja Hajdinjak, Fabrizio Mafessoni, Laurits Skov, Benjamin Vernot, Alexander Hübner, Qiaomei Fu, Elena Essel, Sarah Nagel, Birgit Nickel, Julia Richter, Oana Teodora Moldovan, Silviu Constantin, Elena Endarova, Nikolay Zahariev, Rosen Spasov, Frido Welker, Geoff M Smith, Virginie Sinet-Mathiot, Lindsey Paskulin, Helen Fewlass, Sahra Talamo, Zeljko Rezek, Svoboda Sirakova, Nikolay Sirakov, Shannon P McPherron, Tsenka Tsanova, Jean-Jacques Hublin, Benjamin M Peter, Matthias Meyer, Pontus Skoglund, Janet Kelso, Svante Pääbo"
+  authors: "Mateja Hajdinjak, Fabrizio Mafessoni, **Laurits Skov**, Benjamin Vernot, Alexander Hübner, Qiaomei Fu, Elena Essel, Sarah Nagel, Birgit Nickel, Julia Richter, Oana Teodora Moldovan, Silviu Constantin, Elena Endarova, Nikolay Zahariev, Rosen Spasov, Frido Welker, Geoff M Smith, Virginie Sinet-Mathiot, Lindsey Paskulin, Helen Fewlass, Sahra Talamo, Zeljko Rezek, Svoboda Sirakova, Nikolay Sirakov, Shannon P McPherron, Tsenka Tsanova, Jean-Jacques Hublin, **Benjamin M Peter**, Matthias Meyer, Pontus Skoglund, Janet Kelso, Svante Pääbo"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -199,7 +199,7 @@
   highlight: 2
 
 - title: "Unearthing Neanderthal population history using nuclear and mitochondrial DNA from cave sediments."
-  authors: "Benjamin Vernot, Elena I Zavala, Asier Gómez-Olivencia, Zenobia Jacobs, Viviane Slon, Fabrizio Mafessoni, Frédéric Romagné, Alice Pearson, Martin Petr, Nohemi Sala, Adrián Pablos, Arantza Aranburu, José María Bermúdez de Castro, Eudald Carbonell, Bo Li, Maciej T Krajcarz, Andrey I Krivoshapkin, Kseniya A Kolobova, Maxim B Kozlikin, Michael V Shunkov, Anatoly P Derevianko, Bence Viola, Steffi Grote, Elena Essel, David López Herráez, Sarah Nagel, Birgit Nickel, Julia Richter, Anna Schmidt, Benjamin Peter, Janet Kelso, Richard G Roberts, Juan-Luis Arsuaga, Matthias Meyer"
+  authors: "Benjamin Vernot, Elena I Zavala, Asier Gómez-Olivencia, Zenobia Jacobs, Viviane Slon, Fabrizio Mafessoni, Frédéric Romagné, Alice Pearson, Martin Petr, Nohemi Sala, Adrián Pablos, Arantza Aranburu, José María Bermúdez de Castro, Eudald Carbonell, Bo Li, Maciej T Krajcarz, Andrey I Krivoshapkin, Kseniya A Kolobova, Maxim B Kozlikin, Michael V Shunkov, Anatoly P Derevianko, Bence Viola, Steffi Grote, Elena Essel, David López Herráez, Sarah Nagel, Birgit Nickel, Julia Richter, Anna Schmidt, **Benjamin Peter**, Janet Kelso, Richard G Roberts, Juan-Luis Arsuaga, Matthias Meyer"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -346,7 +346,7 @@
 
 
 - title: Altitude adaptation in Tibetans caused by introgression of Denisovan-like DNA
-  authors: "Emilia Huerta-Sánchez, Xin Jin, Asan, Zhuoma Bianba, Benjamin M Peter, Nicolas Vinckenbosch, Yu Liang, Xin Yi, Mingze He, Mehmet Somel, Peixiang Ni, Bo Wang, Xiaohua Ou, Huasang, Jiangbai Luosang, Zha Xi Ping Cuo, Kui Li, Guoyi Gao, Ye Yin, Wei Wang, Xiuqing Zhang, Xun Xu, Huanming Yang, Yingrui Li, Jian Wang, Jun Wang, Rasmus Nielsen"
+  authors: "Emilia Huerta-Sánchez, Xin Jin, Asan, Zhuoma Bianba, **Benjamin M Peter**, Nicolas Vinckenbosch, Yu Liang, Xin Yi, Mingze He, Mehmet Somel, Peixiang Ni, Bo Wang, Xiaohua Ou, Huasang, Jiangbai Luosang, Zha Xi Ping Cuo, Kui Li, Guoyi Gao, Ye Yin, Wei Wang, Xiuqing Zhang, Xun Xu, Huanming Yang, Yingrui Li, Jian Wang, Jun Wang, Rasmus Nielsen"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -418,7 +418,7 @@
 
 
 - title: Distinguishing between population bottleneck and population subdivision by a Bayesian model choice procedure.
-  authors: "Benjamin M Peter, Daniel Wegmann, Laurent Excoffier"
+  authors: "**Benjamin M Peter**, Daniel Wegmann, Laurent Excoffier"
   authorsshort: ""
   image: dummy.jpg
   description: ""

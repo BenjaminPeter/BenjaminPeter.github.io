@@ -1,0 +1,4 @@
+<figure class="research-figure">
+  <img src="{{ printf "images/research/%s" (.Get 0) | relURL }}" alt="{{ .Get 1 }}" loading="lazy">
+  <figcaption>{{ .Get 2 }}</figcaption>
+</figure>
