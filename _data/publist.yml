@@ -106,7 +106,7 @@
   news2:
 
 - title: "Assessing human genome-wide variation in the Massim region of Papua New Guinea and implications for the Kula trading tradition." 
-  authors: "Dang Liu, Benjamin M Peter, Wulf Schiefenhövel, Manfred Kayser, Mark Stoneking"
+  authors: "Dang Liu, **Benjamin M Peter**, Wulf Schiefenhövel, Manfred Kayser, Mark Stoneking"
   authorsshort: "*Liu D, **Peter BM**, Schiefenhovel W, Kayser M, Stoneking M"
   image: dummy.jpg
   description: ""
@@ -118,7 +118,7 @@
   highlight: 2
 
 - title: "The evolutionary history of human spindle genes includes back-and-forth gene flow with Neandertals" 
-  authors: "Stéphane Peyrégne, Janet Kelso, Benjamin M Peter, Svante Pääbo"
+  authors: "**Stéphane Peyrégne**, Janet Kelso, **Benjamin M Peter**, Svante Pääbo"
   authorsshort: "Peyrégne S, Kelso J, **Peter BM**, Pääbo S"
   image: dummy.jpg
   description: ""
@@ -154,7 +154,7 @@
   highlight: 1
  
 - title: "Mitonuclear interactions and introgression genomics of macaque monkeys [Macaca] highlight the influence of behaviour on genome evolution"
-  authors: "Ben J Evans, Benjamin M Peter, Don J Melnick, Noviar Andayani, Jatna Supriatna, Jianlong Zhu, Anthony J Tosi"
+  authors: "Ben J Evans, **Benjamin M Peter**, Don J Melnick, Noviar Andayani, Jatna Supriatna, Jianlong Zhu, Anthony J Tosi"
   authorsshort: "Evans BJ, **Peter BM**, Melnick DJ, Andayani N, Supriatna J, Zhu J & Tosi AJ"
   image: dummy.jpg
   description: ""
@@ -166,7 +166,7 @@
  
 
 - title: "Different historical generation intervals in human populations inferred from Neanderthal fragment lengths and mutation signatures"
-  authors: "Moisès Coll Macià, Laurits Skov, Benjamin Marco Peter, Mikkel Heide Schierup"
+  authors: "Moisès Coll Macià, **Laurits Skov**, **Benjamin Marco Peter**, Mikkel Heide Schierup"
   authorsshort: "Coll Macià M, **Skov L, Peter, BM**, Schierup MH"
   image: dummy.jpg
   description: ""
@@ -177,7 +177,7 @@
   highlight: 2
 
 - title: "Genome of a middle Holocene hunter-gatherer from Wallacea."
-  authors: "Selina Carlhoff, Akin Duli, Kathrin Nägele, Muhammad Nur, Laurits Skov, Iwan Sumantri, Adhi Agus Oktaviana, Budianto Hakim, Basran Burhan, Fardi Ali Syahdar, David P McGahan, David Bulbeck, Yinika L Perston, Kim Newman, Andi Muhammad Saiful, Marlon Ririmasse, Stephen Chia, Hasanuddin, Dwia Aries Tina Pulubuhu, Suryatman, Supriadi, Choongwon Jeong, Benjamin M Peter, Kay Prüfer, Adam Powell, Johannes Krause, Cosimo Posth, Adam Brumm"
+  authors: "Selina Carlhoff, Akin Duli, Kathrin Nägele, Muhammad Nur, **Laurits Skov**, Iwan Sumantri, Adhi Agus Oktaviana, Budianto Hakim, Basran Burhan, Fardi Ali Syahdar, David P McGahan, David Bulbeck, Yinika L Perston, Kim Newman, Andi Muhammad Saiful, Marlon Ririmasse, Stephen Chia, Hasanuddin, Dwia Aries Tina Pulubuhu, Suryatman, Supriadi, Choongwon Jeong, **Benjamin M Peter**, Kay Prüfer, Adam Powell, Johannes Krause, Cosimo Posth, Adam Brumm"
   authorsshort: "Carlhoff S, Duli A, Nägele K, Nur M, **Skov L**, Sumantri I, Oktaviana AA, Hakim B, Burhan B, Syahdar FA, McGahan DP, Bulbeck D, Perston YL, Newman K, Saiful AM, Ririmasse M, Chia S, Hasanuddin, Suryatman DATP, Supriaadi, Jeong C, **Peter BM**, Prüfer K, Powell A, Krause J, Posth C, Brumm A"
   image: dummy.jpg
   description: ""
@@ -222,7 +222,7 @@
   highlight: 1
 
 - title: "AuthentiCT: a model of ancient DNA damage to estimate the proportion of present-day DNA contamination."
-  authors: "Stéphane Peyrégne, Benjamin M Peter"
+  authors: "**Stéphane Peyrégne**, **Benjamin M Peter**"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -233,7 +233,7 @@
   highlight: 2
 
 - title: "A high-coverage Neandertal genome from Chagyrskaya Cave"
-  authors: "Fabrizio Mafessoni, Steffi Grote, Cesare de Filippo, Viviane Slon, Kseniya A Kolobova, Bence Viola, Sergey V Markin, Manjusha Chintalapati, Stephane Peyrégne, Laurits Skov, Pontus Skoglund, Andrey I Krivoshapkin, Anatoly P Derevianko, Matthias Meyer, Janet Kelso, Benjamin Peter, Kay Prüfer, Svante Pääbo"
+  authors: "Fabrizio Mafessoni, Steffi Grote, Cesare de Filippo, Viviane Slon, Kseniya A Kolobova, Bence Viola, Sergey V Markin, Manjusha Chintalapati, **Stephane Peyrégne**, **Laurits Skov**, Pontus Skoglund, Andrey I Krivoshapkin, Anatoly P Derevianko, Matthias Meyer, Janet Kelso, **Benjamin Peter**, Kay Prüfer, Svante Pääbo"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -254,7 +254,7 @@
   highlight: 1
 
 - title: "Human local adaptation of the TRPM8 cold receptor along a latitudinal cline"
-  authors: "Felix M Key, Muslihudeen A Abdul-Aziz, Roger Mundry, Benjamin M Peter, Aarthi Sekar, Mauro D'Amato, Megan Y Dennis, Joshua M Schmidt, Aida M Andrés"
+  authors: "Felix M Key, Muslihudeen A Abdul-Aziz, Roger Mundry, **Benjamin M Peter**, Aarthi Sekar, Mauro D'Amato, Megan Y Dennis, Joshua M Schmidt, Aida M Andrés"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -265,7 +265,7 @@
   highlight: 2
 
 - title: "A longitudinal cline characterizes the genetic structure of human populations in the Tibetan plateau."
-  authors: "Choongwon Jeong, Benjamin M Peter, Buddha Basnyat, Maniraj Neupane, Cynthia M Beall, Geoff Childs, Sienna R Craig, John Novembre, Anna Di Rienzo"
+  authors: "Choongwon Jeong, **Benjamin M Peter**, Buddha Basnyat, Maniraj Neupane, Cynthia M Beall, Geoff Childs, Sienna R Craig, John Novembre, Anna Di Rienzo"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -277,7 +277,7 @@
 
 
 - title: "Chimpanzee genomic diversity reveals ancient admixture with bonobos"
-  authors: "Marc de Manuel, Martin Kuhlwilm, Peter Frandsen, Vitor C Sousa, Tariq Desai, Javier Prado-Martinez, Jessica Hernandez-Rodriguez, Isabelle Dupanloup, Oscar Lao, Pille Hallast, Joshua M Schmidt, José María Heredia-Genestar, Andrea Benazzo, Guido Barbujani, Benjamin M Peter, Lukas F K Kuderna, Ferran Casals, Samuel Angedakin, Mimi Arandjelovic, Christophe Boesch, Hjalmar Kühl, Linda Vigilant, Kevin Langergraber, John Novembre, Marta Gut, Ivo Gut, Arcadi Navarro, Frands Carlsen, Aida M Andrés, Hans R Siegismund, Aylwyn Scally, Laurent Excoffier, Chris Tyler-Smith, Sergi Castellano, Yali Xue, Christina Hvilsom, Tomas Marques-Bonet"
+  authors: "Marc de Manuel, Martin Kuhlwilm, Peter Frandsen, Vitor C Sousa, Tariq Desai, Javier Prado-Martinez, Jessica Hernandez-Rodriguez, Isabelle Dupanloup, Oscar Lao, Pille Hallast, Joshua M Schmidt, José María Heredia-Genestar, Andrea Benazzo, Guido Barbujani, **Benjamin M Peter**, Lukas F K Kuderna, Ferran Casals, Samuel Angedakin, Mimi Arandjelovic, Christophe Boesch, Hjalmar Kühl, Linda Vigilant, Kevin Langergraber, John Novembre, Marta Gut, Ivo Gut, Arcadi Navarro, Frands Carlsen, Aida M Andrés, Hans R Siegismund, Aylwyn Scally, Laurent Excoffier, Chris Tyler-Smith, Sergi Castellano, Yali Xue, Christina Hvilsom, Tomas Marques-Bonet"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -288,7 +288,7 @@
   highlight: 2
 
 - title: "Recent advances in the study of fine-scale population structure in humans."
-  authors: "John Novembre, Benjamin M Peter"
+  authors: "John Novembre, **Benjamin M Peter**"
   authorsshort: "Peter BM"
   image: dummy.jpg
   description: ""
@@ -311,7 +311,7 @@
 
 
 - title: "Phylogenomics at the tips: inferring lineages and their demographic history in a tropical lizard, *Carlia amax*"
-  authors: "Sally Potter, Jason G Bragg, Benjamin M Peter, Ke Bi, Craig Moritz"
+  authors: "Sally Potter, Jason G Bragg, **Benjamin M Peter**, Ke Bi, Craig Moritz"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -322,7 +322,7 @@
   highlight: 2
 
 - title: "Estimating the ages of selection signals from different epochs in human history"
-  authors: "Shigeki Nakagome, Gorka Alkorta-Aranburu, Roberto Amato, Bryan Howie, Benjamin M Peter, Richard R Hudson, Anna Di Rienzo"
+  authors: "Shigeki Nakagome, Gorka Alkorta-Aranburu, Roberto Amato, Bryan Howie, **Benjamin M Peter**, Richard R Hudson, Anna Di Rienzo"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -358,7 +358,7 @@
 
 
 - title: Selection on a Variant Associated with Improved Viral Clearance Drives Local Adaptive Pseudogenization of Interferon Lambda 4 (IFNL4).
-  authors: "Felix M Key, Benjamin Peter, Megan Y Dennis, Emilia Huerta-Sánchez, Wei Tang, Ludmila Prokunina-Olsson, Rasmus Nielsen, Aida M Andrés"
+  authors: "Felix M Key, **Benjamin Peter**, Megan Y Dennis, Emilia Huerta-Sánchez, Wei Tang, Ludmila Prokunina-Olsson, Rasmus Nielsen, Aida M Andrés"
   authorsshort: "Key FM, **Peter B**, Dennis M, et al."
   image: dummy.jpg
   description: ""
@@ -370,7 +370,7 @@
 
 
 - title: A Selective Sweep on a Deleterious Mutation in CPT1A in Arctic Populations
-  authors: "Florian J Clemente, Alexia Cardona, Charlotte E Inchley, Benjamin M Peter, Guy Jacobs, Luca Pagani, Daniel J Lawson, Tiago Antão, Mário Vicente, Mario Mitt, Michael DeGiorgio, Zuzana Faltyskova, Yali Xue, Qasim Ayub, Michal Szpak, Reedik Mägi, Anders Eriksson, Andrea Manica, Maanasa Raghavan, Morten Rasmussen, Simon Rasmussen, Eske Willerslev, Antonio Vidal-Puig, Chris Tyler-Smith, Richard Villems, Rasmus Nielsen, Mait Metspalu, Boris Malyarchuk, Miroslava Derenko, Toomas Kivisild"
+  authors: "Florian J Clemente, Alexia Cardona, Charlotte E Inchley, **Benjamin M Peter**, Guy Jacobs, Luca Pagani, Daniel J Lawson, Tiago Antão, Mário Vicente, Mario Mitt, Michael DeGiorgio, Zuzana Faltyskova, Yali Xue, Qasim Ayub, Michal Szpak, Reedik Mägi, Anders Eriksson, Andrea Manica, Maanasa Raghavan, Morten Rasmussen, Simon Rasmussen, Eske Willerslev, Antonio Vidal-Puig, Chris Tyler-Smith, Richard Villems, Rasmus Nielsen, Mait Metspalu, Boris Malyarchuk, Miroslava Derenko, Toomas Kivisild"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -382,7 +382,7 @@
 
 
 - title: "Surfing waves of data in San Diego: sophisticated analyses provide a broad view of human genetic diversity."
-  authors: "Mark Reppell, Evan Koch, Benjamin M Peter, John Novembre"
+  authors: "Mark Reppell, Evan Koch, **Benjamin M Peter**, John Novembre"
   authorsshort: "Reppell M, Koch E, **Peter BM**, and Novembre J"
   image: dummy.jpg
   description: ""
@@ -406,7 +406,7 @@
 
 
 - title: "Distinguishing between selective sweeps from standing variation and from a de novo mutation"
-  authors: "Benjamin M Peter, Emilia Huerta-Sanchez, Rasmus Nielsen"
+  authors: "**Benjamin M Peter**, Emilia Huerta-Sanchez, Rasmus Nielsen"
   authorsshort: ""
   image: dummy.jpg
   description: ""
@@ -430,10 +430,7 @@
 
 - title: A high-coverage Neandertal genome from the Altai Mountains reveals population structure among
     Neandertals
-  authors: Diyendo Massilani, Stéphane Peyrégne, Leonardo N M Iasi, Cesare de Filippo, Fabrizio Mafessoni,
-    Alba Bossoms Mesa, Arev P Sümer, Yaniv Swiel, Divyaratan Popli, Shahar Silverman, Michael James Boyle,
-    Maxim B Kozlikin, Michael V Shunkov, Anatoly P Derevianko, Tom Higham, Katerina Douka, Matthias Meyer,
-    Hugo Zeberg, Janet Kelso, Svante Pääbo
+  authors: "Diyendo Massilani, **Stéphane Peyrégne**, **Leonardo N M Iasi**, Cesare de Filippo, Fabrizio Mafessoni, **Alba Bossoms Mesa**, **Arev P Sümer**, Yaniv Swiel, **Divyaratan Popli**, Shahar Silverman, Michael James Boyle, Maxim B Kozlikin, Michael V Shunkov, Anatoly P Derevianko, Tom Higham, Katerina Douka, Matthias Meyer, Hugo Zeberg, Janet Kelso, Svante Pääbo"
   journal: Proceedings of the National Academy of Sciences
   link:
     url: https://doi.org/10.1073/pnas.2534576123
@@ -442,8 +439,7 @@
   year: 2026
 
 - title: Inferring Migration Networks with Time-Lagged F₂ Statistics
-  authors: Giulio Isacchini, Takashi Okada, Clemens Schmid, Divyaratan Popli, Benjamin Peter, Stephan
-    Schiffels, Oskar Hallatschek
+  authors: "Giulio Isacchini, Takashi Okada, Clemens Schmid, **Divyaratan Popli**, **Benjamin Peter**, Stephan Schiffels, Oskar Hallatschek"
   journal: bioRxiv preprint
   link:
     url: https://doi.org/10.64898/2026.03.12.710875
@@ -453,10 +449,7 @@
 
 
 - title: Ancient DNA from the Green Sahara reveals ancestral North African lineage
-  authors: Nada Salem, Marieke S van de Loosdrecht, Arev Pelin Sümer, Stefania Vai, Alexander Hübner,
-    Benjamin Peter, Raffaela A Bianco, Martina Lari, Alessandra Modi, Mohamed Faraj Mohamed Al-Faloos,
-    Mustafa Turjman, Abdeljalil Bouzouggar, Mary Anne Tafuri, Giorgio Manzi, Rocco Rotunno, Kay Prüfer,
-    Harald Ringbauer, David Caramelli, Savino di Lernia, Johannes Krause
+  authors: "Nada Salem, Marieke S van de Loosdrecht, **Arev Pelin Sümer**, Stefania Vai, Alexander Hübner, **Benjamin Peter**, Raffaela A Bianco, Martina Lari, Alessandra Modi, Mohamed Faraj Mohamed Al-Faloos, Mustafa Turjman, Abdeljalil Bouzouggar, Mary Anne Tafuri, Giorgio Manzi, Rocco Rotunno, Kay Prüfer, Harald Ringbauer, David Caramelli, Savino di Lernia, Johannes Krause"
   journal: Nature
   link:
     url: https://doi.org/10.1038/s41586-025-08793-7
@@ -465,8 +458,7 @@
   year: 2025
 
 - title: An early East Asian lineage with unexpectedly low Denisovan ancestry
-  authors: Jiaqi Yang, Leonardo N M Iasi, Qiaomei Fu, Niall P Cooke, Janet Kelso, Stéphane Peyrégne, Benjamin
-    M Peter
+  authors: "**Jiaqi Yang**, **Leonardo N M Iasi**, Qiaomei Fu, Niall P Cooke, Janet Kelso, **Stéphane Peyrégne**, **Benjamin M Peter**"
   journal: 'Current Biology : Cb'
   link:
     url: https://doi.org/10.1016/j.cub.2025.08.051
@@ -475,10 +467,7 @@
   year: 2025
 
 - title: A high-coverage genome from a 200,000-year-old Denisovan
-  authors: Stéphane Peyrégne, Diyendo Massilani, Yaniv Swiel, Michael James Boyle, Leonardo Iasi, Arev
-    Sümer, Alba Bossoms Mesa, Cesare de Filippo, Bence Viola, Elena Essel, Sarah Nagel, Julia Richter,
-    Antje Weihmann, Barbara Schellbach, Hugo Zeberg, Johann Visagie, Maxim Kozlikin, Michael Shunkov,
-    Anatoly Derevianko, Kay Prüfer, Benjamin Peter, Matthias Meyer, Svante Pääbo, Janet Kelso
+  authors: "**Stéphane Peyrégne**, Diyendo Massilani, Yaniv Swiel, Michael James Boyle, **Leonardo Iasi**, **Arev Sümer**, **Alba Bossoms Mesa**, Cesare de Filippo, Bence Viola, Elena Essel, Sarah Nagel, Julia Richter, Antje Weihmann, Barbara Schellbach, Hugo Zeberg, Johann Visagie, Maxim Kozlikin, Michael Shunkov, Anatoly Derevianko, Kay Prüfer, **Benjamin Peter**, Matthias Meyer, Svante Pääbo, Janet Kelso"
   journal: bioRxiv preprint
   link:
     url: https://doi.org/10.1101/2025.10.20.683404
@@ -488,7 +477,7 @@
 
 - title: 'BREADR: An R Package for the Bayesian Estimation of Genetic Relatedness from Low-coverage Genotype
     Data'
-  authors: Adam B. Rohrlach, Jonathan Tuke, Divya Ratan Popli, Wolfgang Haak
+  authors: "Adam B. Rohrlach, Jonathan Tuke, **Divya Ratan Popli**, Wolfgang Haak"
   journal: Journal of Open Source Software
   link:
     url: https://doi.org/10.21105/joss.07916
@@ -497,12 +486,7 @@
   year: 2025
 
 - title: Network of large pedigrees reveals social practices of Avar communities
-  authors: Guido Alberto Gnecchi-Ruscone, Zsófia Rácz, Levente Samu, Tamás Szeniczey, Norbert Faragó,
-    Corina Knipper, Ronny Friedrich, Denisa Zlámalová, Luca Traverso, Salvatore Liccardo, Sandra Wabnitz,
-    Divyaratan Popli, Ke Wang, Rita Radzeviciute, Bence Gulyás, István Koncz, Csilla Balogh, Gabriella
-    M Lezsák, Viktor Mácsai, Magdalena M E Bunbury, Olga Spekker, Petrus le Roux, Anna Szécsényi-Nagy,
-    Balázs Gusztáv Mende, Heidi Colleran, Tamás Hajdu, Patrick Geary, Walter Pohl, Tivadar Vida, Johannes
-    Krause, Zuzana Hofmanová
+  authors: "Guido Alberto Gnecchi-Ruscone, Zsófia Rácz, Levente Samu, Tamás Szeniczey, Norbert Faragó, Corina Knipper, Ronny Friedrich, Denisa Zlámalová, Luca Traverso, Salvatore Liccardo, Sandra Wabnitz, **Divyaratan Popli**, Ke Wang, Rita Radzeviciute, Bence Gulyás, István Koncz, Csilla Balogh, Gabriella M Lezsák, Viktor Mácsai, Magdalena M E Bunbury, Olga Spekker, Petrus le Roux, Anna Szécsényi-Nagy, Balázs Gusztáv Mende, Heidi Colleran, Tamás Hajdu, Patrick Geary, Walter Pohl, Tivadar Vida, Johannes Krause, Zuzana Hofmanová"
   journal: Nature
   link:
     url: https://doi.org/10.1038/s41586-024-07312-4
@@ -511,14 +495,7 @@
   year: 2024
 
 - title: Expanding the stdpopsim species catalog, and lessons learned for realistic genome simulations
-  authors: M Elise Lauterbur, Maria Izabel A Cavassim, Ariella L Gladstein, Graham Gower, Nathaniel S
-    Pope, Georgia Tsambos, Jeffrey Adrion, Saurabh Belsare, Arjun Biddanda, Victoria Caudill, Jean Cury,
-    Ignacio Echevarria, Benjamin C Haller, Ahmed R Hasan, Xin Huang, Leonardo Nicola Martin Iasi, Ekaterina
-    Noskova, Jana Obsteter, Vitor Antonio Correa Pavinato, Alice Pearson, David Peede, Manolo F Perez,
-    Murillo F Rodrigues, Chris C R Smith, Jeffrey P Spence, Anastasia Teterina, Silas Tittes, Per Unneberg,
-    Juan Manuel Vazquez, Ryan K Waples, Anthony Wilder Wohns, Yan Wong, Franz Baumdicker, Reed A Cartwright,
-    Gregor Gorjanc, Ryan N Gutenkunst, Jerome Kelleher, Andrew D Kern, Aaron P Ragsdale, Peter L Ralph,
-    Daniel R Schrider, Ilan Gronau
+  authors: "M Elise Lauterbur, Maria Izabel A Cavassim, Ariella L Gladstein, Graham Gower, Nathaniel S Pope, Georgia Tsambos, Jeffrey Adrion, Saurabh Belsare, Arjun Biddanda, Victoria Caudill, Jean Cury, Ignacio Echevarria, Benjamin C Haller, Ahmed R Hasan, Xin Huang, **Leonardo Nicola Martin Iasi**, Ekaterina Noskova, Jana Obsteter, Vitor Antonio Correa Pavinato, Alice Pearson, David Peede, Manolo F Perez, Murillo F Rodrigues, Chris C R Smith, Jeffrey P Spence, Anastasia Teterina, Silas Tittes, Per Unneberg, Juan Manuel Vazquez, Ryan K Waples, Anthony Wilder Wohns, Yan Wong, Franz Baumdicker, Reed A Cartwright, Gregor Gorjanc, Ryan N Gutenkunst, Jerome Kelleher, Andrew D Kern, Aaron P Ragsdale, Peter L Ralph, Daniel R Schrider, Ilan Gronau"
   journal: eLife
   link:
     url: https://doi.org/10.7554/elife.84874
@@ -528,8 +505,7 @@
 
 - title: Comparison of induced neurons reveals slower structural and functional maturation in humans than
     in apes
-  authors: Maria Schörnig, Xiangchun Ju, Luise Fast, Sebastian Ebert, Anne Weigert, Sabina Kanton, Theresa
-    Schaffer, Nael Nadif Kasri, Barbara Treutlein, Benjamin Marco Peter, Wulf Hevers, Elena Taverna
+  authors: "Maria Schörnig, Xiangchun Ju, Luise Fast, Sebastian Ebert, Anne Weigert, Sabina Kanton, Theresa Schaffer, Nael Nadif Kasri, Barbara Treutlein, **Benjamin Marco Peter**, Wulf Hevers, Elena Taverna"
   journal: eLife
   link:
     url: https://doi.org/10.7554/elife.59323
@@ -539,10 +515,7 @@
 
 - title: A unified model of species abundance, genetic diversity, and functional diversity reveals the
     mechanisms structuring ecological communities
-  authors: Isaac Overcast, Megan Ruffley, James Rosindell, Luke Harmon, Paulo A V Borges, Brent C Emerson,
-    Rampal S Etienne, Rosemary Gillespie, Henrik Krehenwinkel, D Luke Mahler, Francois Massol, Christine
-    E Parent, Jairo Patiño, Ben Peter, Bob Week, Catherine Wagner, Michael J Hickerson, Andrew Rominger,
-    Andrew Rominger
+  authors: "Isaac Overcast, Megan Ruffley, James Rosindell, Luke Harmon, Paulo A V Borges, Brent C Emerson, Rampal S Etienne, Rosemary Gillespie, Henrik Krehenwinkel, D Luke Mahler, Francois Massol, Christine E Parent, Jairo Patiño, **Ben Peter**, Bob Week, Catherine Wagner, Michael J Hickerson, Andrew Rominger, Andrew Rominger"
   journal: Molecular Ecology Resources
   link:
     url: https://doi.org/10.1111/1755-0998.13514
@@ -551,9 +524,7 @@
   year: 2021
 
 - title: The nature of Neanderthal introgression revealed by 27,566 Icelandic genomes
-  authors: Laurits Skov, Moisès Coll Macià, Garðar Sveinbjörnsson, Fabrizio Mafessoni, Elise A Lucotte,
-    Margret S Einarsdóttir, Hakon Jonsson, Bjarni Halldorsson, Daniel F Gudbjartsson, Agnar Helgason,
-    Mikkel Heide Schierup, Kari Stefansson
+  authors: "**Laurits Skov**, Moisès Coll Macià, Garðar Sveinbjörnsson, Fabrizio Mafessoni, Elise A Lucotte, Margret S Einarsdóttir, Hakon Jonsson, Bjarni Halldorsson, Daniel F Gudbjartsson, Agnar Helgason, Mikkel Heide Schierup, Kari Stefansson"
   journal: Nature
   link:
     url: https://doi.org/10.1038/s41586-020-2225-9
