@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }} at UCLA</title>
+  <link rel="stylesheet" href="{{ "preview.css" | relURL }}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="{{ site.Home.RelPermalink }}">Peter Lab <span>UCLA</span></a>
+      {{ $page := . }}
+      <nav aria-label="Main navigation">
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if eq .PageRef "/join" }} class="nav-join"{{ end }}{{ if $page.IsMenuCurrent "main" . }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>Peter Lab</strong><br>
+        <a href="https://www.eeb.ucla.edu/">UCLA Department of Ecology and Evolutionary Biology</a><br>
+        <a href="https://qcb.ucla.edu/">UCLA Institute for Quantitative and Computational Biosciences (QCBio)</a>
+      </div>
+      <a href="mailto:bpeter@ucla.edu">bpeter@ucla.edu</a>
+    </div>
+  </footer>
+</body>
+</html>

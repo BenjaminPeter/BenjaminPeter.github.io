@@ -24,11 +24,14 @@ permalink: /software/
 <div class="col-sm-6 clearfix">
  <div class="well">
   <pubtit>{{ sw.title }}</pubtit>
-  <img src="{{ site.url }}{{ site.baseurl }}/images/pubpic/{{ sw.image }}" class="img-responsive" width="33%" style="float: left" />
+  {% if sw.image %}
+  <img src="{{ site.url }}{{ site.baseurl }}/images/pubpic/{{ sw.image }}" alt="{{ sw.image_alt | escape }}" class="img-responsive" width="33%" style="float: left" />
+  {% endif %}
   <p>{{ sw.authors }}</p>
   <p><strong><a target="_blank" href="{{ sw.link.paper }}">{{ sw.journal }} ({{sw.year}})</a></strong></p>
   <p><em><a target="_blank" href="{{ sw.link.program }}">Source Code ({{sw.language}})</a></em></p>
   <p>{{ sw.description }}</p>
+  {% if sw.image_credit %}<p><small><a href="{{ sw.link.paper }}">{{ sw.image_credit }}</a>{% if sw.image_license %} · <a href="{{ sw.image_license.url }}">{{ sw.image_license.label }}</a>{% endif %}</small></p>{% endif %}
  </div>
 </div>
 

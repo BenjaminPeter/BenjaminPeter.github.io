@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <div class="shell page-intro">
+    <a href="{{ .Parent.RelPermalink }}">Back to Team</a>
+    <h1>{{ .Title }}</h1>
+    <p class="citation">{{ .Params.role }}</p>
+  </div>
+  <div class="shell profile-detail">
+    {{ with .Params.photo }}
+      <img class="portrait" src="{{ printf "images/teampic/%s" . | relURL }}" alt="">
+    {{ end }}
+    <article class="prose">
+      {{ .Content }}
+      {{ with .Params.profile_url }}<p><a href="{{ . }}">Website</a></p>{{ end }}
+      {{ with .Params.email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}
+    </article>
+  </div>
+{{ end }}

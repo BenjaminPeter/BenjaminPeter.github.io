@@ -1,0 +1,94 @@
+{{ define "main" }}
+  {{ $papers := site.Data.publist }}
+  <div class="shell page-intro">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <div class="page-links">
+      <a href="#selected">Selected papers</a>
+      <a href="#bibliography">Full bibliography</a>
+      <a href="https://scholar.google.com/citations?user=AhSCOR4AAAAJ">Google Scholar</a>
+    </div>
+  </div>
+  <section class="shell section annotated" aria-labelledby="selected">
+    <h2 id="selected">Selected papers</h2>
+    {{ range where $papers "highlight" 1 }}
+      {{ $note := index site.Data.paper_notes .title }}
+      {{ $url := .link.url }}
+      {{ $label := cond (eq .link.display "Read preprint") "Read preprint" "Read paper" }}
+      <article class="annotated-paper" id="{{ .title | anchorize }}">
+        <div>
+          <p class="citation">{{ .journal }}{{ with .year }} · {{ . }}{{ end }}</p>
+          <h3>{{ .title }}</h3>
+          <p class="byline">{{ .authors | markdownify }}</p>
+          {{ with default .description $note.summary }}<p class="annotation">{{ . }}</p>{{ end }}
+          {{ with .news1 }}<p>{{ . }}</p>{{ end }}
+          {{ with .news2 }}<p>{{ . }}</p>{{ end }}
+          <div class="page-links">
+            {{ with $url }}<a class="paper-link" href="{{ . }}">{{ $label }}</a>{{ end }}
+            {{ with .link.program }}<a href="{{ . }}">Source code</a>{{ end }}
+          </div>
+          {{ if .image_credit }}
+            <p class="figure-attribution"><a href="{{ default $url .image_source }}">{{ .image_credit }}</a>{{ with .image_license }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}</p>
+          {{ end }}
+          {{ if or $note.related_reading $note.attention }}
+            <div class="paper-coverage">
+              <h4>Coverage and perspectives</h4>
+              <ul>
+                {{ range $note.related_reading }}
+                  <li>
+                    <a href="{{ .url }}">{{ .title }}</a>
+                    <span>{{ .source }} · {{ .type }}</span>
+                  </li>
+                {{ end }}
+                {{ with $note.attention }}
+                  <li><a href="{{ .url }}">More coverage and metrics</a><span>{{ .source }}</span></li>
+                {{ end }}
+              </ul>
+            </div>
+          {{ end }}
+        </div>
+        {{ if .image }}
+          {{ $imageURL := printf "images/pubpic/%s" .image | relURL }}
+          {{ $imageAlt := default (printf "Figure accompanying %s" .title) .image_alt }}
+          <figure>
+            {{ if .image_credit }}
+              <a class="source-figure" href="{{ $imageURL }}" aria-label="View full-size figure for {{ .title }}">
+                <img src="{{ $imageURL }}" alt="{{ $imageAlt }}" loading="lazy">
+              </a>
+            {{ else }}
+              <img src="{{ $imageURL }}" alt="{{ $imageAlt }}" loading="lazy">
+            {{ end }}
+          </figure>
+        {{ end }}
+      </article>
+    {{ end }}
+  </section>
+  <section class="bibliography-band section" aria-labelledby="bibliography">
+    <div class="shell">
+      <h2 id="bibliography">Full bibliography</h2>
+      <div id="publication-filter" class="filter" hidden>
+        <label for="paper-search">Search by title, author, journal, or year</label>
+        <input id="paper-search" type="search" autocomplete="off">
+        <p id="paper-count" role="status"></p>
+      </div>
+      <ul class="bibliography" id="paper-list">
+        {{ range sort $papers "year" "desc" }}
+          {{ $label := cond (eq .link.display "Read preprint") "Read preprint" "Read paper" }}
+          <li>
+            {{ if eq .highlight 1 }}
+              <a class="bibliography-title" href="#{{ .title | anchorize }}">{{ .title }}</a>
+            {{ else }}
+              <strong class="bibliography-title">{{ .title }}</strong>
+            {{ end }}
+            <span>{{ .authors | markdownify }}</span>
+            <span class="citation">
+              {{ .journal }}{{ with .year }} · {{ . }}{{ end }}
+              {{ with .link.url }} · <a href="{{ . }}">{{ $label }}</a>{{ end }}
+            </span>
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+  <script src="{{ "publications.js" | relURL }}" defer></script>
+{{ end }}
