@@ -1,0 +1,49 @@
+baseURL = 'http://localhost:1313/'
+languageCode = 'en-us'
+title = 'Peter Lab'
+disableKinds = ['taxonomy', 'term', 'RSS']
+
+[module]
+  [[module.mounts]]
+    source = '../_data'
+    target = 'data'
+  [[module.mounts]]
+    source = 'data'
+    target = 'data'
+  [[module.mounts]]
+    source = '../images'
+    target = 'static/images'
+  [[module.mounts]]
+    source = '../images/lab_image.jpg'
+    target = 'assets/lab_image.jpg'
+  [[module.mounts]]
+    source = '../class'
+    target = 'static/class'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+
+[[menus.main]]
+  name = 'Home'
+  pageRef = '/'
+  weight = 10
+[[menus.main]]
+  name = 'Team'
+  pageRef = '/people'
+  weight = 15
+[[menus.main]]
+  name = 'Publications'
+  pageRef = '/publications'
+  weight = 20
+[[menus.main]]
+  name = 'Software'
+  pageRef = '/software'
+  weight = 25
+[[menus.main]]
+  name = 'News'
+  pageRef = '/news'
+  weight = 50
+[[menus.main]]
+  name = 'Join the Lab'
+  pageRef = '/join'
+  weight = 60

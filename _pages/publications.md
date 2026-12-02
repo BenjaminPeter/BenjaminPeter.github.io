@@ -25,10 +25,13 @@ For a full list see [Google Scholar](https://scholar.google.com/citations?user=A
 <div class="col-sm-6 clearfix">
  <div class="well">
   <pubtit>{{ publi.title }}</pubtit>
-  <img src="{{ site.url }}{{ site.baseurl }}/images/pubpic/{{ publi.image }}" class="img-responsive" width="33%" style="float: left" />
-  <p>{{ publi.authorsshort }}</p>
+  {% if publi.image %}
+  <img src="{{ site.url }}{{ site.baseurl }}/images/pubpic/{{ publi.image }}" alt="{{ publi.image_alt | escape }}" class="img-responsive" width="33%" style="float: left" />
+  {% endif %}
+  {{ publi.authors | markdownify }}
   <p><strong><a target="_blank" href="{{ publi.link.url }}">{{ publi.journal }} ({{publi.year}})</a></strong></p>
   <p>{{ publi.description }}</p>
+  {% if publi.image_credit %}<p><small><a href="{{ publi.image_source | default: publi.link.url }}">{{ publi.image_credit }}</a>{% if publi.image_license %} · <a href="{{ publi.image_license.url }}">{{ publi.image_license.label }}</a>{% endif %}</small></p>{% endif %}
   <p class="text-danger"><strong> {{ publi.news1 }}</strong></p>
   <p> {{ publi.news2 }}</p>
  </div>
@@ -51,9 +54,10 @@ For a full list see [Google Scholar](https://scholar.google.com/citations?user=A
 
 ## Full List of publications
 
-{% for publi in site.data.publist %}
+{% assign chronological_publications = site.data.publist | sort: "year" | reverse %}
+{% for publi in chronological_publications %}
 
   {{ publi.title }} ({{ publi.year }})<br />
-  <em>{{ publi.authors }} </em><br /><a target="_blank" href="{{ publi.link.url }}">{{ publi.journal }}</a>
+  {{ publi.authors | markdownify | strip_newlines | remove: '<p>' | remove: '</p>' }}<br /><a target="_blank" href="{{ publi.link.url }}">{{ publi.journal }}</a>
 
 {% endfor %}

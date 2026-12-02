@@ -17,6 +17,14 @@ include:
   - .htaccess
   - _pages
 
+# Hugo supplies these routes as static HTML in the publishing branch.
+exclude:
+  - _pages/home.md
+  - _pages/team.md
+  - _pages/publications.md
+  - _pages/software.md
+  - _pages/allnews.md
+
 sass:
   sass_dir: _sass
 
