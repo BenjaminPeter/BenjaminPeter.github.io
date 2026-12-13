@@ -1,0 +1,70 @@
+{
+  "panel_a_r_squared": {
+    "clean": [
+      0.9856370693151403,
+      0.9945142870076432
+    ],
+    "errors": [
+      0.9268684485830834,
+      0.16563801126889638
+    ]
+  },
+  "panel_c": {
+    "single": {
+      "regions_per_estimate": 1,
+      "replicates_per_alpha": 200,
+      "grid_mean_mae": [
+        0.6800057956034927,
+        0.9244519559213633
+      ],
+      "undefined_ratios": [
+        0,
+        0
+      ],
+      "pairwise_lower_mae_grid_points": 6
+    },
+    "pooled": {
+      "regions_per_estimate": 100,
+      "replicates_per_alpha": 24,
+      "grid_mean_mae": [
+        0.020712062619928678,
+        0.018622705961205435
+      ],
+      "undefined_ratios": [
+        0,
+        0
+      ],
+      "pairwise_lower_mae_grid_points": 8
+    }
+  },
+  "panel_b": {
+    "first_negative_expected": 0.075,
+    "first_negative_observed_mean": 0.075,
+    "per_site_rmse": 0.0007628432047177907,
+    "sum_rmse": 0.10494062240521167
+  },
+  "panel_a_seed_sensitivity": {
+    "seeds": [
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "pi_r2_higher_with_errors": 0,
+    "f3_r2_error_range": [
+      0.9018999620929137,
+      0.9868597924224656
+    ],
+    "pi_r2_error_range": [
+      0.0020246991268163283,
+      0.4380206161396634
+    ]
+  }
+}

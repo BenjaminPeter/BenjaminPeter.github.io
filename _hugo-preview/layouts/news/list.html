@@ -1,0 +1,6 @@
+{{ define "main" }}
+  <div class="shell page-intro"><h1>{{ .Title }}</h1></div>
+  <div class="shell prose news-archive">
+    {{ range site.Data.news }}{{ partial "news-entry.html" . }}{{ end }}
+  </div>
+{{ end }}

@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Annotated reproduction of Benjamin M. Peter’s 2016 F-statistics paper.">
+<title>Peter 2016 · Paper and figures</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="annotated-paper/styles.css">
+<link rel="stylesheet" href="lab-controls.css">
+<link rel="stylesheet" href="equations.css">
+<script defer src="study-content.js"></script>
+<script defer src="equation-data.js"></script>
+<script defer src="annotated-paper/reader.js"></script>
+<script defer src="equations.js"></script>
+<script defer src="figure-archives.js"></script>
+<script defer src="exhibit.js"></script>
+<script defer src="template-app.js"></script>
+</head>
+<body>
+<a class="skip" id="skip-workspace" href="#paper-overview">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="https://bpeter.org/" data-lab-page="">Peter Lab <span>UCLA</span></a>
+      <nav aria-label="Main navigation">
+            <a href="https://bpeter.org/" data-lab-page="">Home</a>
+            <a href="https://bpeter.org/people/" data-lab-page="people/">Team</a>
+            <a href="https://bpeter.org/publications/" data-lab-page="publications/">Publications</a>
+            <a href="https://bpeter.org/software/" data-lab-page="software/">Software</a>
+            <a href="https://bpeter.org/ai-teaching/" data-lab-page="ai-teaching/">AI Teaching</a>
+            <details class="nav-dropdown">
+              <summary>Annotated Papers</summary>
+              <ul>
+                <li><a href="https://bpeter.org/reproductions/" data-lab-page="reproductions/">All annotated papers</a></li>
+                  <li><a href="https://bpeter.org/reproductions/peter2010/" data-lab-page="reproductions/peter2010/">Peter et al. 2010</a></li>
+                  <li><a href="https://bpeter.org/reproductions/fstats-peter2016/" data-lab-page="reproductions/fstats-peter2016/" aria-current="page">Peter 2016</a></li>
+                  <li><a href="https://bpeter.org/reproductions/peter2019/" data-lab-page="reproductions/peter2019/">Peter et al. 2019</a></li>
+                  <li><a href="https://bpeter.org/reproductions/iasi2021/" data-lab-page="reproductions/iasi2021/">Iasi et al. 2021</a></li>
+              </ul>
+            </details>
+            <a href="https://bpeter.org/news/" data-lab-page="news/">News</a>
+            <a href="https://bpeter.org/join/" data-lab-page="join/" class="nav-join">Join the Lab</a>
+      </nav>
+    </div>
+  </header>
+<div id="paper-attention" class="paper-attention" hidden>
+  <div class="altmetric-embed" data-badge-type="donut" data-altmetric-id="5114358"></div>
+  <a href="https://www.altmetric.com/details/5114358" target="_blank" rel="noopener">Online attention on Altmetric</a>
+</div>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="study">Genetics · 2016 · 202, 1485–1501</p>
+    <h1>Admixture, Population Structure, and F-Statistics</h1>
+    <p class="study-authors">Benjamin M. Peter</p>
+    <div class="paper-links">
+      <a href="materials/fstat_copyeditor.pdf" target="_blank" rel="noopener">Copyedited manuscript (PDF)</a>
+      <a href="materials/supplementary_material.pdf">Supplement</a>
+      <a href="#paper/build">How this was built</a>
+    </div>
+  </div>
+</header>
+<div class="study-navigation">
+  <nav aria-label="Study views">
+    <a id="paper-tab" href="#paper" aria-current="page">Overview</a>
+    <a id="annotated-tab" href="#article">Paper</a>
+    <a id="equations-tab" href="#equations">Equations</a>
+    <a id="figures-tab" href="#1/explore">Figures</a>
+    <a id="tables-tab" href="#tables">Tables</a>
+    <a id="background-tab" href="#background">Background &amp; references</a>
+  </nav>
+</div>
+<main id="annotated-main" aria-label="Annotated paper" tabindex="-1" hidden>
+    <div class="reader-grid">
+      <nav class="contents" aria-label="Paper contents">
+        <h2>Contents</h2>
+        <ul id="sections"></ul>
+      </nav>
+      <div class="reading">
+        <div class="reading-modes" role="group" aria-label="Reading view">
+          <button id="original-mode" type="button" aria-pressed="true" aria-controls="original-passages">Original text</button>
+          <button id="outline-mode" type="button" aria-pressed="false" aria-controls="passages">Claim outline</button>
+        </div>
+        <div class="search" id="outline-search" hidden>
+          <label for="claim-search">Find a claim</label>
+          <input id="claim-search" type="search" placeholder="Try “coalescence” or “admixture”" autocomplete="off">
+          <div id="search-status" role="status"></div>
+        </div>
+        <p class="reader-edition">Selected passages from the copyedited manuscript. The complete manuscript is linked above. Companion annotations use the author’s voice as editorial paraphrases.</p>
+        <article id="original-passages" aria-label="Original paper text"></article>
+        <article id="passages" aria-label="Claim outline" hidden></article>
+        <footer id="references"></footer>
+      </div>
+      <div id="inspector-column">
+        <aside id="inspector" aria-labelledby="trace-heading">
+          <div class="trace-header">
+            <div class="trace-kicker">
+              <span id="claim-kind"></span>
+              <button id="close-trace" type="button">Close details</button>
+            </div>
+            <h2 id="trace-heading" tabindex="-1"></h2>
+            <div id="claim-source"></div>
+            <nav id="claim-figures" aria-label="Compare figures for this claim" hidden></nav>
+          </div>
+          <div class="trace-tabs" role="group" aria-label="Claim details view">
+            <button id="motivation-tab" type="button" aria-pressed="true" aria-controls="motivation-panel">Motivation</button>
+            <button id="assumptions-tab" type="button" aria-pressed="false" aria-controls="assumptions-panel">Assumptions <span></span></button>
+            <button id="evidence-tab" type="button" aria-pressed="false" aria-controls="evidence-panel">Evidence <span></span></button>
+            <button id="connections-tab" type="button" aria-pressed="false" aria-controls="connections-panel">Connections <span></span></button>
+          </div>
+          <section class="trace-panel" id="motivation-panel" aria-label="Claim motivation">
+            <div class="motivation-copy">
+              <p id="claim-motivation"></p>
+              <p class="evidence-meta">Editorial paraphrase in the author’s voice</p>
+            </div>
+          </section>
+          <section class="trace-panel" id="assumptions-panel" aria-label="Claim assumptions" hidden>
+            <div id="assumptions-list"></div>
+            <details class="note-form">
+              <summary>Add a reader assumption</summary>
+              <form id="note-form">
+                <p>Reader assumptions are saved in this browser for this claim.</p>
+                <label for="note-statement">Assumption</label>
+                <input id="note-statement" name="statement" maxlength="200" required>
+                <label for="note-relevance">Why it matters</label>
+                <textarea id="note-relevance" name="relevance" maxlength="1000" rows="3" required></textarea>
+                <button type="submit">Save assumption</button>
+              </form>
+            </details>
+            <p id="note-status" role="status"></p>
+          </section>
+          <section class="trace-panel" id="evidence-panel" aria-label="Claim evidence" hidden></section>
+          <section class="trace-panel" id="connections-panel" aria-label="Connections to other claims" hidden></section>
+        </aside>
+      </div>
+    </div>
+  <noscript><p>Enable JavaScript to read the annotations or open the original paper above.</p></noscript>
+</main>
+<div class="workspace" id="paper-workspace">
+  <aside class="sidebar overview-sidebar">
+    <div class="sidebar-title"><h2>In this paper</h2></div>
+    <nav id="topic-index" aria-label="Paper overview pages"></nav>
+  </aside>
+  <main id="paper-overview" aria-labelledby="overview-title" tabindex="-1">
+    <header class="overview-intro">
+      <h2 id="overview-title">Paper overview</h2>
+    </header>
+    <article id="topic"></article>
+    <template id="build-overview">
+      <section class="build-notes">
+        <h3>How this was built</h3>
+        <p><strong>November 29, 2026 verification.</strong> Reran the Figure 5 audit, the additional error-sensitivity simulations, the model checks, and the schematic renderer. All eight numerical outputs match the saved results. The audit reused the main and pooled Figure 5 simulation banks. <a href="materials/replication-record.md">Reproduction record</a>.</p>
+        <p>The editor uses my first-person voice for explanations and annotations. These are editorial paraphrases prepared with AI assistance. Text labeled Original is transcribed from the copyedited manuscript.</p>
+        <ol class="build-steps">
+          <li><h4>Recover the paper and figures</h4><p>The manuscript archive supplies the prose, original artwork, and supporting figures.</p><a href="materials/fstat_copyeditor.pdf">Copyedited manuscript</a></li>
+          <li><h4>Recreate the analyses</h4><p>The Figure 5 rerun uses verified Hudson-compatible msprime simulations. The remaining figures use independent analytical or schematic renderings. The exact error pipeline in Figure 5A and the original pooling in Figure 5C were unavailable.</p><a href="materials/replication-record.md">Reproduction record and commands</a></li>
+          <li><h4>Trace each equation</h4><p>I start with the displayed definition or modeling assumption, then link the identities that enter the next step. The guide calls out instances where a printed expression and its derivation differ.</p><a href="#equations">Equation guide</a></li>
+          <li><h4>Package the companion</h4><p>This edition uses the Peter et al. 2010 reader and figure template, with the simulation inputs, model outputs, and pinned dependencies in the workflow.</p><a href="materials/workflow.zip" data-workflow download>Download workflow (ZIP)</a></li>
+        </ol>
+      </section>
+    </template>
+  </main>
+</div>
+<div class="workspace" id="equation-workspace" hidden>
+  <aside class="sidebar overview-sidebar">
+    <div class="sidebar-title"><h2>Equation index</h2></div>
+    <label class="sr-only" for="equation-search">Find an equation or symbol</label>
+    <input id="equation-search" type="search" placeholder="Find equation or symbol">
+    <nav id="equation-index" aria-label="Equations"></nav>
+  </aside>
+  <main id="equation-main" tabindex="-1" aria-labelledby="equation-title">
+    <h2 id="equation-title" class="background-title">Equations</h2>
+    <p class="equation-intro">I explain each result in the order I use it. Find definitions in the Symbols panel and follow preceding equations to see where a substitution starts.</p>
+    <div class="equation-layout">
+      <article id="equation-detail"></article>
+      <aside class="equation-symbols" aria-labelledby="symbols-title">
+        <h3 id="symbols-title">Symbols in this equation</h3>
+        <dl id="equation-symbols"></dl>
+      </aside>
+    </div>
+<details id="audit">
+  <summary>Manuscript discrepancies and reconstruction choices</summary>
+  <div id="audit-items"></div>
+  <p class="source">Benjamin M. Peter, <i>Genetics</i> 202(4), 1485–1501 (2016). <a href="https://doi.org/10.1534/genetics.115.183913">Published article</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4905545/">Full text and supplement</a></p>
+</details>
+  </main>
+</div>
+<div class="workspace" id="tables-workspace" hidden>
+  <aside class="sidebar overview-sidebar">
+    <div class="sidebar-title"><h2>Table index</h2></div>
+    <nav id="tables-index" aria-label="Tables in the paper and companion"></nav>
+  </aside>
+  <main id="tables-main" tabindex="-1" aria-labelledby="tables-title">
+    <h2 id="tables-title" class="background-title">Tables</h2>
+    <article id="table-detail"></article>
+  </main>
+</div>
+<div class="workspace" id="background-workspace" hidden>
+  <aside class="sidebar overview-sidebar">
+    <div class="sidebar-title"><h2>Reading guide</h2></div>
+    <nav id="background-index" aria-label="Background topics"></nav>
+  </aside>
+  <main id="background-main" tabindex="-1" aria-label="Background and concepts"></main>
+</div>
+<div class="workspace" id="figure-workspace" hidden>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-title"><h2>Figure index</h2><span>10 figures</span></div>
+      <label class="sr-only" for="figure-search">Filter figures</label>
+      <input id="figure-search" type="search" placeholder="Filter figures…" autocomplete="off">
+    </div>
+    <nav id="figure-index" aria-label="Figures"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div class="figure-top">
+      <div class="figure-kicker"><strong id="figure-number"></strong><span id="figure-kind"></span></div>
+      <div class="paging">
+        <button id="previous" aria-label="Previous figure" title="Previous figure">‹</button>
+        <button id="next" aria-label="Next figure" title="Next figure">›</button>
+      </div>
+      <h2 id="figure-title"></h2>
+      <p id="figure-summary"></p>
+      <p id="return-to-claim" hidden></p>
+      <details id="figure-claims" hidden>
+        <summary id="figure-claims-heading">Linked claims</summary>
+        <ul id="figure-claims-list"></ul>
+      </details>
+      <nav id="related-topics" aria-label="Related points in the paper"></nav>
+    </div>
+    <div class="sections" aria-label="Figure views">
+      <button class="section" data-section="compare" aria-pressed="true">Compare figures</button>
+      <button class="section" data-section="explore" aria-pressed="false">Interactive plot</button>
+      <button class="section" data-section="methods" aria-pressed="false">How it was made</button>
+    </div>
+    <section id="compare" aria-label="Compare figures">
+      <div class="comparison-tools">
+        <span>Published and reproduced artwork</span>
+        <div class="segment" aria-label="Comparison layout">
+          <button id="side" aria-pressed="true">Side by side</button>
+          <button id="stack" aria-pressed="false">Stacked</button>
+        </div>
+      </div>
+      <div class="comparison" id="comparison">
+        <article class="plate">
+          <header><div><span class="marker published"></span><h3>Published</h3></div><a id="original-pdf" target="_blank" rel="noopener">Open PDF</a></header>
+          <figure class="figure-plate">
+            <div class="figure-image"><img id="original-image" alt=""></div>
+            <figcaption id="original-legend">
+              <strong>Published legend</strong>
+              <p id="original-legend-text"></p>
+              <p id="original-legend-note" class="legend-note" hidden></p>
+            </figcaption>
+          </figure>
+          <footer><span id="original-source"></span></footer>
+        </article>
+        <article class="plate">
+          <header><div><span class="marker replicate"></span><h3>Reproduction</h3></div><a id="replica-pdf" target="_blank" rel="noopener">Open image</a></header>
+          <figure class="figure-plate">
+            <div class="figure-image"><img id="replica-image" alt=""></div>
+            <figcaption id="replica-legend">
+              <strong>Reproduction legend</strong>
+              <p id="replica-legend-text"></p>
+            </figcaption>
+          </figure>
+          <footer><span>Independent reconstruction</span></footer>
+        </article>
+      </div>
+      <aside class="note"><div><h3>What changed</h3><p id="difference"></p></div><button id="details-link">View methods</button></aside>
+    </section>
+    <section id="explore" aria-label="Interactive replicate plot" hidden>
+      <div class="plot-intro"><h3>Explore the reproduced data</h3><p id="plot-description"></p></div>
+<div id="figure-labs">
+<section id="statistics">
+  <p class="eyebrow">TABLE 1 · FIGURE 3</p>
+  <h2>From frequencies to drift</h2>
+  <p>Each F-statistic is an average of a product of allele-frequency differences. Move the sliders to evaluate the contribution of one locus and check that the direct and distance-based formulas agree.</p>
+  <div class="lab">
+    <div id="frequencies" class="controls grid"></div>
+    <div class="table-wrap"><table><thead><tr><th>Statistic</th><th>Direct expression</th><th>From F₂ distances</th></tr></thead><tbody id="frequency-results"></tbody></table></div>
+    <details><summary>Finite-sample correction and pairwise differences</summary><p>For n sampled chromosomes, c(p, n) = p(1 − p)/(n − 1) estimates the sampling variance of the frequency. Subtract c for each population repeated in the product. For distinct populations, F₄ needs no correction. With π(a,b) = a + b − 2ab and π(a,a) estimated using distinct chromosomes, the corrected F₂ is π(A,B) − [π(A,A) + π(B,B)]/2.</p>
+    <label class="field">Chromosomes per population <input id="sample-size" type="number" min="2" max="100000" value="20"></label><p id="sample-result" class="result"></p></details>
+  </div>
+  <div class="lab">
+    <h3>Drift in one population</h3>
+    <p>Under neutral drift with ancestral frequency p₀, E[pₜ | p₀] = p₀. Expanding the square gives F₂ = Var(pₜ | p₀). With H = 2p(1 − p) and coalescence during the interval having probability f, E[Hₜ] = (1 − f)H₀ and F₂ = (H₀ − E[Hₜ])/2 = fH₀/2.</p>
+    <div class="controls grid" id="drift-controls"></div><p class="result" id="drift-result"></p>
+  </div>
+</section>
+<section id="paths">
+  <p class="eyebrow">FIGURES 1, 2, 4 · FIGURES S1–S3</p>
+  <h2>Follow the paths</h2>
+  <p>On a population tree, drift contributions come from edges shared by two paths. An admixture edge replaces a single ancestral path with a weighted choice. Follow the signed contribution of each edge, then switch to the genealogy of four sampled chromosomes.</p>
+  <div class="lab">
+    <div class="switch" aria-label="Path interpretation">
+      <button data-path="tree" aria-pressed="true">Population tree</button><button data-path="graph" aria-pressed="false">Admixture graph</button><button data-path="gene" aria-pressed="false">Gene genealogy</button>
+    </div>
+    <div class="controls grid">
+      <label class="field">Statistic <select id="path-stat"></select></label>
+      <label class="field" id="topology-label" hidden>Quartet split <select id="path-topology"><option value="0">AB | CD</option><option value="1">AC | BD</option><option value="2">AD | BC</option></select></label>
+    </div>
+    <div class="controls grid" id="path-controls"></div>
+    <div class="path-display"><canvas id="path-chart" role="img" aria-label="Selected topology with the shared path highlighted"></canvas><div><p class="result" id="path-result"></p><p id="path-explanation"></p></div></div>
+    <div class="table-wrap"><table><thead id="path-head"></thead><tbody id="path-table"></tbody></table></div>
+    <details><summary>Expand the covariance and tree-path derivation</summary>
+      <p>Express each population frequency as its ancestral value plus the sum of drift increments on the ancestral edges, weighted by ancestry. Subtracting frequencies cancels their common ancestral value. Multiplying two differences gives coefficients on every pair of edges. Conditional mean zero of later increments removes cross-edge terms in expectation, leaving each signed coefficient product times the edge’s drift variance. This same expansion gives F₃(X;A,B) = Var(pₓ) + Cov(pₐ,pᵦ) − Cov(pₓ,pₐ) − Cov(pₓ,pᵦ) when the differences have mean zero.</p>
+      <p>For F₂ between two isolated descendants, conditional independence given the ancestral frequency removes the cross term. The two terminal variances add. Dividing the coalescence-time F₂ by θTᴬᴮ yields the corresponding Fₛₜ expression when T within is the average of the two expected within-population times.</p>
+    </details>
+    <details><summary>Derive the contribution from coalescence times</summary>
+      <p>Substitute πᵢⱼ = θ E[Tᵢⱼ] into the pairwise-difference estimator. This gives F₂(A,B) = θ(Tᴬᴮ − (Tᴬᴬ + Tᴮᴮ)/2), using T for expected coalescence time. Substitution in the F₂ identities yields F₃ = θ/2(Tˣᴬ + Tˣᴮ − Tᴬᴮ − Tˣˣ) and F₄ = θ/2(Tᴬᴰ + Tᴮᶜ − Tᴬᶜ − Tᴮᴰ). Each sampled tip occurs equally often with both signs, so all terminal edges cancel in these gene-tree contrasts.</p>
+    </details>
+  </div>
+</section>
+<section id="applications">
+  <p class="eyebrow">FIGURE 6 · EQUATIONS 20–31</p>
+  <h2>Test a tree. Estimate a mixture.</h2>
+  <p>For a quartet, an additive tree has two equal largest pair sums. The corresponding F₄ test contrast vanishes, while a cross-pair contrast measures the internal edge. Change the distances to see where the criterion fails.</p>
+  <div class="lab">
+    <div class="controls grid" id="quartet-controls"></div>
+    <p class="result" id="quartet-result"></p>
+    <details><summary>Derive the four-point test</summary><p>On AB|CD, all three sums contain the same terminal lengths. The AC + BD and AD + BC sums each contain twice the interior edge, while AB + CD omits it. Half the difference of the two largest sums measures the departure from the four-point condition.</p></details>
+  </div>
+  <div class="lab">
+    <h3>Admixture proportion</h3>
+    <p>Set the expected contrast for two sources and a target receiving fraction α from source 2. The reference contrast of the mixture is linear in α. With a contemporaneous true outgroup, its expected coalescence times cancel and the ratio reduces to one using pairwise differences.</p>
+    <div class="controls grid" id="ratio-controls"></div>
+    <p id="ratio-result" class="result"></p>
+  </div>
+  <div class="lab">
+    <h3>ABBA–BABA and the D-statistic</h3>
+    <p>On a tree with a valid outgroup, the discordant site patterns have equal expected counts. Under the order A, B, C, outgroup, ABBA and BABA make opposite contributions to F₄. D divides their count difference by their sum.</p>
+    <div class="controls grid" id="abba-controls"></div><p id="abba-result" class="result"></p>
+  </div>
+  <div class="lab">
+    <h3>Rank and shared drift</h3>
+    <p>For two disjoint sets of contrasts, each shared edge adds an outer product of signed path coefficients. This example builds a 2 × 2 matrix from one shared edge and a second independent edge of adjustable length. The rank is computed on the expectation matrix.</p>
+    <div class="controls grid" id="rank-controls"></div><p id="rank-result" class="result"></p>
+  </div>
+</section>
+<section id="structure">
+  <p class="eyebrow">FIGURE 7 · METHODS</p>
+  <h2>When populations depart from a tree</h2>
+  <p>Recompute the model expectations using pairwise coalescence times. For migration models, the program constructs and solves the first-meeting equations for all pairs of distinct demes. For pooled samples it averages over deme assignments.</p>
+  <div class="lab">
+    <label class="field">Demographic model <select id="model"></select></label>
+    <label class="field" id="meeting-label" hidden>Lineage-pair model <select id="meeting"><option value="first">First meeting + common coalescence time</option><option value="full">Full structured coalescent</option></select></label>
+    <div class="controls grid" id="model-controls"></div>
+    <p id="model-result" class="result"></p><p id="model-explanation"></p>
+    <div class="table-wrap"><table><thead><tr><th>Expected time</th><th>P₁</th><th>Pₓ</th><th>P₂</th><th>P₃</th></tr></thead><tbody id="model-table"></tbody></table></div>
+    <details><summary>Build the migration equations</summary><p>With a and b denoting two deme locations, the mean first-meeting time v(a,b) is zero on the diagonal. For every distinct pair, solve Σ rate × [v(a,b) − v(next pair)] = 1, with either lineage allowed to move. For the island graphs, every deme has the same expected coalescence time after meeting. A finite line has endpoints and interior demes with different expected times. The first-meeting calculation uses the paper’s common-lag simplification. The full coalescent instead includes same-deme states that can either coalesce or migrate.</p></details>
+  </div>
+</section>
+<section id="simulation">
+  <p class="eyebrow">FIGURE 5 · ALL THREE PANELS</p>
+  <h2>Rerun the simulation analyses</h2>
+  <p>Regenerate the plots and estimates from individual, seeded coalescent replicates. The archived run uses Hudson’s published model commands through msprime. Generate fresh replicates with the local server.</p>
+  <div class="lab">
+    <label class="field" id="archive-label">Archived simulation <select id="archive"><option value="single">Published demographic commands · one region per replicate</option><option value="pooled">Sensitivity run · 100 pooled regions in C</option></select></label>
+    <div class="switch" aria-label="Figure 5 panel"><button data-panel="a" aria-pressed="true">A · Outgroup F₃</button><button data-panel="b" aria-pressed="false">B · Admixture F₃</button><button data-panel="c" aria-pressed="false">C · Admixture ratios</button></div>
+    <p id="sim-description"></p>
+    <div class="controls grid" id="sim-controls"></div>
+    <p id="dataset" class="dataset"></p>
+    <div id="legend" class="legend"></div>
+    <div class="plot"><canvas id="simulation-chart" role="img" aria-label="Recomputed Figure 5 panel. Plot values are available in the table below."></canvas></div>
+    <p class="result" id="sim-result" aria-live="polite">Loading simulation replicates…</p>
+    <div class="actions"><button id="download" disabled>Download plotted CSV</button><button id="reset" disabled>Reset panel</button></div>
+    <details><summary>Exact values and simulator command</summary><pre id="sim-command"></pre><div class="table-wrap"><table id="sim-table"></table></div></details>
+  </div>
+  <details class="runner"><summary>Generate a new coalescent dataset</summary>
+    <form id="run-form" class="controls grid">
+      <label class="field">Seed <input name="seed" type="number" value="2016" min="0" max="4294967295" required></label>
+      <label class="field">Replicates in A <input name="a" type="number" value="100" min="1" max="1000" required></label>
+      <label class="field">Replicates per α in B and C <input name="bc" type="number" value="200" min="1" max="1000" required></label>
+      <label class="field">Regions pooled per C replicate <input name="regions" type="number" value="1" min="1" max="100" required></label>
+      <label class="field">Maximum error probability <input name="error" type="number" value="0.05" min="0" max="1" step="0.001" required></label>
+      <button type="submit" id="run-button">Run simulations locally</button>
+      <label class="field">Load a generated JSON file <input id="load-data" type="file" accept=".json,application/json"></label>
+    </form>
+    <p id="run-status" aria-live="polite">Fresh simulation runs require the local Python server. You can load its JSON output into either version of this site.</p>
+  </details>
+</section>
+
+
+</div>
+    </section>
+    <section id="methods" aria-label="Reproduction methods" hidden>
+      <div class="method-panel">
+        <h3>Published setup</h3><p id="published-method"></p>
+        <h3>Reproduction method</h3><p id="method-text"></p>
+        <h3>Inputs and outputs</h3><div class="resources" id="resources"></div>
+        <h3>Run locally</h3>
+        <p>From the bundled <code>interactive</code> folder, use Python 3.12 and install <code>requirements-reproduction.txt</code>. The commands below distinguish rendering from fresh simulation.</p>
+        <div class="code-block"><button id="copy-command">Copy command</button><pre><code id="command"></code></pre></div>
+        <h3>Source code</h3>
+        <div id="source-sections"></div>
+        <p id="copy-status" class="sr-only" role="status"></p>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="site-footer"><span>Peter (2016)</span><a href="materials/replication-record.md">Reproduction notes</a><a href="companion.zip" id="companion-download">Offline companion (ZIP)</a><a href="materials/workflow.zip" data-workflow download>Download workflow (ZIP)</a></footer>
+</body>
+</html>

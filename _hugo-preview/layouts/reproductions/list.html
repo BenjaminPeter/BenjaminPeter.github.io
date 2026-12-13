@@ -1,0 +1,35 @@
+{{ define "main" }}
+  <div class="shell page-intro">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </div>
+  <section class="section bibliography-band" aria-labelledby="companions">
+    <div class="shell">
+      <h2 id="companions">Interactive companions</h2>
+      {{ with .Params.sites }}
+        <ul class="bibliography">
+          {{ range . }}
+            {{ $title := .title }}
+            {{ $directory := printf "reproductions/%s/" .slug }}
+            <li>
+              {{ with .label }}<span class="citation">{{ . }}</span>{{ end }}
+              <h3><a href="{{ $directory | relURL }}">{{ $title }}</a></h3>
+              {{ with .summary }}<p>{{ . }}</p>{{ end }}
+              <div class="page-links">
+                <a href="{{ printf "%sworkflow.zip" $directory | relURL }}" download aria-label="Download workflow for {{ $title }} (ZIP)">Download workflow (ZIP)</a>
+                {{ with .paper_url }}<a href="{{ . }}" aria-label="Read the original paper for {{ $title }}">Read the original paper</a>{{ end }}
+              </div>
+            </li>
+          {{ end }}
+        </ul>
+      {{ else }}
+        <ul class="bibliography">
+          <li>
+            <h3>First paper coming soon</h3>
+            <p>Each paper will have a link to its interactive companion and a downloadable workflow.</p>
+          </li>
+        </ul>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}

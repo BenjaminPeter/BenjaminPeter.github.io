@@ -1,0 +1,8 @@
+{{- $url := printf "https://doi.org/%s" (.Get 0) -}}
+{{- with where site.Data.publist "link.url" $url -}}
+  {{- $paper := index . 0 -}}
+  <a class="research-paper-title" href="{{ $paper.link.url }}">{{ strings.TrimSuffix "." $paper.title }}</a>
+  <span class="research-paper-citation">{{ $paper.authors | markdownify }} · {{ $paper.journal }} ({{ $paper.year }})</span>
+{{- else -}}
+  {{- errorf "Research citation %s is missing from publist.yml at %s" $url .Position -}}
+{{- end -}}

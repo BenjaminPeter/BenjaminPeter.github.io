@@ -1,0 +1,1112 @@
+% Template for PLoS
+% Version 3.1 February 2015
+%
+% To compile to eps, run:
+% latex plos.template
+% bibtex plos.template
+% latex plos.template
+% latex plos.template
+% dvieps plos.template
+%
+% % % % % % % % % % % % % % % % % % % % % %
+%
+% -- IMPORTANT NOTE
+%
+% This template contains comments intended 
+% to minimize problems and delays during our production 
+% process. Please follow the template instructions
+% whenever possible.
+%
+% % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Once your paper is accepted for publication, 
+% PLEASE REMOVE ALL TRACKED CHANGES in this file and leave only
+% the final text of your manuscript.
+%
+% There are no restrictions on package use within the LaTeX files except that 
+% no packages listed in the template may be deleted.
+%
+% Please do not include colors or graphics in the text.
+%
+% Please do not create a heading level below \subsection. For 3rd level headings, use \paragraph{}.
+%
+% % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- FIGURES AND TABLES
+%
+% Please include figures/figure captions directly after the paragraph where they are first cited in the text.
+%
+% DO NOT INCLUDE GRAPHICS IN YOUR MANUSCRIPT
+% - Figures should be uploaded separately from your manuscript file. 
+% - Figures generated using LaTeX should be extracted and removed from the PDF before submission. 
+% - Figures containing multiple panels/subfigures must be combined into one image file before submission.
+% For figure citations, please use "Fig." instead of "Figure".
+% See http://www.plosone.org/static/figureGuidelines for PLOS figure guidelines.
+%
+% Tables should be cell-based and may not contain:
+% - tabs/spacing/line breaks within cells to alter layout or alignment
+% - vertically-merged cells (no tabular environments within tabular environments, do not use \multirow)
+% - colors, shading, or graphic objects
+% See http://www.plosone.org/static/figureGuidelines#figures for figure guidelines.
+%
+% For figures that exceed the width of the text column, use the adjustwidth environment as illustrated in the example figure in text below.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+%
+% -- EQUATIONS, MATH SYMBOLS, SUBSCRIPTS, AND SUPERSCRIPTS
+%
+% IMPORTANT
+% Below are a few tips to help format your equations and other special characters according to our specifications. For more tips to help reduce the possibility of formatting errors during conversion, please see our LaTeX guidelines at http://www.plosone.org/static/latexGuidelines
+%
+% Please be sure to include all portions of an equation in the math environment.
+%
+% Do not include text that is not math in the math environment. For example, CO2 will be CO\textsubscript{2}.
+%
+% Please add line breaks to long display equations when possible in order to fit size of the column. 
+%
+% For inline equations, please do not include punctuation (commas, etc) within the math environment unless this is part of the equation.
+%
+% % % % % % % % % % % % % % % % % % % % % % % % 
+%
+% Please contact latex@plos.org with any questions.
+%
+% % % % % % % % % % % % % % % % % % % % % % % %
+
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.85in,left=2.75in,footskip=0.75in]{geometry}
+
+% Use adjustwidth environment to exceed column width (see example figure in text)
+\usepackage{changepage}
+
+% Use Unicode characters when possible
+\usepackage[utf8]{inputenc}
+
+% textcomp package and marvosym package for additional characters
+\usepackage{textcomp,marvosym}
+
+% fixltx2e package for \textsubscript
+\usepackage{fixltx2e}
+
+% amsmath and amssymb packages, useful for mathematical formulas and symbols
+\usepackage{amsmath,amssymb}
+
+% cite package, to clean up citations in the main text. Do not remove.
+
+% Use nameref to cite supporting information files (see Supporting Information section for more info)
+\usepackage{nameref,hyperref}
+
+% line numbers
+\usepackage[right]{lineno}
+
+% ligatures disabled
+\usepackage{microtype}
+\DisableLigatures[f]{encoding = *, family = * }
+
+% rotating package for sideways figures
+\usepackage{rotating}
+
+% Remove comment for double spacing
+%\usepackage{setspace} 
+%\doublespacing
+
+% Text layout
+\raggedright
+\setlength{\parindent}{0.5cm}
+\textwidth 5.25in 
+\textheight 8.75in
+
+% Bold the 'Figure #' in the caption and separate it from the title/caption with a period
+% Captions will be left justified
+\usepackage[aboveskip=1pt,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=off]{caption}
+
+% Use the PLoS provided BiBTeX style
+\bibliographystyle{plos2015}
+%\bibliographystyle{evo3}
+\usepackage{cite}
+%\usepackage{natbib}
+
+% Remove brackets from numbering in List of References
+\makeatletter
+\renewcommand{\@biblabel}[1]{\quad#1.}
+\makeatother
+
+
+% Leave date blank
+\date{}
+
+% Header and Footer with logo
+\usepackage{lastpage,fancyhdr,graphicx}
+\usepackage{epstopdf}
+\pagestyle{myheadings}
+\pagestyle{fancy}
+\fancyhf{}
+%\lhead{\includegraphics[width=2.0in]{PLOS-submission.eps}}
+\rfoot{\thepage/\pageref{LastPage}}
+\renewcommand{\footrule}{\hrule height 2pt \vspace{2mm}}
+%\fancyheadoffset[L]{2.25in}
+%\fancyfootoffset[L]{2.25in}
+%\lfoot{\sf PLOS}
+
+%% Include all macros below
+
+\newcommand{\beginsupplement}{%
+        \setcounter{table}{0}
+        \renewcommand{\thetable}{S\arabic{table}}%
+        \setcounter{figure}{0}
+        \renewcommand{\thefigure}{S\arabic{figure}}%
+     }
+
+
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{pbox}
+\usepackage{pdflscape}
+
+\newcommand{\CS}{\mathcal{S}}
+\newcommand{\CB}{\mathcal{B}}
+\newcommand{\CN}{\mathcal{N}}
+\newcommand{\BP}{\mathbb{P}}
+\newcommand{\BE}{\mathbb{E}}
+\newcommand{\BI}{\mathbb{I}}
+\newcommand{\BR}{\mathbb{R}}
+\newcommand{\CT}{\mathcal{T}}
+\newcommand{\CA}{\mathcal{A}}
+\newcommand{\bb}[1]{\mathbf{#1}}
+\newcommand{\Cov}[1]{\text{Cov}(#1)}
+\newcommand{\Var}[1]{\text{Var}(#1)}
+
+\newcommand{\FST}{F_{ST}}
+\newcommand{\freq}[1]{p_{#1}}
+\newcommand{\Q}[1]{p_{#1}}
+\newcommand{\QX}{\Q{X}}
+\newcommand{\QA}{\Q{A}}
+\newcommand{\Qt}{\Q{t}}
+\newcommand{\QO}{\Q{O}}
+\newcommand{\POP}[1]{P_{#1}}
+\newcommand{\POPX}{\POP{X}}
+\newcommand{\POPA}{\POP{A}}
+\newcommand{\POPO}{\POP{O}}
+\newcommand{\q}[1]{\hat{p}_{#1}}
+\newcommand{\HAP}[1]{I_{#1}}
+\newcommand{\HET}[1]{H_{#1}}
+%\newcommand{\PCOAL}[2]{c_{#1\downarrow #2}}
+\newcommand{\PCOAL}[2]{f}
+\newcommand{\ABBA}{\CB_{d}'}
+\newcommand{\BABA}{\CB_{d}}
+\newcommand{\AABB}{\CB_{c}}
+
+\newcommand{\FX}[1]{F_{#1}}
+\newcommand{\FEST}[1]{F_{#1}}    %esitmator of F
+\newcommand{\FXC}[1]{F_{#1}^{c}} %true F, based on coalescent
+\newcommand{\FESTC}[1]{F_{#1}^{c}} %estimator of F, based on coalescent
+
+\newcommand{\et}[1]{\EB\CT_{#1}}
+
+
+
+
+
+\author{Benjamin Peter}
+
+
+%% END MACROS SECTION
+
+
+\begin{document}
+\vspace*{0.35in}
+
+% Title must be 250 characters or less.
+% Please capitalize all terms in the title except conjunctions, prepositions, and articles.
+\begin{flushleft}
+{\Large
+\textbf\newline{Admixture, Population Structure and $F$-statistics}
+}
+\newline
+% Insert author names, affiliations and corresponding author email (do not include titles, positions, or degrees).
+\\
+Benjamin M Peter\textsuperscript{1,*}
+\\
+\bigskip
+\bf{1} Department of Human Genetics, University of Chicago, Chicago IL USA
+\\
+\bigskip
+
+% Insert additional author notes using the symbols described below. Insert symbol callouts after author names as necessary.
+% 
+% Remove or comment out the author notes below if they aren't used.
+%
+% Current address notes
+% \textcurrency b Insert current address of second author with an address update
+% \textcurrency c Insert current address of third author with an address update
+
+% Use the asterisk to denote corresponding authorship and provide email address in note below.
+* bpeter@uchicago.edu
+
+\end{flushleft}
+% Please keep the abstract below 300 words
+\section*{Abstract}
+Many questions about human genetic history can be addressed by examining the patterns of shared genetic variation between sets of populations. A useful methodological framework for this purpose are $F$-statistics, that measure shared genetic drift between sets of two, three and four populations, and can be used to test simple and complex hypotheses about admixture between populations. Here, we put these statistics in context of phylogenetic and population genetic theory. We show how measures of genetic drift can be interpreted as branch lengths, paths through an admixture graph or in terms of the internal branches in coalescent trees. We show that the admixture tests can be interpreted as testing general properties of phylogenies, allowing us to generalize applications for arbitrary phylogenetic trees. Furthermore, we derive novel expressions for the $F$-statistics, which enables us to explore the behavior of $F$-statistic under population structure models. In particular, we show that population substructure may complicate inference. 
+
+% Please keep the Author Summary between 150 and 200 words
+% Use first person. PLOS ONE authors please skip this step. 
+% Author Summary not valid for PLOS ONE submissions.   
+\section*{Author Summary}
+For the analysis of genetic data from hundreds of populations, a commonly used 
+technique are a set of simple statistics on data from two, three and four
+populations. These statistics are used to test hypotheses involving the history
+of populations, in particular whether data is consistent with the history of a set of populations forming a tree.
+
+Here, we provide context to these statistics by deriving novel expressions and 
+by relating them to approaches in
+comparative phylogenetics.
+These results are useful because they provide a straightforward 
+interpretation of these statistics under many demographic processes and lead to simplified expressions.
+However, the result also reveals
+the limitations of $F$-statistics, in that population substructure may complicate inference.
+
+\linenumbers
+
+\section*{Introduction}
+ For humans, whole-genome genotype data is now available for individuals from hundreds of populations \cite{lazaridis2014, yunusbayev2015}, opening up the possibility to ask more detailed and complex questions about our history \cite{pickrell2014}, and stimulating the development of new tools for the analysis of the joint history of these populations \cite{reich2009, patterson2012, pickrell2012, lipson2013, ralph2013, hellenthal2014}. A simple and intuitive framework  for this purpose that has quickly gained in popularity are the $F$-statistics, introduced by Reich \textit{et al.} \cite{reich2009}, and summarized in \cite{patterson2012}. In that framework, inference is based on ``shared genetic drift'' between sets of populations, under the premise that shared drift implies a shared  evolutionary history. Tools based on this framework have quickly become widely used in the study of human genetic history, both for
+ancient and modern DNA \cite{green2010,reich2012, lazaridis2014, haak2015, allentoft2015}.
+
+Some care is required with terminology, as the $F$-statistics \textit{sensu} Reich \textit{et al.} \cite{reich2009} are distinct, but closely related to Wright's fixation indices  \cite{wright1931, reich2009}, which are also often referred to as $F$-statistics. Furthermore, it is necessary to distinguish between statistics (quantities calculated from data) and the underlying parameters (which are part of the model, and typically what we want to estimate using statistics)\cite{weir1984}. 
+
+In this paper, we will mostly discuss model parameters, and we will therefore refer to them as \emph{drift indices}. The term \emph{$F$-statistics} will be used when referring to the general framework introduced by Reich \textit{et al.} \cite{reich2009}, and Wright's statistics will be referred to as $\FST$ or $f$. 
+
+
+Most applications of the $F$-statistic-framework can be phrased in terms of the following six questions:
+
+\begin{enumerate}
+\item (Treeness test): Are populations related in a tree-like fashion? \cite{reich2009}
+\item (Admixture test): Is a particular present day population descended from multiple
+    ancestral populations? \cite{reich2009}
+\item (Admixture ratio): What are the contributions from different population to a
+    focal population \cite{green2010}.
+\item (Number of founders): How many founder populations are there for a certain region?
+    \cite{reich2012, lazaridis2014}
+\item (Complex demography): How can mixtures and splits of population explain
+    demography? \cite{patterson2012, lipson2013}
+\item (Closest relative): What is the closest relative to a contemporary or ancient population \cite{raghavan2014}
+\end{enumerate}
+
+
+The demographic models under which these questions are addressed, and that motivated the drift indices, are called \emph{population phylogenies} and \emph{admixture graphs}. The population phylogeny (or population tree), is a model where populations are related in a tree-like fashion (Figure \ref{fig:model_summary}A), and it frequently serves as the null model for admixture tests. The branch lengths in the population phylogeny, correspond to genetic drift, so that a branch that is subtended by two different populations can be interpreted as the ``shared'' genetic drift between these populations. The alternative model is an admixture graph (Figure \ref{fig:model_summary}B), which extends the population phylogeny by allowing further edges that represent population mergers or a significant exchange of migrants.
+
+
+\begin{figure}[!ht]
+\includegraphics[width=\textwidth]{figures/models_schematic.eps}
+\caption{\textbf{Schematics of gene genalogies, admixture graphs and measures of genetic drift.} A: A population phylogeny with branches corresponding to $\FX2$ (green), $\FX3$ (yellow) and $\FX4$ (blue). The dotted branch is part of both $\FX3$ and $\FX4$. B: An Admixture graph, extends population phylogenies by allowing gene flow (red, full line) and admixture events (red, dotted). C-E: Interpretations of $\FX2$ in terms of allele frequency variances (C), heterozygosityies (D) and $f$, which can be interpreted as probability of coalescence of two lineages, or the probability that they are identical by descent.}
+\label{fig:model_summary}
+
+\end{figure}
+
+
+The three $F$-statistics proposed by Reich \textit{et al.}\cite{reich2009}, labelled $\FX2$, $\FX3$ and $\FX4$, have simple interpretations under a population phylogeny: $\FX2$ corresponds to the path between two samples or vertices in the tree, whereas $\FX3$ and $\FX4$ can be interpreted as external and internal branches of the phylogeny, respectively (Figure \ref{fig:model_summary}A, \cite{reich2009}). In an admixture graph, there is no longer a single branch, and interpretations are more complex. However, $F$-statistics  can be thought of as the proportion of genetic drift shared between populations \cite{reich2009}.
+
+The fundamental idea exploited in addressing all six questions outlined above is that under a tree model, branch lengths, and thus the drift indices, must satisfy some constraints \cite{buneman1971, semple2003, reich2009}. The two most relevant constraints are that i) in a tree, all branches have positive lengths (tested using the $\FX3$-admixture test) and ii) in a tree with four leaves, there is at most one internal branch (tested using the $\FX4$-admixture test). 
+
+The goal of this paper is to give a broad overview on the theory, ideas and applications of 
+$F$-statistics. Our starting point is a brief review on how genetic drift is
+quantified in general, and how it is measured using $\FX2$.  We then propose an alternative definition of $\FX2$ that allows us to simplify some applications of $F$-statistics, and study them under a wide range of population structure models. We then review some basic properties of distance-based phylogentic trees, show how the admixture tests are interpreted in this context and evaluate their behavior. Many of the results we highlight here are implicit in classical
+\cite{wahlund1928, wright1931,cavalli-sforza1967, felsenstein1973, cavalli-sforza1975,felsenstein1981,slatkin1991a,excoffier1992} and more recent work \cite{patterson2012, pickrell2012, lipson2013}, but often not explicitly
+stated, or given in a different context.
+
+% You may title this section "Methods" or "Models". 
+% "Models" is not a valid title for PLoS ONE authors. However, PLoS ONE
+% authors may use "Analysis" 
+% Results and Discussion can be combined.
+\section*{Results \& Discussion}
+In the next sections we will discuss the $F$-statistics, develop different interpretations and derive some useful expressions. Longer derivations are deferred to the Methods section. A graphical summary of the three interpretations of the statistics is given in Figure \ref{tab:trees}, and the main formulas are given in Table \ref{tab:fsummary}.
+
+
+
+
+\begin{table}[h]
+\begin{adjustwidth}{-2.25in}{0in} 
+\renewcommand{\d}{\displaystyle}
+  \centering
+  \begin{tabular} {m{2cm}| m{3.5cm} | m{7cm} |m{5cm} }
+         & $\FX2(\POP1, \POP2)$ & $\FX3(\POPX; \POP1, \POP2)$ &$\FX4(\POP1, \POP2, \POP3, \POP4)$\\
+             \hline
+Definition & $\BE[(\Q1-\Q2)^2]$
+& $\BE(\QX-\Q1)(\QX-\Q2)$
+& $\BE(\Q1-\Q2)(\Q3-\Q4)$
+ \\      
+$\FX2$ &-& $\frac{1}{2}\big( \FX2(\POP1, \POPX) +\FX2(\POP2,\POPX) - \FX2(\POP1, \POP2)  \big)$
+&$\frac{1}{2}\big( \FX2(\POP1, \POP4) +\FX2(\POP2,\POP3) - \FX2(\POP1, \POP3) - \FX2(\POP2, \POP4)  \big)$
+\\
+Coalescent times & 
+ $2\mathbb{E}T_{12}-\mathbb{E}T_{11}-\mathbb{E}T_{22}$&
+  $\mathbb{E}T_{1X}+\mathbb{E}T_{2X}-\mathbb{E}T_{12}-\BE T_{XX}$&
+   $\mathbb{E}T_{14}+ \mathbb{E} T_{23} -\mathbb{E}T_{13}-\mathbb{E}T_{24}$\\
+Variance &$\Var{\Q1-\Q2}$& 
+$\Var{\QX} +\Cov{\Q1, \Q2} -\Cov{\Q1,\QX}-\Cov{\Q2,\QX}$ & $\Cov{(\Q1-\Q2),(\Q3-\Q4)}$\\
+Branch length &$  2 \AABB - \BABA$& $  2 \AABB - \BABA$& $ \AABB - \BABA$ or as admixture test: $\ABBA - \BABA$ \\
+
+
+                    \hline
+  \end{tabular}
+  \caption{\textbf{$F$-statistics in terms of $\FX2$ or tree metrics, coalescent times and allele frequency variances.} A constant of proportionality is omitted for coalescence times and branch lengths. Derivations for $\FX2$ are given in the main text, $\FX3$ and $\FX4$ are a simple result of combining Equations \ref{eq:f2_as_variance}, \ref{eq:f2_tree}  with \ref{eq:f3_gromov} and \ref{eq:f4_split}}.
+  \label{tab:fsummary}
+  \end{adjustwidth}
+\end{table}
+
+\begin{figure}[ht!]
+\begin{adjustwidth}{-2.25in}{0in} % Comment out/remove adjustwidth 
+\includegraphics[width=1.4\textwidth]{figures/table_trees.eps}
+  \caption{\textbf{Interpretation of $F$-statistics.} We can interpret the $F$-statistics i) as branch lengths in a population phylogeny (Panels A,E,I,M), the overlap of paths in an admixture graph (Panels B,F,J,N, see also Figure \ref{fig:explain_paths}), and in terms of the internal branches of gene-genealogies (see Figures \ref{fig:f2_explain}, \ref{fig:f3_explain} and \ref{fig:f4_explain}) . For gene trees consistent with the population tree, the internal branch contributes positively (Panels C,G,K), and for discordant branches, internal branches contribute negatively (Panels D,H) or zero (Panel L). For the admixture test, the two possible gene trees contribute to the statistic with different sign, highlighting the similarity to the $D$-statistic \cite{green2010} and its expectation of zero in a symmetric model.}
+  \label{tab:trees}
+  \end{adjustwidth}
+\end{figure}
+
+
+
+
+
+ Throughout this paper, we label populations as 
+$\POP1, \POP2, \dots \POP{i} \dots$. Often, we will denote a potentially admixed population with $\POPX$, and an ancestral population with $\POP0$. The allele frequency $\Q{i}$ is defined as 
+the proportion of individuals in $\POP{i}$ that carry a particular allele at 
+a biallelic locus, and throughout this paper we will assume that all individuals are haploid. However, all results hold if instead of haploid individuals, we use a random allele of a diploid individual. If necessary, $t_i$ denotes the time when population $\POP{i}$ is sampled. We focus on genetic drift only, and ignore the effects of mutation, selection and other evolutionary forces.
+
+\subsection*{Measuring genetic drift -- $\FX2$}
+The first $F$-statistic we introduce is $\FX2$, whose purpose is simply to measure genetic dissimilarity or how much genetic drift occurred between two populations. For populations $\POP1$ and $\POP2$, $\FX2$ is defined as \cite{reich2009} 
+\begin{equation}
+\FX2(\POP1, \POP2) = \FX2(\Q1, \Q2) = \BE(\Q1-\Q2)^2 \label{eq:f2_main} \text{.}
+\end{equation}
+
+The expectation is with respect to the evolutionary process, but in practice $\FX2$ is estimated from hundreds of thousands of loci across the genome \cite{patterson2012}, which are assumed to be non-independent replicates of the evolutionary history of the populations.
+
+Why is $\FX2$ a useful measure of genetic drift?  As it is generally infeasible to observe the changes in allele frequency directly, we assess the effect of drift indirectly, through its impact on genetic diversity.  In general, genetic drift is quantified in terms of i) the variance in allele frequency, ii) heterozygosity, iii) probability of identity by descent iv) correlation (or covariance) between individuals and v) the probability of coalescence (two lineages having a common ancestor). 
+
+\paragraph*{Single population}
+To make these measures of drift explicit, we assume a single population, measured at two time points ($t_0 \leq t_t$), and label the two samples $\POP0$ and $\POP{t}$. Then $\FX2(\POP0, \POP{t})$ can be interpreted in terms of the variance of allele frequencies (Figure \ref{fig:model_summary}C) 
+\begin{subequations}
+\begin{equation}
+\FX2(\POP0, \POP{t}) = \Var{\Q{t}} - \Var{\Q0} = \Var{\Q{t}-\Q0}\text{,}
+\end{equation}
+the expected decrease in heterozygosity $H_t$, between the two sample times (Figure \ref{fig:model_summary}D):
+\begin{equation}
+\FX2(\POP0, \POP{t}) = \frac{\BE{\HET0} - \BE{\HET{t}} }{2} \text{,}
+\end{equation}
+
+and in terms of the inbreeding coefficient $\PCOAL{t}{0}$, which can be interpreted as the probability of two individuals in $\POP{t}$ descend from the same ancestor in $\POP0$, or, equivalently, the probability that two samples from $\POP{t}$ coalesce before $t_0$. (Figure \ref{fig:model_summary}E, \cite{malecot1948}):
+\begin{equation}
+\FX2(\POP0, \POP{t}) = \frac{1}{2}\PCOAL{t}{0} \BE{\HET{t}} \text{,}
+\end{equation}
+\end{subequations}
+
+
+
+\begin{subequations}
+Rearranging Equation 2b, we find that $2\FX2$ simply measures the absolute decrease of heterozyosity through time
+\begin{equation}
+\BE{\HET{t}} = \BE{\HET0} - 2\FX2(\POP0, \POP{t}) \text{.}
+\end{equation}
+
+
+If we assume that we know $\Q0$ and therefore $\Var{\Q0}$ is zero, we can combine 2a and 2b and obtain
+
+\begin{equation}
+\BE{\HET{t}} = \BE{\HET0} - 2\Var{\Q{t}}  \text{.}
+\end{equation}
+
+Similarly, using equations 2b and 2c we obtain an expression in terms of $f$.
+\begin{equation}
+\BE{\HET{t}} = \BE{\HET0}(1- f)
+\end{equation}\end{subequations}
+
+\paragraph*{Pairs of populations}
+Equations 3b and 3c describing the decay of heterozygosity are -- of course -- well known by population geneticists, having been established by Wright \cite{wright1931}. In structured populations, very similar relationships exist when we compare the number of heterozygotes expected from the overall allele frequency, $\HET{obs}$ with the number of heterozygotes present due to differences in allele frequencies between populations $\HET{exp}$ \cite{wahlund1928, wright1931}.
+
+In fact, already Wahlund showed that for a population made up of two subpopulations with equal proportions, the proportion of heterozygotes is reduced by
+\begin{subequations}
+\begin{equation*}
+\HET{obs} = \HET{exp} - 2(\Q1-\Q2)^2
+\end{equation*}
+from which it is easy to see that
+\begin{align}
+\FX2(\POP1, \POP2) &= \frac{ \BE \HET{exp} - \BE\HET{obs}}{2}\\
+                   &= \Var{\Q{1}-\Q{2}} \\                                      
+                   &= \frac{1}{2} F_{ST} \BE\HET{obs} \text{.}
+\end{align}
+\end{subequations}
+This last equation served as the original motivation of $\FX2$ \cite{reich2009}, which was first defined as a numerator of $\FST$.
+
+\paragraph{Justification for $\FX2$}
+ Our preceding arguments show how the usage of $\FX2$ for both single and structured populations can be justified by the similar effects on heterozygosity and allele frequency variance $\FX2$ measures. However, what is the benefit of using $\FX2$ instead of the established inbreeding coefficient $f$ and fixation index $\FST$? A conceptual way to approach this is by recalling that Wright motivated $f$ and $\FST$ as \emph{correlation coefficients} between alleles \cite{wright1921, wright1931}. This has the advantage that they are easy to interpret, as, e.g. $\FST=0$ implies panmixia and $\FST=1$ implies complete divergence between subpopulations.  In contrast, $\FX2$ depends on allele frequencies and is highest for intermediate frequency alleles. However, $\FX2$ has an interpretation as a \emph{covariance}, making it simpler and mathematically more convenient to work with. In particular, variances and covariances are frequently partitioned into components due to different effects using techniques such as analysis of variance and analysis of covariance (e.g. \cite{excoffier1992}).
+
+
+\paragraph*{$\FX2$ as branch length}
+Reich et al. \cite{reich2009, patterson2012} proposed to partition ``drift'' (as we established, characterized by allele frequency variance, or decrease in heterozygosity) between different populations into contribution on the different branches of a population phylogeny.
+This model has been studied by Cavalli-Sforza \& Edwards \cite{cavalli-sforza1967} and Felsenstein \cite{felsenstein1973} in the context of a Brownian motion process. In this model, drift on independent branches is assumed to be independent, meaning that the variances can simply be added. This is what is referred to as the \emph{additivity property} of $\FX2$ \cite{patterson2012}.
+
+To illustrate the additivity property, consider two populations $\POP1$ and $\POP2$ that split recently from a common ancestral population $\POP0$ (Figure \ref{tab:trees}A). In this case, $\Q1$ and $\Q2$ are  independent conditional on $\Q0$, and therefore $\Cov{\Q1, \Q2} = \Var{\Q0}$. Then, using 2a and 4b,
+\begin{align*}
+\FX2(\POP1, \POP2) = \Var{\Q1-\Q2} &= \Var{\Q1} + \Var{\Q2} - 2\Cov{\Q1, \Q2} \\
+&= \Var{\Q1} + \Var{\Q2} - 2\Var{\Q0}\nonumber\\
+&= \FX2(\POP1, \POP0) + \FX2(\POP2, \POP0) \text{.}
+\end{align*}
+Alternative proofs of this statement and more detailed reasoning behind the additivity assumption can be found in \cite{cavalli-sforza1967, felsenstein1973, reich2009, patterson2012}.
+
+For an admixture graph, we cannot use this approach as lineages are not independent. Reich \textit{et al.}\cite{reich2009} approached this by conditioning on the possible population trees that are consistent with an admixture scenario. In particular, they proposed a framework of counting the possible \emph{paths} through the graph \cite{reich2009, patterson2012}. An example of this representation for $\FX2$ in a simple admixture graph is given in Figure \ref{fig:explain_paths}, with the result summarized in Figure \ref{tab:trees}B. Detailed motivation behind this visualization approach is given in Appendix 2 of \cite{patterson2012}. In brief, the reasoning is as follows: We write $\FX2(\POP1, \POP2)=\BE(\Q1-\Q2)(\Q1-\Q2)$, and interpret the two terms in parentheses as two paths between $\POP1$ and $\POP2$, and $\FX2$ as the overlap of these two paths. In a population phylogeny, there is only one possible path, and the two paths are always the same, therefore $\FX2$ is the sum of the length of all the branches connecting the two populations. However, if there is admixture, as in Figure \ref{tab:trees}B, both paths choose independently which admixture edge they follow. With probability $\alpha$ they will go left, and with probability $\beta=1-\alpha$ they go right. Thus, $\FX2$ can be interpreted by enumerating all possible choices for the two paths, resulting in three possible combinations of paths on the trees (Figure \ref{fig:explain_paths}), and the branches included will differ depending on which path is chosen, so that the final $\FX2$ is made up average of the path overlap in the topologies, weighted by the probabilities of the topologies.
+
+However, one drawback of this approach is that it scales quadratically with the number of admixture events, making calculations cumbersome when the number of admixture events is large. More importantly, this approach is restricted to panmictic subpopulations, and cannot be used when the  population model cannot be represented as a weighted average of trees.
+
+\paragraph*{Gene tree interpretation}
+For this reason, we propose to redefine $\FX2$ using coalescence theory\cite{wakeley2009}. Instead of allele frequencies on a fixed admixture graph, we track the ancestors of a sample of individuals, tracing their history back to their most recent common ancestor. The resulting tree is called a \emph{gene tree} (or coalescent tree). Gene trees vary between loci, and will often have a different topology from the population phylogeny, but they are nevertheless highly informative about a population's history. Moreover, expected coalescence times and expected branch lengths are easily calculated under a wide array of neutral demographic models.
+
+In a seminal paper, Slatkin \cite{slatkin1991a} showed how $\FST$ can be interpreted in terms of the expected coalescence times of gene trees:
+\begin{equation*}
+\FST = \frac{\BE T_B - \BE T_W}{\BE T_B} \text{,}
+\end{equation*}
+where $\BE T_B$ and $\BE T_W$ are the expected coalescence times of two lineages sampled in two different and the same population, respectively.
+
+Unsurprisingly, given the close relationship between $\FX2$ and $\FST$, we may obtain a similar expression for $\FX2(\POP1, \POP2)$:
+\begin{equation}
+\FX2(\POP1, \POP2) = \theta \left( \BE T_{12} - \frac{\BE T_{11} + \BE T_{22}}{2} \right) \text{,}\label{eq:f2_tree}
+\end{equation}
+where $\theta$ is a scaled mutation parameter, $T_{12}$ is the expected coalescence time for one lineage each sampled from populations $\POP1$ and $\POP2$, and $T_{11}$, $T_{22}$ are the expected coalescence times for two samples from the $\POP1$ and $\POP2$, respectively. Unlike $\FST$, the mutation parameter $\theta$ does not cancel. However, for most applications, the absolute magnitude of $\FX2$ is of little interest, as we are only interested if a sum of $\FX2$-values is significantly different from zero, significantly negative, or we are comparing $F$-statistics with the same $\theta$ \cite{reich2009}. For this purpose, we may regard $\theta$ as a constant of proportionality and largely ignore its effect. 
+
+For estimation, the average number of pairwise differences $\pi_{ij}$ is a commonly used estimator for $\theta T_{ij}$ \cite{tajima1983}. Thus, we can write the estimator for $\FX2$ as
+\begin{equation}
+\hat{\FX2}(\POP1, \POP2) = \pi_{12} - \frac{\pi_{11} - \pi_{22}}{2}  \text{.}\label{eq:f2_pi}
+\end{equation}
+This estimator of $\FX2$ is numerically equivalent to the unbiased estimator proposed by \cite{reich2009} in terms of the sample allele frequency $\q{i}$ and the sample size $n_i$ (Equation 10 in the Appendix of \cite{reich2009}):
+
+\begin{equation}
+\hat{\FX2}(\POP1, \POP2) = (\q1-\q2)^2 - \frac{\q1(1-\q1)}{n_1-1}-\frac{\q2(1-\q2)}{n_2-1}  \text{.}\label{eq:f2_reich}
+\end{equation}
+
+
+However, the modelling assumptions are different: The original definition only considered loci that were segregating in the the ancestral population; loci not segregating there were discarded. Since ancestral populations are usually unsampled, this is often replaced by ascertainment in an outgroup \cite{patterson2012, lipson2013}. In contrast, Equation \ref{eq:f2_pi} assumes that all markers are used, which is more convenient for sequence data.
+
+
+\paragraph*{Gene tree branch lengths}
+An important feature of Equation \ref{eq:f2_tree} is that it only depends on the coalescence times between pairs of lineages. Thus, we may fully characterize $\FX2$ by considering a sample of size four, with two random individuals taken from each population, as this allows us to study the joint distribution of $T_{12}$, $T_{11}$ and $T_{22}$. For a sample of size four with two pairs, there are only two possible unrooted tree topologies. One, where the lineages from the same population are more closely related to each other (called \emph{concordant} topology, $\CT^{(2)}_c$) and one where lineages from different populations coalesce first (which we will refer to as \emph{discordanat} topology $\CT^{(2)}_d$). The superscripts refers to the topologies being for $\FX2$, and we will discard them in cases where no ambiguity arises.
+
+Thus, we can condition on the topology, and ask how $\FX2$ depends on the topology:
+\begin{equation*}
+\FX2(\POP1, \POP2) = \BE\big[ \FX2(\POP1, \POP2)|\CT \big] \text{.}
+\end{equation*}
+
+One way to do that is for each topology, consider each of the pairwise differences in
+Equation \ref{eq:f2_tree} separately, and then add the branches (see Figure \ref{fig:f2_explain} for a graphical representation).
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/f2_paths.eps}
+\end{center}
+\caption{
+{\bf Schematic explanation how $\FX2$ behaves conditioned on gene tree.} Blue terms and branches correspond to positive contributions, whereas red branches and terms are subtracted. Labels represent individuals randomly sampled from that population. We see that external branches cancel out, so only the internal branches have non-zero contribution to $\FX2$. In the concordant genealogy (Panel B), the contribution is positive (with weight 2), and in the discordant genealogy (Panel C), it is negative (with weight 1). The mutation rate as constant of proportionality is omitted.
+}
+\label{fig:f2_explain}
+\end{figure}
+
+We see that in both topologies, only the internal branch has a non-zero impact on $\FX2$, and the contribution of the external branches cancels out. The external branch leading to a sample from $\POP1$, for example, is included with 50\% probability in $T_{12}$, but will always be included in $T_{11}$, so these two terms negate the effect of that branch. The internal branch of $\CT_c$ will contribute with a factor of $a_c=2$ to $\FX2$, since the internal branch is added twice in Figure \ref{fig:f2_explain}B. In contrast, the length of the internal branch of $\CT_d$ is subtracted from $\FX2$, with coefficient $a_d=-1$. Thinking of $\FX2$ as a distance between population that is supposed to be large when the populations are very different from each other, this makes intuitive sense: if the populations are closely related we expect to see $\CT_d$ relatively frequently, and $\FX2$ will be low. However, if the populations are more distantly related, then $\CT_c$ will be most common, and $\FX2$ will be large.
+
+An interesting way to represent $\FX2$ is therefore in terms of the internal branches over all possible gene genealogies. Let us denote the unconditional average length of the internal branch of $T_c$ as $\AABB$. Similarly, we denote the average length of the internal branch in $\CT_d$ as $\BABA$.
+
+\begin{equation}
+\FX2(\POP1, \POP2) = \theta \big(2\AABB - 1\BABA \big)\text{,}
+\end{equation}
+with the coefficients $a_c = 2, a_d = 1$. A graphical summary of this is given in Figure \ref{tab:trees}C-D.
+As a brief sanity check, we can consider the case of a population without structure. In this case, the branch length is independent of the topology and $\CT_d$ is twice as likely as $\CT_c$. In this case, we see immediately that $\FX2$ will be zero, as expected when there is no difference between topologies.
+
+\subsection*{Testing treeness}
+In practical cases, we often have dozens or even hundreds of populations  \cite{patterson2012, haak2015, yunusbayev2015}, and we want to infer where and between which populations admixture occurred. Using $F$-statistics, the approach is to interpret $\FX2(\POP1, \POP2)$ as a measure of dissimilarity between $\POP1$ and $\POP2$, as a large $\FX2$-value implies that populations are highly diverged. Thus, we calculate all pairwise $\FX2$ indices between populations, combine them into a \emph{dissimilarity matrix}, and ask if that matrix is consistent with a tree.
+
+One way to approach this question is by using phylogenetic theory: Many classical algorithms have been proposed that use a measure of dissimilarity to generate a tree \cite{fitch1967, saitou1987, felsenstein2004, semple2003}, and what properties a general dissimilarity matrix needs to have in order to be consistent with a tree \cite{buneman1971, cavalli-sforza1975}, in which case the matrix is also called a \emph{tree metric} \cite{semple2003}.
+
+There are two central properties for a dissimilarity matrix to be consistent with a tree: The first property is that all edges in a tree have positive length. This is strictly not necessary for phylogenetic trees, and some algorithms may return negative branch lengths \cite{saitou1987}; however, since in our case branches have an interpretation of genetic drift, it is clear that negative genetic drift is biologically meaningless, and therefore negative branches should be interpreted as a violation of the modelling assumptions and hence treeness.
+
+The second property of a tree metric that we require is a bit more involved: A dissimilarity matrix (written in terms of $\FX2$) is consistent with a tree if for any four populations $\POP{i}$,
+$\POP{j}$, $\POP{k}$ and $\POP{l}$, 
+\begin{equation}
+    \FX2(\POP{i}, \POP{j}) + \FX2(\POP{k}, \POP{l}) \leq
+    \max (\FX2(\POP{i}, \POP{k}) + \FX2(\POP{j}, \POP{l}) ,
+    \FX2(\POP{i}, \POP{l}) + \FX2(\POP{j}, \POP{k}) )
+\end{equation}
+that is, if we compare the sums of all possible pairs of distances between
+populations, then two of these sums will be the same, and no smaller than the
+third. This theorem, due to Buneman \cite{buneman1971, buneman1974} is called the four-point condition or sometimes, more modestly, the ``fundamental theorem of phylogenetics''. A proof can be found in Chapter 7 of \cite{semple2003}.
+
+In terms of a tree, this statement can be understood
+by noticing that on a tree, two of the pairs of distances will include the
+internal branch, whereas the third one will not, and therefore be shorter, or
+the same length for a topology with no internal branch. Thus, the four-point condition can be informally rephrased as ``for any four taxa, a tree has at most one internal branch''.
+
+Why are these properties useful? It turns out that the admixture tests based on $F$-statistics can be interpreted as tests of these properties: The $\FX3$-test can be interpreted as a test for the positivity of a branch; and the $\FX4$ as a test of the four-point condition. Thus, we can interpret the working of the two test statistics in terms of fundamental properties of phylogenetic trees, with the immediate consequence that they can be applied as treeness-tests for arbitrary dissimilarity matrices.
+
+An early test of treeness, based on a likelihood ratio, was proposed by Cavalli-Sforza \& Piazza \cite{cavalli-sforza1975}: They compare the likelihood of the observed $\FX2$-matrix
+matrix to that induced by the best fitting tree (assuming Brownian motion), rejecting the null hypothesis if the tree-likelihood is much lower than that of the empirical matrix. In practice, however, finding the best-fitting tree is a challenging problem, especially for
+large trees \cite{felsenstein2004} and so the likelihood test proved to be difficult to apply. From that perspective, the $\FX3$ and $\FX4$-tests provide a convenient alternative: Since treeness implies that all subsets of taxa are also
+trees, the ingenious idea of Reich \textit{et al.}\cite{reich2009} was that rejection of treeness for subtrees of size three (for $\FX3$) and four (for $\FX4$) is sufficient to reject treeness for the entire tree \cite{reich2009}. Furthermore, tests on these subsets also pinpoint the populations involved in the non-tree-like history. 
+
+\subsection*{$\FX3$}
+In the previous section, we showed how $\FX2$ can be interpreted as a branch length, an overlap of paths or in terms of gene trees (Figure \ref{tab:trees}). Furthermore, we derived expressions in terms of coalescent times, allele frequency variances and internal branch lengths of gene trees. We now derive analogous results for $\FX3$.
+
+Reich \textit{et al.} \cite{reich2009}  defined $\FX3$ as: 
+\begin{subequations}
+\begin{equation}
+\FX3(\POPX;\POP1, \POP2)=\BE(\QX-\Q1)(\QX-\Q2)\label{eq:f3_main}
+\end{equation}
+with the goal to test whether $\POPX$ is admixed. Recalling the path interpretation detailed in \cite{patterson2012}, $\FX3$ can be interpreted as the shared portion of the paths from $\POPX$ to $\POP1$ with the path from $\POPX$ to $\POP1$. In a population phylogeny (Figure \ref{tab:trees}E) this corresponds to the branch between $\POPX$ and the internal node. Equivalently, $\FX3$ can also be written  in terms of $\FX2$ \cite{reich2009}:
+\begin{equation}
+\FX3(\Q1 ; \Q2, \Q3) = \frac{1}{2}\bigg(\FX2(\Q1,\Q2) + \FX2(\Q1,\Q3) - \FX2(\Q2,\Q3) \bigg) \text{.}\label{eq:f3_gromov}
+\end{equation}
+
+If we replace $\FX2$ in Equation \ref{eq:f3_gromov} with an arbitrary tree metric, Equation \ref{eq:f3_gromov} is known as the Gromov product \cite{semple2003} in phylogenetics. The Gromov product is a commonly used operation in classical phylogenetic algorithms to calculate the length of the portion of a branch shared bewtween $\POP1$ and $\POP2$ \cite{fitch1967, felsenstein1973, saitou1987}: consistent with the notion that $\FX3$ is the length of an external branch in a phylogeny.
+
+In an admixture graph, there is no longer a single external branch; instead we again have to consider all possible trees, and $\FX3$ is the (weighted) average of paths through the admixture graph (Figure \ref{tab:trees}F).
+
+
+Combining Equations \ref{eq:f2_tree} and \ref{eq:f3_gromov}, we find that $\FX3$ can be written in terms of expected coalescence times as
+\begin{equation}
+\FX3(\POPX;\POP1, \POP2)\theta^{-1} = \BE T_{1X} + \BE T_{2X} - \BE T_{12} - \BE T_{XX} \label{eq:f3_coal}
+\end{equation}
+
+Similarly, we may obtain an expression for the variance by combining Equation \ref{eq:f2_as_variance} with \ref{eq:f3_gromov}, and find that 
+\begin{equation}
+\FX3(\POPX;\POP1, \POP2) = \Var{\QX} + \Cov{\Q1,\Q2} - \Cov{\Q1,\QX} - \Cov{\Q2,\QX} \label{eq:f3_var} \text{.}
+\end{equation}
+This result can also be found in \cite{pickrell2012}.
+\end{subequations}
+
+\paragraph*{Outgroup-$\FX3$ statistics}
+A simple application of the interpretation of $\FX3$ as a shared branch length are the ``outgroup''-$\FX3$-statistics proposed by \cite{raghavan2014}. For an unknown population $\POP{U}$, they wanted to find the most closely related population from a panel of $k$ extant populations $\{\POP{i}, i=1,2,\dots k\}$. They did this by calculating $\FX3(\POP{O}, \POP{U}, \POP{i})$, where $\POP{O}$ is an outgroup population that was assumed widely diverged from $\POP{U}$ and all populations in the panel. This measures the shared drift (or shared branch) of $\POP{U}$ with the populations from the panel, and high $\FX3$-values imply close relatedness.
+
+However, using Equation \ref{eq:f3_coal}, we see that the outgroup-$\FX3$-statistic is
+\begin{equation}
+\FX3(\POP{O};\POP{U}, \POP{i}) \propto \BE T_{UO} + \BE T_{iO} - \BE T_{Ui} - \BE T_{OO} \label{eq:f3_outgroup} \text{.}
+\end{equation}
+Out of these four terms, $\BE T_{UO}$ and $\BE T_{OO}$ do not depend on the panel.  Furthermore, if $\POP{O}$ is truly an outgroup, then all $\BE T_{iO}$ should be the same, as pairs of individuals from the panel population and the outgroup can only coalesce once they are in the joint ancestral population. Therefore, only the term $\BE T_{Ui}$ is expected to vary between different panel populations, suggesting that using the number of pairwise differences, $\pi_{Ui}$, is largely equivalent to using $\FX3(\POP{O};\POP{U}, \POP{i})$. We confirm this in Figure \ref{fig:f3_sims}A, where we calculate outgroup-$\FX3$ and $\pi_{iU}$ for a set of increasingly divergent populations. Linear regression confirms the visual picture that $\pi_{iU}$ has a higher correlation with divergence time ($R^2=0.75$) than $\FX3$ ($R^2=0.49$).
+
+\begin{figure}
+\includegraphics[width=\textwidth]{figures/f3_sims.pdf}
+\caption{\textbf{Simulation results.} A: Outgroup-$\FX3$ statistics (yellow) and $\pi_{iU}$(white) for a panel of populations with linearly increasing divergence time. B: Simulated (boxplots) and predicted(blue) $\FX3$-statistics under a simple admixture model (main text). C: Comparison of $\FX4$-ratio (yellow, Equation \ref{eq:f4_ratio}) and ratio of differences (Equation \ref{eq:pi_ratio} black)}.
+\label{fig:f3_sims}
+\end{figure}
+
+
+\paragraph*{$\FX3$ admixture test}
+However, the main motivation of defining $\FX3$ has been as an admixture test \cite{reich2009}. In this context, the null hypothesis is that $\FX3$ is non-negative, i.e. we are testing if the data is consistent with a phylogenetic tree that has positive edge lengths. If this is not the case, we reject the tree model for the more complex admixture graph. From Figure \ref{tab:trees}F, we see that drift on the path on the internal branches (red) contribute negatively to $\FX3$. If these branches are long enough compared to the branch after the admixture event (blue), then $\FX3$ will be negative. For the simplest scenario where $\POPX$ is admixed bewteen $\POP1$ and $\POP2$, Reich et al. \cite{reich2009} provided a condition when this is the case (Equation 20 in Supplement 2 of \cite{reich2009}). However, since this condition involves $F$-statistics with internal, unobserved populations, it is not easily applicable. We can obtain a more useful condition using gene trees:
+
+
+In the simplest admixture model, an ancestral population splits into $\POP1$ and $\POP2$ and time $t_r$. At time $t_1$, the populations mix to form $\POPX$, such that with probability $\alpha$, individuals in $\POPX$ descend from individuals from $\POP1$, and with probability $(1-\alpha)$, they descend from $\POP2$. In this case, $\FX3(\POPX; \POP1, \POP2)$ is negative if 
+\begin{equation}
+\frac{1}{(1-c_x)}\frac{t_1}{t_r} < 2\alpha(1-\alpha) \text{,} \label{eq:f3_prediction}
+\end{equation}
+where $c_x$ is the probability two individuals sampled in $\POPX$ have a common ancestor before $t_1$. For a constant sized population of size 1, $c_x = 1- e^{-t_1}$.  We see that power of $\FX3$ to detect admixture increases the closer they get to fifty percent, and that it only depends on the ratio between the original split and the secondary contact, and coalescence events that happen in $\POPX$.
+
+
+We obtain a more general condition for negativity of $\FX3$  by considering the internal branches of the possible gene tree topologies, as we did for $\FX2$. Note that Equation \ref{eq:f3_coal} includes $\BE T_{XX}$, implying that we need two individuals from $\POPX$, but only one each from $\POP1$ and $\POP2$ to study the joint distribution of all terms in (\ref{eq:f3_coal}). The minimal case is therefore contains again just four samples (Figure \ref{fig:f3_explain}).
+
+Furthermore, $\POP1$ and $\POP2$ are exchangeable, and thus we can again consider just two unrooted genealogies, a concordant one $\CT_c^{(3)}$ where the two lineages from $\POPX$ are most closely related, and a discordant genealogy $\CT_d^{(3)}$ where the lineages from $\POPX$ merge first with the other two lineages. A similar argument as that for $\FX2$ shows (presented in Figure \ref{fig:f3_explain}) that $\FX3$ can be written as a function of just the internal branches in the topologies:
+\begin{equation}
+\FX3(\POPX; \POP1, \POP2) = \theta \big(2\AABB - \BABA   \big) \text{,}
+\end{equation}
+where $\AABB$ and $\BABA$ are the lengths of the internal branches in $\CT_c$ and $\CT_d$, respectively, and similar to $\FX2$, they have coefficients $a_c=2$ and $a_d=-1$. Again, if we do the sanity check of all samples coming from a single, randomly mating population, then $\CT_d$ is again twice as likely as $\CT_{c}$, and all branches are expected to have the same length. Thus $\FX3$ is zero, as expected. However, for $\FX3$ to be negative, we see that  $\BABA$ needs to be more than two times longer than $\AABB$. Thus, $\FX3$ can be seen as a test whether mutations that agree with the population tree are more common than mutations that disagree with it. 
+
+We performed a small simulation study to test the accuracy of Equation \ref{eq:f3_prediction}.
+ Parameters were chosen such that $\FX3$ has a negative expectation for $\alpha>0.05$ (grey dotted line in Figure \ref{fig:f3_sims}B), so simulations on the left of that line have positive expectation, and samples on the right are true positives. We find that our predicted $\FX3$ fits very well with the simulations (Figure \ref{fig:f3_sims}B). 
+
+
+\subsection*{$\FX4$}
+
+The second admixture statistic, $\FX4$, is defined as \cite{reich2009}
+\begin{subequations}
+\begin{equation}
+\FX4(\Q1,\Q2; \Q3,\Q4)=\BE[(\Q1-\Q2)(\Q3-\Q4)]\label{eq:f4_main}\text{.}
+\end{equation}
+Similarly to $\FX3$, $\FX4$ can be written as a linear combination of $\FX2$:
+\begin{equation}
+\FX4(\Q1 \Q2; \Q3, \Q4) = \frac{1}{2}\bigg(\FX2(\Q1,\Q4) + \FX2(\Q2,\Q3) - \FX2(\Q1,\Q3) -\FX2(\Q2,\Q4)\bigg) \text{.}\label{eq:f4_split}
+\end{equation}
+Equations giving $\FX4$ in terms of pairwise coalescence times and as a covariance are given in Table \ref{tab:fsummary}.
+
+\end{subequations}
+As four populations are involved, there are $4!=24$ possible ways of arranging the arguments in Equation \ref{eq:f4_main}. However, there are four possible permutations of arguments that will lead to identical values, leaving only six unique $\FX4$-values for any four populations. Furthermore, these six values come in pairs that have the same absolute value, and a different sign, leaving only three unique absolute values, which correspond to the tree possible tree topologies. Thus, we may always find a way of writing $\FX4$ such that the statistic is non-negative (i. e. $\FX4(\POP1, \POP2; \POP3, \POP4) = -\FX4(\POP1, \POP2; \POP4, \POP3)$). Out of these three, one $\FX4$ can be written as the sum of the other two, leaving us with just two independent possibilities:
+\begin{equation*}
+\FX4(\POP1, \POP2; \POP3, \POP4) = \FX4(\POP1, \POP3; \POP2, \POP4) + \FX4(\POP1, \POP4; \POP3, \POP2)
+\end{equation*}
+
+As we did for $\FX3$, we can generalize Equation \ref{eq:f4_split} by replacing $\FX2$ with an arbitrary tree metric. In this case, Equation \ref{eq:f4_split} is known as a tree split \cite{buneman1971}, as it measures the length of the overlap of the branch lengths between the two pairs $(\POP1,\POP2)$ and $(\POP3, \POP4)$. Tree splits have the property that if there exists a branch ``splitting'' the populations such that the first and third argument are on one side of the branch, and the second and fourth are on the other side (Figure \ref{tab:models}I), then it corresponds to the length of that branch. If no such branch exists, then $\FX4$ will be zero. 
+
+This can be summarized by the four-point condition \cite{buneman1971, buneman1974}, or, informally, by noting that any four populations will have at most one internal branch, and thus one of the three $\FX4$-values will be zero, and the other two will have the same value. Therefore, one $\FX4$-index has an interpretation as the internal branch in a genealogy, and the other can be used to test if the data corresponds to a tree. In Figure \ref{tab:trees}, the third row (Panels I-L) correspond to the internal branch, and the last row (Panels M-P) to the ``zero''-branch. 
+
+
+Thus, in the context of testing for admixture, by testing that $\FX4$ is zero we check whether there is in fact only a single internal branch, and if that is not the case, we reject a population phylogeny for an admixture graph.
+
+Evaluating $\FX4$ in terms of gene trees and their internal branches, we have to consider the three different possible gene tree topologies, and depending on if we want to estimate a branch length or do an admixture test, they are interpreted differently.
+
+For the branch length, we see that the gene tree corresponding to the population tree has a positive contribution to $\FX4$, and the other two possible trees have a zero and negative contribution, respectively (Figure \ref{fig:f4_explain}). Since the gene tree corresponding to the population tree is expected to be most frequent, $\FX4$ will be positive, and we can write
+\begin{equation}
+\FX4^{(B)} = \theta(\AABB - \BABA)\text{.}
+\end{equation}
+This equation is slightly different than those for $\FX2$ and $\FX3$, where the coefficient for the discordant genealogy was half that for the concordant genealogy.  Note, however, that we have two discordant genealogies, and $\FX4$ only measures one of them. Under a tree, both discordant genealogies are equally likely \cite{durand2011}, and thus the expectation of $\FX4$ will be the same.
+
+In contrast, for the admixture test statistic, the contribution of the concordant genealogy will be zero, and the discordant genealogies will contribute with coefficients $-1$ and $+1$, respectively. Under the population phylogeny, these two gene trees will be equally likely \cite{wakeley2009}, and thus the expectation of $\FX4$ as a test statistic
+\begin{equation}
+\FX4^{(T)} = \theta(\BABA - \ABBA)
+\end{equation}
+is zero under the null hypothesis. Furthermore, we see that the statistic is closely related to the ABBA-BABA or $D$-statistic also used to test for admixture \cite{green2010, durand2011}, which includes a normalization term, and in our notation is defined as,
+\begin{equation*}
+D = \frac{\ABBA - \BABA}{\ABBA + \BABA}
+\end{equation*}
+but otherwise tests the exact same hypothesis.
+
+   
+\subsection*{$\FX4$-as a branch}
+\paragraph*{Rank test}
+Two major applications of $\FX4$ use its interpretation as a branch length. First, we can use the rank of a matrix of all $\FX4$-statistics to obtain a lower bound on the number of admixture events required to explain data \cite{reich2012}. The principal idea of this approach is that the number of internal branches in a genealogy is bounded to be at most $n-3$ in an unrooted tree. Since each $\FX4$ corresponds to a sum of internal branches, all $\FX4$-indices should be sums of $n-3$ branches, or $n-3$ independent components. This implies that the rank of the matrix (see e.g. Section 4 in \cite{mccullagh2009}) is at most $n-3$, if the data is consistent with a tree. However, admixture events may increase the rank of the matrix, as they add additional internal branches \cite{reich2012}. Therefore, if the rank of the matrix is $r$, the number of admixture events is at least $r-n+3$.
+
+One issue is that the full $\FX4$-matrix has size $\binom{n}{2}\times\binom{n}{2}$, and may thus become rather large. Furthermore, in many cases we are only interested in admixture events in a certain part of the phylogeny. To estimate the number of admixture events on a particular branch of the phylogeny, Reich \textit{et al.} \cite{reich2012}, proposed to find two sets of test populations $S_1$ and $S_2$, and two reference populations for each set $R_1$ and $R_2$ that are presumed unadmixed (see Figure \ref{fig:ratio}A). Assuming a phylogeny, all $\FX4(S_1, R_1;S_2, R_2)$ will measure the length of the branch absent from Figure \ref{fig:ratio}A, und should be zero, and the rank of the matrix of all $\FX4$ of that form reveals the number of branches of that form.
+
+\begin{figure}[!ht]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/tests.eps}
+\end{center}
+\caption{
+{\bf Applications of $\FX4$:} A: Visualization of rank test to estimate the number of admixture events. $\FX4(S_1,R_1, S_2, R_2)$ measures a branch absent from the phylogeny and should be zero for all populations from $S_1$ and $S_2$. B: Model underlying admixture ratio estimate \cite{green2010}. $\POPX$ splits up, and the mean coalescence time of $\POPX$ with $\POP{I}$ gives the admixture proportion. C: If the model is violated, $\alpha_X$ measures where on the internal branch in the underlying genealogy $\POPX$ (on average) merges
+}
+\label{fig:ratio}
+\end{figure}
+
+\paragraph*{Admixture proportion}
+The second application is by comparing branches between closely related populations to obtain an estimate of mixture proportion, or how much two focal populations correspond to an admixed population. \cite{green2010}:
+\begin{equation}
+\alpha_X = \frac{\FX4(\POP O,\POP I; \POPX,\POP1)}{\FX4(\POP O,\POP I; \POP2,\POP1)}\label{eq:f4_ratio}
+\end{equation}
+Here, $\POPX$, is the population whose admixture proportion we are estimating, $\POP1$ and $\POP2$ are the potential contributors, where we assume that they contribute with proportions $\alpha_X$ and $1-\alpha_X$, respectively. and $\POP O, \POP I$ are reference populations with no direct contribution to $\POPX$ (see Figure \ref{fig:ratio}B). $\POP{I}$ has to be more closely related to one of $\POP1$ or $\POP2$ than the other, and $\POP{O}$ is an outgroup.
+
+
+
+The canonical way \cite{patterson2012} to interpret this ratio is as follows : the denominator is the branch length from the common ancestor population from $\POP{I}$ and $\POP1$ to the common ancestor of $\POP{I}$ with $\POP2$. (Figure \ref{fig:ratio}C, yellow line), The numerator has a similar interpretation as an internal branch (red dotted line). In an admixture scenarios, (Figure \ref{fig:ratio}B, this is not unique, and is replaced by a linear combination of lineages merging at the common ancestor of $\POP{I}$ and $\POP1$ (with probability $\alpha_X$), and lineages merging at the common ancestor of $\POP{I}$ with $\POP{2}$ (with probability $1 - \alpha_X$).
+
+Thus, a more general interpretation is that $\alpha_X$ measures how much closer the common ancestor of $\POPX$ and $\POP{I}$ is to the common ancestor of $\POP{I}$ and $\POP1$ and the common ancestor of $\POP{I}$ and $\POP2$, indicated by the gray dotted line in Figure \ref{fig:ratio}B. This quantity is defined also when the assumptions underlying the admixture test are violated, and if the assumptions are not carefully checked, might lead to misinterpretations of the data. In particular, $\alpha_X$ is well-defined in cases where no admixture occurred, or in cases where either of $\POP1$ and $\POP2$ did not experience any admixture.
+
+Furthermore, it is evident from Figure \ref{fig:ratio} that if all populations are sampled at the same time, $\BE T_{OX}=\BE T_{O1}=\BE T_{O2}=\BE T_{OI}$, and therefore,
+
+\begin{equation}
+\alpha_X = \frac{\BE T_{I1} - \BE T_{IX}}{\BE T_{I1} - \BE T_{I2}}\text{.}
+\end{equation}
+Thus, 
+\begin{equation}
+\alpha_X = \frac{\pi_{I1}-\pi_{IX}}{\pi_{I1}-\pi_{I2}}\label{eq:pi_ratio}
+\end{equation}
+is another estimator for $\alpha_X$ that can be used even if no outgroup is available. We compared Equations \ref{eq:f4_ratio} and \ref{eq:pi_ratio} for varying admixture proportions in Figure \ref{fig:f3_sims}C using the mean absolute error in the admixture proportion. Both estimators perform very well, but we find that (\ref{eq:pi_ratio}) performs slightly better in cases where the admixture proportion is low. However, in most cases this minor improvement possibly does not negate the drawback that Equation \ref{eq:pi_ratio} is only applicable when populations are sampled at the same time.
+
+
+
+\subsection*{Structure models}
+For practical purposes, it is useful to know how the admixture tests perform under demographic models different from population phylogenies and admixture graphs, and in which cases the assumptions made for the tests are problematic. In other words, under which demographic models is population structure well-approximated by a tree? Equation \ref{eq:f2_tree}  allows us to derive expectations for $\FX3$ and $\FX4$ under a wide variety of models of population structure (Figure \ref{tab:models}). The simplest case is that of a single panmictic population. In that case, all $F$-statistics have an expectation of zero, consistent with the assumption that no structure and therefore no population phylogeny exists. Under island models, $\FX4$ is also zero, and $\FX3$ is inversely proportional to the migration rate. Results are similar under a hierarchical island model, except that the number of demes has a small effect. This corresponds to a population phylogeny that is star-like and has no internal branches, which is explained by the strong symmetry of the island model. Thus, looking at different $\FX3$ and $\FX4$-statistics may be a simple heuristic to see if data is broadly consistent with an island model; if $\FX3$-values vary a lot between populations, or if $\FX4$ is substantially different from zero, an island model might be a poor choice. When looking at a finite stepping stone model, we find that $\FX3$ and $\FX4$ are both non-zero, highlighting that $\FX4$ (and the ABBA-BABA-$D$-statistic) is susceptible to migration between any pair of populations. Thus, for applications, $\FX4$ should only be used if there is good evidence that gene flow between some pairs of the populations was severely restricted.  
+A hierarchical stepping stone model, where demes are combined into populations, is the only case besides the admixture graph where $\FX3$ can be negative. This effect indicates that admixture and population structure models may be the two sides of the same coin: we can think of admixture as a (temporary) reduction in gene flow between individuals from the same population. Finally, for a simple serial founder model without migration, we find that $\FX3$ measures the time between subsequent founder events.
+
+\begin{figure}[ht!]
+\begin{adjustwidth}{-2.25in}{0in} % Comment out/remove adjustwidth 
+\includegraphics[scale=1]{figures/table_models.eps}
+  \caption{Expectations for $\FX3$ and $\FX4$ under select models.} 
+  \label{tab:models}
+  \end{adjustwidth}
+\end{figure}
+
+\section*{Conclusions}
+We showed that there are three main ways to interpret $F$-statistics:
+First, we can think of them as the branches in a population phylogeny. Second, we can think of them as the shared drift, or paths in an admixture graph. And third, we can think of them in terms of coalescence times and the lengths of the internal branches of gene genealogies. This last interpretation allows us to make the connection to the ABBA-BABA-statistic explicit, and allows us to investigate the behavior of the $F$-statistics under arbitrary demographic models. 
+
+If we have indices for two, three and four populations, should there be corresponding quantities for five or more populations(e.g. \cite{pease2015})? Two of the interpretations speak against this possibility: First, a population phylogeny can be fully characterized by internal and external branches, and it is not clear how a five-population statistic could be written as a meaningful branch length.  Second, we can write all $F$-statistics in terms of four-individual trees, but this is not possible for five samples. This seems to suggest that there may not exist a five-population statistic as general as the $F$-statistics we discussed here, but they will still be valid for questions pertaining to a very specific demographic model \cite{pease2015}.
+
+A well-known drawback of $\FX3$ is that it may have a positive expectation under some admixture scenarios \cite{patterson2012}. Here, we showed that $\FX3$ is positive if and only if the branch supporting the population tree is longer than the two branches discordant with the population tree. Note that this is (possibly) distinct from the probabilities of tree topologies, although the average branch length of the internal branch in a topology, and the probability of that topology may frequently very correlated.  Thus, negative $\FX3$-values indicate that individuals from the admixed population are more likely to coalesce with individuals from the two other populations, than with other individuals from the same population!
+ 
+Overall, when $\FX3$ is applicable, it is remarkably robust to population structure, requiring rather strong substructure to yield false-positives. Thus, it is a very striking finding that in many applications to humans, negative $\FX3$-values are commonly found \cite{patterson2012, reich2009}, indicating that for most human populations, the majority of markers support a discordant gene tree, which suggests that population structure and admixture are widespread and that population phylogenies are poorly suited to describe human evolution.
+
+
+ Ancient population structure was proposed as possible confounder for the $D$ and $\FX4$-statistics \cite{green2010}. Here, we show that non-symmetric population structure such as in stepping stone models can lead to non-zero $\FX4$-values, showing that both ancestral and persisting population structure may result in false-positives when the statistics are applied in an incorrect setting.
+
+
+Furthermore, we showed that the $F$-statistics can be seen as a special case of a tree-metric, and that both $\FX3$ and $\FX4$ can be interpreted, for arbitrary tree metrics, as tests for properties of phylogenetic trees.
+
+From this perspective, it is worth re-raising the issue pointed out by
+Felsenstein \cite{felsenstein1973}, how and when allele-frequency data should be transformed for within-species phylogenetic inference.While $\FX2$ has become a \textit{de facto} standard, which, as we have shown, leads to useful interpretations, the $\FX3$ and $\FX4$-tests can be used for arbitrary tree metrics, and different transformations of allele frequencies might be useful in some cases. 
+
+But it is clear that, when we are applying $F$-statistics, we are implicitly using phylogenetic theory to test hypotheses about simple phylogenetic networks \cite{huson2010}. 
+
+This close relationship provides ample opportunities for interaction between these currently diverged fields: Theory \cite{huson2006, huson2010} and algorithms for finding phylogenetic networks such as Neighbor-Net \cite{bryant2004} may provide a 
+useful alternative to tools specifically developed for allele frequencies and $F$-statistics
+\cite{patterson2012, pickrell2012, lipson2013}, particularly in complex cases. On the other hand, the tests and different interpretations described here may be useful to test for treeness in other phylogenetic applications, and the complex history of humans may provide motivation to further develop the theory of phylogenetic networks, and stress its usefulness for within-species demographic analyses.
+
+
+\section*{Acknowledgements}
+I would like to thank Heejung Shim, Choongwon Jeong, Evan Koch, Lauren Blake, Joel Smith and John Novembre for helpful comments and discussions.
+
+\section*{Methods}
+\subsection*{Equivalence of drift interpretations}
+First, we show that $\FX2$ can be interpreted as the difference in variance of allele frequencies (Figure \ref{fig:model_summary}C):
+
+As in the Results section, let $\POP{i}$ denote a population with allele frequency, sample size and sampling time with $\Q{i}, n_i$ and $t_i$, respectively.
+Then, for $t_0 < t_t$:
+
+\begin{align}
+\FX2(\Q t, \Q0) = \BE[(\Q t-\Q 0)^2] &= \BE\left[\BE[(\Qt-\Q 0)^2] | \Q0\right] \nonumber\\
+&= \BE\left[\BE[(\Qt- \BE(\Qt))^2 | \Q0]\right]\nonumber\\
+&= \BE\left[\text{Var}(\Qt | \Q0)\right]\nonumber\\
+&= \text{Var}(\Qt) - \text{Var}\left(\BE[\Qt|\Q0] \right)\nonumber\\
+&= \text{Var}(\Qt) - \text{Var}(\Q0) \label{eq:f2_as_variance}
+\end{align}
+Here, we used $\BE[\Q t|\Q0] = \Q0$ on lines two and five (which holds if there is no mutation, no selection and $\POP t$ is a descendant of $\POP0$). The fourth line is obtained using the law of total variance. It is worth noting that this result holds for any model of genetic drift where the expected allele frequency is the current allele frequency (the process describing the allele frequency is a martingale). For example, this this interpretation of $\FX2$ holds also if we model genetic drift as a Brownian motion.
+
+\paragraph*{A heterozygosity model}
+The interpretation of $\FX2$ in terms of the decay in heterozygosity and identity by descend can be derived elegantly using duality between the diffusion process and the coalescent: Let again $t_0 < t_t$ Furthermore, let $\PCOAL{t}{0}$ be the probability that two individuals sampled at time $t_t$ have coalesced at time $t_0$. 
+
+ Then,  
+\begin{equation}
+\BE_{\Q t}\left[\Q t ^ {n_t} |  \Q0 \right] = \BE_{n_0}\left[\Q0^{n_0}|n_t\right] \text{.}\label{eq:duality}
+\end{equation}
+This equation is due to Tavaré \cite{tavare1984}, who also provided the following intuition:
+Given we sample $n_t$ individuals at time $t_t$ let $E$ denote the event that all individuals carry allele $x$, conditional on allele $x$ having frequency $\Q0$ at time $t_0$. There are two components to this: First, the frequency will change between $t_0$ and $t_t$, and then we need all $n_t$ sampled individuals to carry $x$. 
+
+In a diffusion framework, we can write 
+\begin{equation}
+\BP(E) = \int_0^1 y^{n_t} \BP(\Qt=y|\Q0)dy = \BE[\Q0^{n_0}|\Qt] \text{.}\label{eq:duality_diff} 
+\end{equation}
+
+On the other hand, we may argue using the coalescent: For $E$ to occur, all $n_1$ samples need to carry the $x$ allele. At time $t_0$, they had $n_0$ ancestral lineages, who all carry $x$ with probability $\Q0$. Therefore,  
+\begin{equation}
+\BP(E) = \sum_{i=1}^{n_0} \Q0^i \BP\left(n_0=i|n_t\right) = \BE\left[\Q0^{n_0}|n_t\right]\text{.} \label{eq:duality_coal} 
+\end{equation}
+Equating (\ref{eq:duality_diff}) and (\ref{eq:duality_coal}) yields Equation \ref{eq:duality}.
+
+
+In the present case, we are most interested in the cases of $n_t=1,2$, since: 
+\begin{subequations}
+\begin{align}
+\BE\left[\Qt^2|\Q0\right] &= \Q0 \PCOAL{t}{0} + \Q0^2(1-\PCOAL{t}{0})\\
+\BE\left[\Qt^1|\Q0\right] &= \Q0
+\end{align}
+\end{subequations}
+
+To derive an expression for $F_2$, we start by conditioning on the allele frequency $\Q0$,
+\begin{equation*}
+\begin{split}
+\BE\left[(\Q0-\Qt)^2|\Q0\right] &= 
+\BE\left[\Q0^2|\QA\right] - \BE\left[2\Qt\Q0|\Qt\right] + \BE\left[\Qt^2|\Q0\right] \\
+ &= \Q0^2 - 2 \Q0^2 + \Q0 \PCOAL{1}{A} + \Q0^2(1-\PCOAL{1}{A}) \\
+  &= \PCOAL{1}{A} \Q0 (1-\Q0)\\
+  &= \frac{1}{2} \PCOAL{1}{A} H_0 \text{.}
+\end{split}
+\end{equation*}
+Where $H_0 = 2\Q0(1-\Q0)$ is the heterozygosity. Integrating over $\Q0$ yields:
+\begin{equation}
+F_2(\Q0,\Qt) = \frac{1}{2}\PCOAL{1}{A} \BE 
+H_0
+\end{equation}
+and we see that $\FX2$ increases as a function of $\PCOAL{1}{A}$ (Figure \ref{fig:model_summary}E). This equation can also be interpreted in terms of probabilities of identity by descent: $\PCOAL{1}{A}$ is the probability that two individuals are identical by descent in $\POP t$ given their ancestors were not identical by descent in $\POP0$, and $\BE \HET{0}$ is the probability two individuals are not identical by descent in $\POP0$. Thus, $\FX2$ is half the probability of the event that two individuals in $\POP t$ are identical by descent, and they were not in $\POP0$.
+
+Furthermore, $\BE H_t = (1-\PCOAL{1}{A}) \BE H_0$ (Equation 3.4 in
+\cite{wakeley2009}) and therefore
+\begin{equation}
+\BE H_0 - \BE H_t = \BE H_0 \big(1-(1-\PCOAL{t,0})\big) = 2 \FX2(\Qt,\Q0) \text{.}
+\end{equation}
+which shows that $\FX2$ measures the decay of heterozygosity (Figure \ref{fig:model_summary}C).
+A similar argument was used by in \cite{lipson2013} to estimate ancestral heterozygosities using $\FX2$ and to linearize $\FX2$.
+
+
+\paragraph*{Two populations}
+$\FX2$ in terms of the difference in expected and observed heterozygosity follows directly from the result from \cite{wahlund1928}, which was obtained by considering the genotypes of all possible matings in the two subpopulations, and the variance case follows directly because 
+$\Var{\Q1-\Q2} = \BE(\Q1-\Q2)^2 - \big[\BE (\Q1-\Q2)\big]^2$, but $\BE (\Q1-\Q2)=0$. Lastly, we relate $\FX2$ to $\FST$ by using the definition of $\FX2$ as a variance in the definition of $\FST$:
+$\FST=\frac{2(\Q1-\Q2)^2}{\BE H_{exp}.}$
+
+
+\paragraph*{Covariance interpretation}
+To see how $\FX2$ can be interpreted as a covariance between two individuals from the same population, define $X_i$ and $X_j$ as indicator variables that two individuals from the same population sample have the $A$ allele, which has frequency $\Q1$ in one, and and $\Q2$ in the other population. If we are equally likely to pick from either population, 
+\begin{align}
+\BE X_i = \BE X_j =& \frac{1}{2}\Q1 +\frac{1}{2}\Q2 \nonumber\\
+\BE X_i X_j =& \frac{1}{2}\Q1^2 + \frac{1}{2}\Q2^2 \nonumber\\
+\Cov{X_i, X_j} =& \BE X_i X_j - \BE X_i \BE X_j\nonumber\\
+=& \frac{1}{4}(\Q1-\Q2)^2 = \frac{1}{4} \FX2(\POP1, \POP2)
+\end{align} 
+The expectations can be interpreted that we pick a population, and then with probability equal to the allele frequency an individual will have the $A$ allele. The joint expectation is similar, except we need two individuals.
+
+
+\subsection*{Derivation of $\FX2$ for gene trees}
+To derive equation (\ref{eq:f2_tree}), we start by considering $\FX2$ for two samples of size one, express $\FX2$ for arbitrary sample sizes in terms of individual-level $\FX2$, and obtain a sample-size independent expression by letting the sample size $n$ go to infinity. 
+
+In this framework, we assume that mutation is rare such that there is at most one mutation at any locus. In a sample of size two, let the genotypes of the two haploid individuals be denoted as $I_1$, $I_2$. $I_i \in \{0, 1 \}$ and $\FX2(I_1, I_2) = 1$ implies $I_1 =I_2$, whereas
+$F_2(I_1, I_2) = 0$ implies $I_1 \neq I_2$. We can think of $F_2(I_1, I_2)$ as an indicator random variable with parameter equal to the branch length between $I_1$ and $I_2$, times the probability that a mutation occurs on that branch.
+
+Now, replace $I_1$ with a sample $\POP1 = \{I_{1,1} I_{1,2}, \dots , I_{1,n_1}\}$. The sample allele frequency is $\q{1} = n_1^{-1} \sum_i I_{1,i}$. And the sample-$\FX2$ is
+\begin{align*}
+\FX2\left(\q{1},I_2\right) &= \FEST2\left(\frac{1}{n_1}\sum_{i=1}^{n_1} I_{1,i}, I_2 \right)
+=\left( \frac{1}{n_1}\sum_{i=1}^{n_1}I_{1,i} - I_2  \right)^2\\
+ &= \frac{1}{n_1^2}\sum I_{1,i}^2 + \frac{2}{n_1^2}\sum I_{1,i} I_{1,j} - \frac{2}{n_1}\sum I_{1,i}I_2 + I_2^2\\
+ &= \frac{1}{n_1}\sum I_{1,i}^2 - \frac{2}{n_1}\sum I_{1,i} I_2 + \frac{n_1}{n_1}I_2^2 + \frac{2}{n_1^2}\sum I_{1,i}I_{1,j} - \frac{n_1-1}{n_1^2}\sum I_{1,i}^2
+\end{align*}
+The first three terms can be grouped into $n_1$ terms of the form $\FEST2(I_{1,i}, I_2)$, and the last two terms can be grouped into $\binom{n_1}{2}$ terms of the form $\FEST2(I_{1,i}, I_{1,j})$, one for each possible pair of samples in $\POP1$.
+
+Therefore,
+\begin{equation}
+\FEST2\left(\q1, I_2 \right) = \frac{1}{n_1}\sum_i{\FEST2(I_{1,i}, I_{2})} - \frac{1}{n_1^2}\sum_{i<j}\FEST2(I_{1,i},I_{1,j})
+\end{equation}
+where the second sum is over all pairs in $\POP1$.
+
+As $\FEST2(\q1,\q2) = \FEST2(\q2,\q1)$, we can switch the labels, and obtain the same expression for population $\POP2 = \{I_{2,i}, i=0,\dots,n_2\}$ Taking the average over all $I_{2,j}$ yields \begin{equation}
+\FEST2\left(\q1, \q2 \right) = \frac{1}{n_1}\sum_i{\FEST2(I_{1,i}, I_{2,j})} - \frac{1}{n_1^2}\sum_{i<j}\FEST2(I_{1,i},I_{1,j})- \frac{1}{n_2^2}\sum_{i<j}\FEST2(I_{2,i},I_{2,j})\label{eq:f2_recursion}\text{.}
+\end{equation}
+Thus, we can write $\FX2$ between the two populations as the average number of differences we see between individuals from different populations, minus some terms including differences \emph{within} each sample.
+
+Equation \ref{eq:f2_recursion} is quite general, making no assumptions on where samples are placed on a tree. In a coalescence framework, it is useful to make the assumptions that all individuals from the same population have the same branch length distribution, i.e. $\FX2(I_{x_1,i}=I_{y_1,j}) = \FX2(I_{x_2,i}=I_{y_2,j}) =$ for all pairs of samples $(x_1,x_2)$ and  $(y_1,y_2)$ from populations $\POP{i}$ and $\POP{j}$. Secondly, we assume that all samples correspond to the leaves of the tree, so that we can estimate branch lengths in terms of the time  to a common ancestor $T_{ij}$. Finally, we assume that mutations occur at a constant rate of $\theta/2$ on each branch. Taken together, these assumptions imply that $\FEST2(I_{i,k}, I_{j,l}) = \theta\BE T_{ij}$ for all individuals from populations $\POP{i}, \POP{j}$, this simplifies to 
+
+\begin{equation}
+\FEST2(\q1, \q2) = \theta \times \bigg(\BE T_{12} - \frac{1}{2}\left(1- \frac{1}{n_1} \right)\BE T_{11}- \frac{1}{2}\left(1- \frac{1}{n_2} \right) \BE T_{22} \bigg)
+\end{equation}
+which, for the cases of $n=1,2$ was also derived by Petkova \cite{petkova2014}. In most applications, we wish to calculate $\FX2$ per segregating site in a large sample. As the expected number of segregating sites is $\frac{\theta}{2}T_{tot}$, we can follow 
+\cite{slatkin1991a, petkova2014} and take the limit where $\theta \to 0$:
+\begin{equation}
+\FEST2(\q1, \q2) = \frac{2}{T_{tot}} \times \bigg(\BE T_{12} - \frac{1}{2}\left(1- \frac{1}{n_1} \right)\BE T_{11}- \frac{1}{2}\left(1- \frac{1}{n_2} \right) \BE T_{22} \bigg)
+\end{equation}
+to obtain an expression independent of the mutation rate. In either of these equations, we can see $\frac{2}{T_{tot}}$ or $\theta$ as a constant of proportionality that is the same for all statistics calculated from the same data. Since we are either interested in the relative magnitude of $\FX2$, or whether a sum of $\FX2$-values is different from zero, this constant has no impact on inference. 
+
+Furthermore, we can obtain a population-level statistic by taking the limit when the number of individuals per sample $n_1$ and $n_2$ go to infinity:
+
+\begin{equation}
+\FX2(\Q1, \Q2) = \lim_{n_1,n_2 \to \infty}\FEST2(\q1, \q2) \text{.}
+\end{equation}
+This yields Equation \ref{eq:f2_tree}. Using $\theta$ as the constant of proportionality, we find that 
+\begin{equation}
+\BE[2\pi_{12} - \pi_{11} - \pi_{22}] = \FX2(\POP1, \POP2)\text{,}
+\end{equation}
+leading to the estimator given in \ref{eq:f2_pi}.
+
+It is straightforward to check that this estimator is equivalent to that given by Reich \textit{et al.} \cite{reich2009}:
+
+\begin{align*}
+\FX2(\POP1, \POP2) 
+&= \pi_{12} - \pi_{11}/2 - \pi_{22}/2\\
+&= {\q1 (1-\q2) + \q2 (1-\q1)} - \q1 (1-\q1) \frac{n_1}{n_1-1} - \q2 (1-\q2) \frac{n_2}{n_2-1}\\
+&= \q1\left(1-1-\frac{1}{n_1}\right) + \q2\left(1-1-\frac{1}{n_2}\right) - 2 \q1\q2 \\
+&+ \q1\left(1-\frac{1}{n_1-1}\right) - \q2\left(1-\frac{1}{n_2-1}\right)  \\
+&=(\q1-\q2)^2 - \frac{\q1(1-\q1)}{n_1-1}- \frac{\q2(1-q2)}{n_2-1} 
+\end{align*}
+which is Equation 10 in the Appendix of \cite{reich2009}.
+
+
+%--------------------------------------------------------------------
+
+\subsection*{Four-point-condition and $\FX4$}
+We prove the statement that for any tree, two of the three possible $\FX4$ values will be equal, and the last will be zero. First, notice that permuting one of the two pairs only changes the sign of the statistic, i.e. 
+\begin{equation}
+\FX4(\Q1, \Q2; \Q3, \Q4) = - \FX4(\Q2, \Q1; \Q3, \Q4)
+\end{equation}
+
+Using $\FX2$ as a tree-metric, the four-point condition \cite{buneman1971} can be written as 
+\begin{equation}
+\FX2(\Q1, \Q2) + \FX2(\Q3,\Q4) \leq \min \bigg[{\FX2(\Q1, \Q3) + \FX2(\Q2,\Q4), \FX2(\Q1, \Q4) + \FX2(\Q2,\Q3)}\bigg]
+\end{equation}
+which holds for any permutations of the samples.
+
+Applying this to the first two and last two terms on the right-hand-side in equation \ref{eq:f4_split} yields
+
+\begin{align}
+2 \FX4(\Q1,\Q2;\Q3,\Q4) =& \FX2(\Q1,\Q3) + \FX2(\Q2,\Q4) - ( \FX2(\Q1,\Q4) + \FX2(\Q2,\Q3))\nonumber\\
+\leq& \min \big( \FX2(\Q1,\Q2) + \FX2(\Q3,\Q4), \FX2(\Q1,\Q4) + \FX2(\Q2,\Q3)\big)\nonumber\\
+ &- \min \big( \FX2(\Q1,\Q2) + \FX2(\Q3,\Q4) , \FX2(\Q1,\Q3) + \FX2(\Q2,\Q4)\big)\label{eq:f4_4pc2}
+\end{align}
+
+The four-point condition states that two of the sums of disjoint $\FX2$ statistics need to be identical, and the third one should be less or equal than that. This gives us four cases to evaluate (\ref{eq:f4_4pc2}) under:
+\begin{enumerate}
+\item If $\FX2(\Q1, \Q2) + \FX2(\Q3, \Q4)$ is smallest: (\ref{eq:f4_4pc2}) is zero
+\item If $\FX2(\Q1, \Q3) + \FX2(\Q2, \Q4)$ is smallest: (\ref{eq:f4_4pc2}) is $\FX4(\Q1, \Q4;\Q2, \Q3) >0$
+\item If $\FX2(\Q1, \Q4) + \FX2(\Q2, \Q3)$ is smallest: (\ref{eq:f4_4pc2}) is $-\FX4(\Q1, \Q4;\Q2, \Q3) <0$
+\item All sums of $\FX2$ are equal: (\ref{eq:f4_4pc2}) is zero
+\end{enumerate}
+If the $\FX2$ are not all equal, then for each $\FX4$ with distinct pairs, one of conditions 2-4 is true, and we see that indeed one will be zero and the other two will have the same absolute value.
+
+
+
+
+\subsection*{Derivation of $F$ under select models}
+Here, we use Equation \ref{eq:f2_tree} together with Equations \ref{eq:f3_gromov} and \ref{eq:f4_split} to derive expectations for $\FX3$ and $\FX4$ under some simple models.
+\paragraph*{Panmixia}
+Under panmixia with arbitrary population size changes, $\POP1$ and $\POP2$ are taken from the same pool of individuals and therefore $T_{12} = T_{11} =T_{22}$, 
+ $\BE \FX2 = \BE \FX3 = \BE \FX4 = 0$.
+\paragraph*{Island models}
+A (finite) island model has $D$ subpopulations of size 1 each. Migration occurs
+at rate $M$ between subpopulations. It can be shown \cite{strobeck1987} that $\BE T_{11} = \BE T_{22} = D$. $\BE T_{12}$ satisfies the recursion 
+\begin{equation}
+\BE T_{12} = \frac{1}{(D-1)M}+\frac{D-2}{D-1}\BE T_{12}  + \frac{1}{D-1} \BE T_{11}\text{.}
+\end{equation}
+with solution $\BE T_{12}=1+M^{-1}$. This results in the equation in figure \ref{tab:models}. The derivations for the hierarchical island models is marginally more complicated, but similar. It is given in \cite{slatkin1991}.
+
+\paragraph*{Admixture models}
+These are the model for which the $F$-statistics were originally developed. Many details, applications, and the origin of the path representation are found in \cite{patterson2012}. For simplicity, we look at the simplest possible tree of size four, where $\POPX$ is admixed from $\POP1$ and $\POP2$ with contributions $\alpha$ and $\beta =(1-\alpha)$, respectively. We assume that all populations have the same size, and that this size is one. Then,
+\begin{align}
+\FX3(\POPX; \POP1, \POP2) =& \BE T_{1X} + \BE T_{2X} - \BE T_{12} - \BE T_{XX}\nonumber\\
+=&(\alpha t_1 + \beta t_r+1) + (\alpha t_r + \beta t_1+1) - t_r-1 \nonumber \\
+&-\alpha^2 1 \ - (1-\alpha)^2 1 - 2\alpha(1-\alpha)[(1-c_x)t_r+1]\nonumber\\
+=& t_1 - 2\alpha(1-\alpha)(1-c_x) t_r 
+\end{align} 
+Here, $c_x$ is the probability that the two lineages from $\POPX$ coalesce before the admixture event.
+
+Thus, we find that $\FX3$ is negative if 
+\begin{equation}
+\frac{t_1}{(1-c_x)t_r} < 2\alpha(1-\alpha) \text{,}
+\end{equation}
+which is more likely if $\alpha$ is large, the admixture is recent and the overall coalescent is far in the past.
+
+For $\FX4$, we have, omitting the within-population coalescence time of 1:
+\begin{align*}
+\FX4(\POP1 \POPX; \POP2, \POP3) =& \BE T_{12} + \BE T_{3X} - \BE T_{13} - \BE T_{2X}\\
+=& t_r + \alpha t_r + \beta t_{23} - t_r - \alpha t_r - \beta t_{2X}\\
+=& \beta(t_{2} - t_{1})
+\end{align*} 
+
+\paragraph*{Stepping-stone models}
+For the stepping stone models, we have to solve the recursions of the Markov chains describing the location of all lineages in a sample of size 2. For the standard stepping stone model, we assumed there were four demes, all of which exchange migrants at rate $M$. This results in a Markov Chain with the following five states: i) lineages in same deme ii) lineages in demes 1 and 2, iii) lineages in demes 1 and 3, lineages in demes 1 and 4 and v) lineages in demes 2 and 3. Note that the symmetry of this system allows us to collapse some states. 
+The transition matrix for this system is 
+\begin{align}
+\left(
+\begin{array}{ccccc}
+ 1 & 0 & 0 & 0 & 0 \\
+ 2 m & 1-3 m & m & 0 & 0 \\
+ 0 & m & 1-3 m & m & m \\
+ 0 & 0 & 2 m & 1-2 m & 0 \\
+ 2 m & 0 & 2 m & 0 & 1-4 m \\
+\end{array}
+\right)
+\end{align}
+
+We can end the system once lineages are in the same deme, as the time to coalescence time is independent of the deme in isotropic migration models \cite{strobeck1987}, and cancels from the $F$-statistics.
+
+Therefore, we can find the vector $v$ of the expected time until two lineages using standard Markov Chain theory by solving $v = (\mathbf{I}-\mathbf{T})^{-1})\mathbf{1}$, where $\mathbf{T}$ is the transition matrix involving only the transitive states in the Markov chain (all but the first state), and $\mathbf{1}$ is a vector of ones. 
+
+Finding the expected coalescent time involves solving a system of 5 equations. The terms involved in calculating the $F$-statistics (Table \ref{tab:fsummary}) are the entries in $v$ corresponding to these states.
+
+The hierarchical case is similar, except there are 6 demes and 10 equations. Representing states as lineages being in demes (same), (1,2), (1,3), (1,4), (1,5), (1,6), (2,3), (2,4), (2,5), (3,4).
+\begin{align*}\left(
+\begin{array}{cccccccccc}
+ 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+ 2 m & 1-3 m & m & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+ 0 & m & 1-3 m & m & 0 & 0 & m & 0 & 0 & 0 \\
+ 0 & 0 & m & 1-3 m & m & 0 & 0 & m & 0 & 0 \\
+ 0 & 0 & 0 & m & 1-3 m & m & 0 & 0 & m & 0 \\
+ 0 & 0 & 0 & 0 & 2 m & 1-2 m & 0 & 0 & 0 & 0 \\
+ 2 m & 0 & m & 0 & 0 & 0 & 1-4 m & m & 0 & 0 \\
+ 0 & 0 & 0 & m & 0 & 0 & m & 1-4 m & m & m \\
+ 0 & 0 & 0 & 0 & 2 m & 0 & 0 & 2 m & 1-4 m & 0 \\
+ 2 m & 0 & 0 & 0 & 0 & 0 & 0 & 2 m & 0 & 1-4 m \\
+\end{array}
+\right)
+\end{align*}
+And we can solve the same equation as in the non-hierarchical case to get all pairwise coalescence times. Then, all we have to do is average the coalescence times over all possibilities. E.g. \begin{equation}
+\BE T_{1X} = \frac{v_2+ v_3 + v_6 + v_7}{4} \text{.}
+\end{equation} 
+For $\FX4$, we assume that demes 1 and 2 are in $\POP1$, demes 3 and 4 in $\POPX$ and demes 5 and 6 correspond to $\POP2$ and $\POP3$, respectively. 
+
+We average the two left demes to $\POP1$, the two right demes to $\POP2$ and the two middle demes to $\POPX$. The 
+
+\paragraph*{Range expansion model}
+We use a range expansion model with no migration \cite{peter2015}. Under that model, we assume that samples $\POP1$ and $\POP2$ are taken from demes $D_1$ and $D_2$, with $D_1$ closer to the origin of the expansion, and populations with high ids even further away from the expansion origin. Then $\BE T_{12} = t_{1} + \BE T_{11}$, where $\BE t_{1}$ is the time required for a lineage sampled further away in the expansion to end up in $D_1$. (Note that $t_{1}$ only depends on the deme that is closer to the origin). Thus, for three demes,
+\begin{align*}
+\FX3(\Q2;\Q1, \Q3) &\propto \BE T_{12} -\BE T_{13} + \BE T_{23}  - \BE T_{22} \\
+&\propto \BE T_{11} + t_{1} -\BE T_{11} - t_1 + \BE T_{22} + t_{2} - \BE T_{22}\\
+&\propto t_{2}
+ \text{.}
+\end{align*}
+and
+\begin{align*}
+\FX4(\Q1, \Q2;\Q3, \Q4) &\propto \BE T_{13} -\BE T_{14} + \BE T_{24}  - \BE T_{23} \\
+&\propto \BE T_{11} + t_{1} -\BE T_{11} - t_1 + \BE T_{22} + t_{2} - \BE T_{22} - t_2\\
+&= 0
+ \text{.}
+\end{align*}
+More interesting is
+\begin{align*}
+\FX4(\Q1, \Q3;\Q2, \Q4) &\propto \BE T_{12} -\BE T_{14} + \BE T_{34}  - \BE T_{23} \\
+&\propto \BE T_{11} + t_{1} - \BE T_{11} - t_1 + \BE T_{33} + t_{3} - \BE T_{22} - t_2\\
+&\propto \BE T_{33} + t_{3} - \BE T_{22} - t_2
+ \text{.}
+\end{align*}
+
+
+\subsection*{Simulations}
+Simulations were performed using \texttt{ms} \cite{hudson2002}. Specific commands used are 
+
+\texttt{ms 1201 100 -t 10 -I 13 100 100 100 100 100 100 100 100 100 100 100 100 1 -ej 0.01 2 1 -ej 0.02 3 1 -ej 0.04 4 1 -ej 0.06 5 1 -ej 0.08 6 1 -ej 0.10 7 1 -ej 0.12 8 1 -ej 0.14 9 1 -ej 0.16 10 1 -ej 0.16 11 1 -ej 0.3 12 1 -ej 0.31 13 1 
+}
+
+for the outgroup-$\FX3$-statistic (Figure \ref{fig:f3_sims}A),
+
+\texttt{ms 301 100 -t 10 -I 4 100 100 100 1 -es 0.001 2 \$ALPHA \
+    -ej 0.03 2 1 -ej 0.03 5 3 -ej 0.3 3 1 -ej 0.31 4 1 }
+
+for Figure \ref{fig:f3_sims}B, where the admixture proportion \texttt{\$ALPHA} was varied in increments of
+0.025 from 0 to 0.5, with 200 data sets generated per \texttt{\$ALPHA}.
+
+Lastly, data for Figure \ref{fig:f3_sims}C was simulated using
+
+\texttt{ms 501 100 -t 50 -r 50 10000 -I 6 100 100 100 100 100 1 -es 0.001 3 \$ALPHA -ej 0.03 3 2 -ej 0.03 7 4 -ej 0.1 2 1 -ej 0.2 4 1 -ej 0.3 5 1 -ej 0.31 6 1}
+ 
+Here, the admixture proportion \texttt{\$ALPHA} was varied in increments of
+0.1 from 0 to 1, again with 200 data sets generated per \texttt{\$ALPHA}. 
+
+
+$\FX3$ and $\FX4$-statistics were calculated using the implementation from \cite{pickrell2012}.
+
+%\nolinenumber
+\bibliography{main}
+
+
+
+%\begin{thebibliography}{10}
+
+%\end{thebibliography}
+
+
+
+
+\beginsupplement
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/f2_admixture_explain.eps}
+\end{center}
+\caption{
+{\bf Path interpretation of $\FX2$:
+} $\FX2$ is interpreted as two possible paths from $\POP1$ to $\POP2$, which we color green and blue, respectively. With probability $\alpha$, a path takes the left admixture edge, and with probability $\beta=1-\alpha$, the right one. The dotted lines give the overlap of the two paths, conditional on which admixture edge they take, and the result is summarized as the weighted sum of branches in the left-most tree. For a more detailed explanation, see \cite{patterson2012}.}
+\label{fig:explain_paths}
+\end{figure}
+
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/f3_paths.eps}
+\end{center}
+\caption{
+{\bf Schematic explanation how $\FX3$ behaves conditioned on gene tree.} Blue terms and branches correspond to positive contributions, whereas red branches and terms are subtracted. Labels represent individuals randomly sampled from that population. We see that external branches cancel out, so only the internal branches have non-zero contribution to $\FX3$. In the concordant genealogy (Panel B), the contribution is positive (with weight 2), and in the discordant genealogy (Panel C), it is negative (with weight 1). The mutation rate as constant of proportionality is omitted.
+}
+\label{fig:f3_explain}
+\end{figure}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/f4_paths.eps}
+\end{center}
+\caption{
+{\bf Schematic explanation how $\FX4$ behaves conditioned on gene tree.} Blue terms and branches correspond to positive contributions, whereas red branches and terms are subtracted. Labels represent individuals randomly sampled from that population. We see that all branches cancel out in the concordant genealogy (Panel B), and that the two discordant genealogies contribute with weight +2 and -2, respectively The mutation rate as constant of proportionality is omitted.
+}
+\label{fig:f4_explain}
+\end{figure}
+
+
+
+
+
+\end{document}
+
+
+
+
+

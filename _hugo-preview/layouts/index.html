@@ -1,0 +1,56 @@
+{{ define "main" }}
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <p class="affiliation">Peter Lab · UCLA</p>
+        <h1>What can ancient genomes tell us about human evolution?</h1>
+        {{ .Content }}
+        <div class="hero-actions">
+          <a class="button" href="{{ "publications/" | relURL }}">Explore our publications</a>
+          <a class="join-link" href="{{ "join/" | relURL }}">Join the Lab</a>
+        </div>
+      </div>
+      <figure>
+        {{ with resources.Get "lab_image.jpg" }}
+          {{ $small := .Resize "640x webp q82" }}
+          {{ $large := .Resize "1200x webp q84" }}
+          <img src="{{ $large.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1200w"
+            sizes="(max-width: 800px) 92vw, (max-width: 1240px) 50vw, 620px"
+            width="{{ $large.Width }}" height="{{ $large.Height }}" fetchpriority="high"
+            alt="A lab workstation with population genetics visualizations and a yellow planter">
+        {{ end }}
+        <figcaption>Photo by Alba Bossoms Mesa</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="shell section" aria-labelledby="selected-heading">
+    <div class="section-header">
+      <h2 id="selected-heading">Selected publications</h2>
+      <a href="{{ "publications/" | relURL }}">All publications</a>
+    </div>
+    <div class="paper-grid">
+      {{ range first 3 (where (where site.Data.publist "highlight" 1) "image" "ne" nil) }}
+        <article class="paper-preview">
+          <a class="paper-preview-image" href="{{ "publications/" | relURL }}#{{ .title | anchorize }}" tabindex="-1" aria-hidden="true">
+            <img src="{{ printf "images/pubpic/%s" .image | relURL }}" alt="" loading="lazy">
+          </a>
+          <p class="citation">{{ .journal }}{{ with .year }} · {{ . }}{{ end }}</p>
+          <h3><a href="{{ "publications/" | relURL }}#{{ .title | anchorize }}">{{ .title }}</a></h3>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+  <section class="section news-band" aria-labelledby="news-heading">
+    <div class="shell">
+      <div class="section-header">
+        <h2 id="news-heading">Lab news</h2>
+        <a href="{{ "news/" | relURL }}">News archive</a>
+      </div>
+      <div class="news-grid">
+        {{ range first 3 site.Data.news }}
+          {{ partial "news-entry.html" . }}
+        {{ end }}
+      </div>
+    </div>
+  </section>
+{{ end }}

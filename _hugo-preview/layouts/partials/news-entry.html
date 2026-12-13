@@ -1,0 +1,6 @@
+<article class="news-entry">
+  <p class="citation">{{ .date }}</p>
+  <h3>{{ .headline }}</h3>
+  {{ with .text }}<p>{{ . | plainify }}</p>{{ end }}
+  {{ if and .link .link_text }}<a href="{{ .link }}">{{ .link_text }}</a>{{ end }}
+</article>

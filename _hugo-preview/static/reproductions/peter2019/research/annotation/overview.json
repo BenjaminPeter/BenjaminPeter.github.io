@@ -1,0 +1,39 @@
+{
+  "spatial-patterns": {
+    "takeaway": "We find troughs and corridors across seven analysis panels, even though absolute population differentiation is low.",
+    "published": [
+      "We wanted to find places where genetic differentiation rises faster or more slowly than expected from geographic distance.",
+      "We model migration and within-deme diversity on a spatial grid. We identify troughs where connected areas have below-average rates in more than 95% of the posterior draws.",
+      "We compare the spatial fit with uniform migration, inspect the recurring troughs, and report differentiation alongside each panel’s fit.",
+      "Low overall differentiation helps put the peaks and troughs of the relative migration maps in context."
+    ]
+  },
+  "geography-and-history": {
+    "takeaway": "We see geographic features at continental scale and more localized patterns near language contacts and proposed historic migration routes.",
+    "published": [
+      "We wanted to understand where the estimated surfaces reflect physical geography and where population history or cultural boundaries may help explain them.",
+      "We look for geographic correspondence and compare it with prior findings. Several plausible explanations can coincide at the same boundary.",
+      "We see continental-scale troughs around the Sahara and Himalayas. At finer scales, we see additional features near language contact zones and possible historical corridors.",
+      "The spatial features give ancient DNA and other historical evidence specific hypotheses to address."
+    ]
+  },
+  "fit-comparison": {
+    "takeaway": "We use EEMS for local departures from isolation by distance and PCA for broad patterns of genetic differentiation.",
+    "published": [
+      "We compared the spatial surfaces with a familiar summary of population structure and asked how both methods represent observed genetic dissimilarities.",
+      "We fit EEMS using spatial locations and use PCA to represent major axes of genetic differentiation. The two methods emphasize different aspects of the data.",
+      "We compare observed dissimilarities with predictions and inspect the errors across the range of genetic distances.",
+      "We interpret the biplots and migration surfaces alongside the residuals to understand which features each summary captures.",
+      "We evaluate PCA and EEMS within each original study panel."
+    ]
+  },
+  "robustness": {
+    "takeaway": "We examine how SNP ascertainment, sample exclusions and grid resolution affect the estimated landscape.",
+    "published": [
+      "We wanted to know which features persist when we change the markers, geographic scale or populations included in the fit.",
+      "We interpret the surface in light of uneven sampling, uncertain locations and groups whose histories are difficult to describe with local migration.",
+      "We compare ascertainment panels, inspect posterior variance, and refit the Africa panel after excluding several populations.",
+      "We use the sensitivity results to guide interpretation of individual features, especially where sample locations are sparse."
+    ]
+  }
+}

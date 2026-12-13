@@ -1,0 +1,31 @@
+{{ define "main" }}
+  <div class="shell page-intro">
+    <h1>{{ .Title }}</h1>
+    <a class="button" href="{{ "join/" | relURL }}">Join the Lab</a>
+  </div>
+  <div class="shell directory">
+    {{ $members := .RegularPages.ByWeight }}
+    {{ $alumni := where $members "Params.alumnus" true }}
+    <section aria-labelledby="group-leader">
+      <h2 id="group-leader">Group leader</h2>
+      {{ range where $members "Params.group_leader" true }}{{ partial "person-card.html" . }}{{ end }}
+    </section>
+    <section aria-labelledby="postdoc-and-phd-students">
+      <h2 id="postdoc-and-phd-students">Postdoc and PhD Students</h2>
+      <div class="people-grid">
+        {{ range where (where $members "Params.group_leader" "ne" true) "Params.alumnus" "ne" true }}
+          {{ partial "person-card.html" . }}
+        {{ end }}
+      </div>
+    </section>
+    {{ with $alumni }}
+      <section aria-labelledby="lab-alumni">
+        <h2 id="lab-alumni">Lab alumni</h2>
+        <div class="people-grid">
+          {{ range . }}{{ partial "person-card.html" . }}{{ end }}
+        </div>
+      </section>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+  </div>
+{{ end }}

@@ -1,0 +1,28 @@
+/* Study-specific controls inside the shared Peter 2010 figure layout. */
+#figure-labs .lab, #figure-labs .runner {
+  border:1px solid var(--line);border-radius:.4rem;padding:clamp(.75rem,2.5vw,1.35rem);margin:1rem 0
+}
+#figure-labs .controls{margin:1rem 0}
+#figure-labs .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.8rem 1rem}
+#figure-labs .field{display:grid;gap:.25rem;align-content:start;min-width:0;font-size:.88rem;font-weight:650}
+#figure-labs .field :is(input,select){width:100%;min-width:0;font:inherit}
+#figure-labs .field output{color:var(--accent);font-variant-numeric:tabular-nums}
+#figure-labs .switch,#figure-labs .actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}
+#figure-labs button{padding:.35rem .65rem;border:1px solid var(--line);border-radius:.3rem;background:#fff}
+#figure-labs .switch button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+#figure-labs .table-wrap{overflow:auto}
+#figure-labs table{border-collapse:collapse;width:100%;font-size:.85rem}
+#figure-labs :is(th,td){padding:.4rem .55rem;text-align:left;border-bottom:1px solid var(--line)}
+#figure-labs .result{background:var(--soft);border-left:3px solid var(--accent);padding:.6rem .7rem;margin:.85rem 0}
+#figure-labs :is(.dataset,.source){font-size:.88rem;color:var(--muted)}
+#figure-labs .path-display{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:1rem}
+#figure-labs canvas{display:block;width:100%}
+#figure-labs #simulation-chart{height:clamp(230px,45vw,450px)}
+#figure-labs #path-chart{height:240px}
+#figure-labs .legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.85rem;margin:.6rem 0}
+#figure-labs .legend span::before{content:"";display:inline-block;width:.85em;height:.85em;background:var(--series);margin-right:.4rem}
+#figure-labs pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#audit{margin-top:2rem;color:var(--muted)}
+#audit summary{cursor:pointer;color:var(--accent)}
+#audit-items article{border-top:1px solid var(--line);padding:.75rem 0}
+@media(max-width:680px){#figure-labs .path-display{grid-template-columns:minmax(0,1fr)}}

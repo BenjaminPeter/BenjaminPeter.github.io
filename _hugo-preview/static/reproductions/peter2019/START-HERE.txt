@@ -1,0 +1,2 @@
+Open index.html in a browser. The annotated paper, figures, and tables work offline.
+workflow.zip contains the FEEMS analysis, public data and fitted outputs.

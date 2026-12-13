@@ -1,0 +1,310 @@
+"""Rebuild the analysis, figures, and offline paper companion."""
+
+import json
+from copy import deepcopy
+import re
+import shutil
+import subprocess
+import sys
+from hashlib import sha256
+from pathlib import Path
+
+from snakemake.exceptions import WorkflowError
+from snakemake.utils import update_config
+
+configfile: "config/workflow.json"
+
+BUILD = Path(config["build_dir"])
+RESULTS = str(BUILD / "figures")
+SITE = str(BUILD / "companion")
+ZIP = str(BUILD / "peter2010-figure-compare.zip")
+BANK = str(BUILD / "banks/{stage}")
+RENDER = str(BUILD / "render/{stage}")
+ARCHIVE = Path(config["published_figures"])
+COMPANION = Path(config["companion_source"])
+READER = Path(config["reader_source"])
+
+DATA_CONFIG = config["data_config"]
+SIM_SOURCE = config["simulation_config"]
+SIM_OVERRIDES = config.get("simulation_overrides", {})
+SIM_CONFIG = str(BUILD / "config/simulation.json") if SIM_OVERRIDES else SIM_SOURCE
+DATA = json.loads(Path(DATA_CONFIG).read_text())
+BASE_SIM = json.loads(Path(SIM_SOURCE).read_text())
+SIM = deepcopy(BASE_SIM)
+update_config(SIM, SIM_OVERRIDES)
+STAGES = config["stages"]
+REUSE = config["reuse_banks"]
+if isinstance(REUSE, str) and REUSE.lower() in ("true", "false"):
+    REUSE = REUSE.lower() == "true"
+if not isinstance(REUSE, bool):
+    raise WorkflowError("reuse_banks must be true or false.")
+WORKERS = config["workers_per_bank"]
+PYTHON = sys.executable
+ANALYSIS = ["analysis_config.py", "reproduce.py", "island.py", "requirements.txt"]
+GENERATED = {"research", "workflow.zip", "overview-data.js", "background-data.js",
+             "tables-data.js", "legends-data.js", "run-data.js", "original", "replicate", "content.js", "plots-data.js"}
+EMPIRICAL = [DATA["genotypes"], DATA["marker_table"]]
+S10_OPTIONS = ["--s10-sizes", *map(str, SIM["s10"]["reference_sizes"])]
+def matches_archive(name, settings):
+    digest = sha256(json.dumps(settings, sort_keys=True).encode()).hexdigest()
+    return digest == config["archive_config_sha256"][name]
+
+ARCHIVED_SETTINGS = matches_archive("data", DATA) and matches_archive("simulation", SIM)
+EXTENSION = config.get("reference_extension")
+IMPORT_STAGES = list(STAGES) if REUSE else []
+COMPUTE_STAGES = [] if REUSE else list(STAGES)
+if EXTENSION:
+    unchanged = deepcopy(SIM)
+    unchanged["main"]["reference_per_model"] = BASE_SIM["main"]["reference_per_model"]
+    unchanged["s10"]["reference_sizes"] = BASE_SIM["s10"]["reference_sizes"]
+    if REUSE or not (matches_archive("data", DATA) and matches_archive("simulation", unchanged)):
+        raise WorkflowError("Reference extension requires the archived settings apart from reference counts.")
+    IMPORT_STAGES = ["supplement", "chimpanzees"]
+    COMPUTE_STAGES = ["s10"]
+    BASE_COUNT = EXTENSION.get("base_count", BASE_SIM["main"]["reference_per_model"])
+    extra = SIM["main"]["reference_per_model"] - BASE_COUNT
+    size = EXTENSION["batch_size"]
+    if min(size, extra) < 1 or max(SIM["s10"]["reference_sizes"]) > SIM["main"]["reference_per_model"]:
+        raise WorkflowError("Reference extension must increase the bank and cover all Figure S10 sizes.")
+    CHUNK_COUNTS = [min(size, extra - i) for i in range(0, extra, size)]
+    CHUNK = str(BUILD / "reference/{model}/{batch}.npz")
+    INITIAL_BANK = EXTENSION.get("base_bank", str(ARCHIVE / STAGES["main"]["banks"][0]))
+
+if REUSE and not ARCHIVED_SETTINGS:
+    raise WorkflowError("The supplied banks correspond to the archived settings. Set reuse_banks=false for edited data or simulation configurations.")
+if ARCHIVE.resolve() == Path(RESULTS).resolve():
+    raise WorkflowError("Choose a build directory separate from the archived results.")
+
+wildcard_constraints:
+    stage="|".join(map(re.escape, STAGES))
+
+shell.prefix("export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1; ")
+
+def files_under(location, exclude=()):
+    return [str(path) for path in sorted(location.rglob("*"))
+            if path.is_file() and not path.name.startswith(".")
+            and not set(exclude).intersection(path.relative_to(location).parts)]
+
+def bank_files(wildcards):
+    entry = STAGES[wildcards.stage]
+    return [str(ARCHIVE / entry["subdirectory"] / name) for name in entry["banks"]]
+
+def script_for(wildcards):
+    return STAGES[wildcards.stage]["script"]
+
+def empirical_for(wildcards):
+    return EMPIRICAL if wildcards.stage == "chimpanzees" else []
+
+def bank_path(stage):
+    entry = STAGES[stage]
+    return str(Path(BANK.format(stage=stage)) / entry["banks"][0])
+
+def base_options():
+    return ["--base-bank", bank_path("main")]
+
+def simulation_options(stage):
+    if stage == "s10":
+        return base_options() + S10_OPTIONS
+    return []
+
+def render_options(stage):
+    if stage == "main":
+        return ["--bank", bank_path(stage)]
+    if stage == "supplement":
+        return base_options() + ["--bank", bank_path(stage), "--skip-s10"]
+    if stage == "s10":
+        return base_options() + S10_OPTIONS + ["--s10-bank", bank_path(stage)]
+    return ["--bank-directory", BANK.format(stage=stage)]
+
+def check_bank(folder, stage):
+    for name in STAGES[stage]["banks"]:
+        if not (Path(folder) / name).is_file():
+            raise WorkflowError(f"{stage} bank is missing {name}")
+
+
+rule all:
+    input: ZIP if ARCHIVED_SETTINGS else RESULTS
+
+
+rule results:
+    input: RESULTS
+
+
+if SIM_OVERRIDES:
+    rule effective_simulation_config:
+        input: SIM_SOURCE
+        output: SIM_CONFIG
+        params: settings=SIM
+        run:
+            target = Path(output[0])
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(params.settings, indent=2) + "\n")
+
+
+if IMPORT_STAGES:
+    rule import_bank:
+        input:
+            archive=bank_files,
+            configs=[DATA_CONFIG, SIM_CONFIG]
+        output: directory(BANK)
+        wildcard_constraints: stage="|".join(IMPORT_STAGES)
+        run:
+            destination = Path(output[0])
+            destination.mkdir(parents=True)
+            for file in input.archive:
+                shutil.copyfile(file, destination / Path(file).name)
+            check_bank(destination, wildcards.stage)
+
+if COMPUTE_STAGES:
+    rule simulate_bank:
+        input:
+            script=script_for,
+            code=ANALYSIS,
+            data=DATA_CONFIG,
+            simulation=SIM_CONFIG,
+            empirical=empirical_for,
+            base=lambda wc: BANK.format(stage="main") if wc.stage == "s10" else []
+        output: directory(BANK)
+        wildcard_constraints: stage="|".join(COMPUTE_STAGES)
+        params:
+            python=PYTHON,
+            options=lambda wc: simulation_options(wc.stage)
+        threads: WORKERS
+        log: str(BUILD / "logs/simulate-{stage}.log")
+        shell:
+            """
+            PETER2010_DATA_CONFIG={input.data:q} PETER2010_SIMULATION_CONFIG={input.simulation:q} \
+              {params.python:q} {input.script:q} --output {output:q} --workers {threads} \
+              --simulate-only {params.options:q} > {log:q} 2>&1
+            """
+
+
+if EXTENSION:
+    rule reference_chunk:
+        input:
+            script="workflow/extend_reference.py",
+            code=ANALYSIS,
+            archive=INITIAL_BANK,
+            data=DATA_CONFIG,
+            simulation=SIM_CONFIG
+        output: CHUNK
+        wildcard_constraints: model="PSC|RFI", batch="[0-9]+"
+        params:
+            python=PYTHON,
+            seed=EXTENSION["seed"],
+            base_count=BASE_COUNT,
+            replicates=lambda wc: CHUNK_COUNTS[int(wc.batch)]
+        threads: EXTENSION["workers_per_batch"]
+        log: str(BUILD / "logs/reference-{model}-{batch}.log")
+        shell:
+            """
+            PETER2010_DATA_CONFIG={input.data:q} PETER2010_SIMULATION_CONFIG={input.simulation:q} \
+              {params.python:q} {input.script:q} simulate --model {wildcards.model:q} \
+              --batch {wildcards.batch} --seed {params.seed} --count {params.replicates} \
+              --workers {threads} --archive {input.archive:q} --base-count {params.base_count} \
+              --output {output:q} > {log:q} 2>&1
+            """
+
+
+    rule assemble_reference_bank:
+        input:
+            script="workflow/extend_reference.py",
+            code=ANALYSIS,
+            archive=INITIAL_BANK,
+            data=DATA_CONFIG,
+            simulation=SIM_CONFIG,
+            psc=expand(CHUNK, model="PSC", batch=range(len(CHUNK_COUNTS))),
+            rfi=expand(CHUNK, model="RFI", batch=range(len(CHUNK_COUNTS)))
+        output: directory(BANK.format(stage="main"))
+        params:
+            python=PYTHON,
+            seed=EXTENSION["seed"],
+            size=EXTENSION["batch_size"]
+        shell:
+            """
+            PETER2010_DATA_CONFIG={input.data:q} PETER2010_SIMULATION_CONFIG={input.simulation:q} \
+              {params.python:q} {input.script:q} assemble --archive {input.archive:q} \
+              --seed {params.seed} --batch-size {params.size} --psc {input.psc:q} \
+              --rfi {input.rfi:q} --output {output:q}
+            """
+
+
+rule render_stage:
+    input:
+        script=script_for,
+        code=ANALYSIS,
+        data=DATA_CONFIG,
+        simulation=SIM_CONFIG,
+        empirical=empirical_for,
+        bank=BANK,
+        base=lambda wc: BANK.format(stage="main") if wc.stage in ("supplement", "s10") else []
+    output: directory(RENDER)
+    params:
+        python=PYTHON,
+        options=lambda wc: render_options(wc.stage)
+    log: str(BUILD / "logs/render-{stage}.log")
+    shell:
+        """
+        PETER2010_DATA_CONFIG={input.data:q} PETER2010_SIMULATION_CONFIG={input.simulation:q} \
+          {params.python:q} {input.script:q} --output {output:q} --workers 1 \
+          {params.options:q} > {log:q} 2>&1
+        """
+
+
+rule collect_results:
+    input:
+        renders=expand(RENDER, stage=list(STAGES)),
+        banks=expand(BANK, stage=list(STAGES)),
+        data=DATA_CONFIG,
+        simulation=SIM_CONFIG
+    output: directory(RESULTS)
+    params:
+        inventory=STAGES,
+        figure_order=config["figure_order"]
+    run:
+        root = Path(output[0])
+        configuration = root / "config"
+        configuration.mkdir(parents=True)
+        shutil.copyfile(input.data, configuration / "data.json")
+        shutil.copyfile(input.simulation, configuration / "simulation.json")
+        for stage, entry, render, bank in zip(STAGES, STAGES.values(), input.renders, input.banks, strict=True):
+            check_bank(bank, stage)
+            destination = root / entry["subdirectory"]
+            destination.mkdir(parents=True, exist_ok=True)
+            for folder, names in ((Path(render), entry["outputs"]), (Path(bank), entry["banks"])):
+                for name in names:
+                    shutil.copyfile(folder / name, destination / name)
+        panels = [root / name for name in params.figure_order]
+        subprocess.run(["pdfunite", *panels, root / "recreated-figures.pdf"], check=True)
+
+
+rule build_companion:
+    input:
+        results=RESULTS,
+        script=str(COMPANION / "prepare_assets.py"),
+        files=files_under(COMPANION / "dist", GENERATED) + files_under(READER),
+        sources=[file for folder in DATA["source_directories"] for file in files_under(Path(folder))],
+        companion_data=[str(path) for path in sorted(COMPANION.glob("*.json"))],
+        configs=["config/workflow.json", "config/run-100k.json", "config/run-1m.json", DATA_CONFIG, SIM_CONFIG],
+        code=ANALYSIS + ["README.md", "Snakefile", "supplement.py", "chimpanzees.py", "workflow/package.py", "workflow/extend_reference.py"]
+    output: directory(SITE)
+    params:
+        python=PYTHON,
+        template=str(COMPANION / "dist"),
+        reader=str(READER),
+        matches=bool(ARCHIVED_SETTINGS or EXTENSION)
+    run:
+        if not params.matches:
+            raise WorkflowError("Custom simulation settings other than reference extensions require a review of companion text. Use snakemake results for those runs.")
+        subprocess.run(
+            [params.python, input.script, "--figures", input.results, "--dist", output[0],
+             "--template", params.template, "--reader", params.reader],
+            check=True,
+        )
+
+
+rule package_companion:
+    input: site=SITE, script="workflow/package.py"
+    output: ZIP
+    params: python=PYTHON
+    shell: "{params.python:q} {input.script:q} {input.site:q} {output:q}"

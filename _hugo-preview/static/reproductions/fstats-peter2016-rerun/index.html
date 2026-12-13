@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Admixture, Population Structure, and F-Statistics · Peter Lab</title>
+<link rel="stylesheet" href="../../preview.css"><link rel="stylesheet" href="../reader-rerun/reader.css">
+<script defer src="../reader-rerun/reader.js"></script>
+<script defer src="https://embed.altmetric.com/assets/embed.js"></script>
+</head><body data-study="fstats-peter2016"><a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="../../">Peter Lab <span>UCLA</span></a>
+      
+      <nav aria-label="Main navigation">
+        
+          
+            <a href="../../">Home</a>
+          
+        
+          
+            <a href="../../people/">Team</a>
+          
+        
+          
+            <a href="../../publications/">Publications</a>
+          
+        
+          
+            <a href="../../software/">Software</a>
+          
+        
+          
+            <a href="../../ai-teaching/">AI Teaching</a>
+          
+        
+          
+            <details class="nav-dropdown">
+              <summary>Annotated Papers</summary>
+              <ul>
+                <li><a href="../../reproductions/">All annotated papers</a></li>
+                
+                  <li><a href="../../reproductions/peter2010/">Peter et al. 2010</a></li>
+                
+                  <li><a href="../../reproductions/fstats-peter2016/">Peter 2016</a></li>
+                
+                  <li><a href="../../reproductions/peter2019/">Peter et al. 2019</a></li>
+                
+                  <li><a href="../../reproductions/iasi2021/">Iasi et al. 2021</a></li>
+                
+              </ul>
+            </details>
+          
+        
+          
+            <a href="../../news/">News</a>
+          
+        
+          
+            <a href="../../join/" class="nav-join">Join the Lab</a>
+          
+        
+      </nav>
+    </div>
+  </header>
+<main id="main" class="shell" tabindex="-1">
+<header class="study-header">
+<p class="citation">Benjamin M. Peter · Genetics 202, 1485–1501 (2016)</p><h1>Admixture, Population Structure, and F-Statistics</h1>
+<div class="study-links"><a href="https://doi.org/10.1534/genetics.115.183913">Published paper</a> <a href="../fstats-peter2016/index.html">Earlier companion</a></div>
+</header>
+<nav class="reader-nav" aria-label="Study navigation"><a href="#overview" data-view-link>Overview</a><a href="#paper" data-view-link>Paper</a><a href="#equations" data-view-link>Equations</a><a href="#figures" data-view-link>Figures</a><a href="#tables" data-view-link>Tables</a><a href="#background" data-view-link>Background &amp; references</a><a href="#build" data-view-link>How this was built</a></nav>
+<div class="view" data-view="overview">
+<section aria-labelledby="glance"><h2 id="glance">Study at a glance</h2><p class="lead">How can differences in DNA tell us whether populations split, mixed, or stayed connected? I connect three measures of shared genetic change to the branches of population trees and to the ancestry of individual DNA sequences, then use those connections to examine where the tests can mislead.</p></section>
+<section aria-labelledby="findings"><h2 id="findings">Main findings</h2><ol class="findings"><li><h3><a href="#claim-drift">The same drift contrast has several interpretations</a></h3><p>I connect differences in allele frequencies with loss of diversity, shared branches and the time until two copies of DNA share an ancestor.</p><p><a href="#1/methods?claim=drift">Figure 1</a> · <a href="../fstats-peter2016/materials/results/model-checks.json">Evidence record</a></p></li><li><h3><a href="#claim-divergence">An outgroup contrast can track divergence under the model</a></h3><p>With a suitable distant reference, I compare which populations share more genetic history and how this behaves when errors vary across samples.</p><p><a href="#5/methods?claim=divergence">Figure 5</a> · <a href="../fstats-peter2016/materials/results/figure5a-seeds.csv">Evidence record</a></p></li><li><h3><a href="#claim-admixture">A negative three-population contrast depends on the balance of drift</a></h3><p>Mixing can produce a negative F₃. Drift after mixing can hide that signal.</p><p><a href="#5/methods?claim=admixture">Figure 5</a> · <a href="../fstats-peter2016/materials/results/figure5b.csv">Evidence record</a></p></li><li><h3><a href="#claim-quartet">Four-population contrasts can test symmetry and estimate mixture</a></h3><p>A quartet can expose asymmetry in a proposed tree. With an appropriate reference graph, a ratio of two quartet contrasts can translate shared drift into ancestry fraction.</p><p><a href="#6/methods?claim=quartet">Figure 6</a> · <a href="../fstats-peter2016/materials/results/figure5c-pooled.csv">Evidence record</a></p></li><li><h3><a href="#claim-structure">Population structure can produce signals associated with admixture</a></h3><p>Spatial structure and how we combine sampling locations can change the sign of a test. Interpretation requires an explicit demographic alternative.</p><p><a href="#7/methods?claim=structure">Figure 7</a> · <a href="../fstats-peter2016/materials/results/model-checks.json">Evidence record</a></p></li></ol></section>
+<section aria-labelledby="followup"><div class="attention"><h2 id="followup">Commentary and follow-up</h2>
+<div class="altmetric-embed" data-badge-type="donut" data-hide-no-mentions="true" data-doi="10.1534/genetics.115.183913"></div>
+<a class="altmetric-details" href="https://www.altmetric.com/details/5114358"><img src="https://api.altmetric.com/donut/5114358_64x64.png" alt="" width="48" height="48" hidden>Altmetric attention</a></div>
+<ul><li><strong><a href="https://link.springer.com/article/10.1007/s11538-020-00850-8">Oteo-García and Oteo (2021), A Geometrical Framework for f-Statistics</a></strong><p>Derives the four-population tree constraints in a geometric formulation and connects them to coalescence-time contrasts and mixture ratios.</p></li><li><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9014194/">Peter (2022), A geometric relationship with principal component analysis</a></strong><p>Represents the three statistics as distances and projections in principal-component space, and examines how a low-dimensional projection can change the displayed contrasts.</p></li></ul>
+<p class="muted">Title, DOI and forward citations checked on November 29, 2026.</p></section></div><div class="view" data-view="paper" hidden><h2>Paper</h2><p>Selected passages from the copyedited manuscript. The full text, equations, and bibliography are in the PDF.</p>
+<p><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf">Read the full paper (PDF)</a> · <a href="#claim-outline">Claim outline</a></p>
+<nav class="section-links" aria-label="Paper sections"><a href="#paper/section-abstract">Abstract</a> <a href="#paper/section-introduction">Introduction</a> <a href="#paper/section-results">Methods and Results</a> <a href="#paper/section-discussion">Discussion</a></nav>
+<div class="prose"><section id="paper/section-abstract" tabindex="-1"><h3>Abstract</h3><div id="paper/drift" tabindex="-1"><p>Many questions about human genetic history can be addressed by examining the patterns of shared genetic variation between sets of populations.</p><aside class="annotation"><a href="#claim-drift">The same drift contrast has several interpretations</a> · <a href="#equations/drift-definition">Derivation · Eq. 1</a></aside></div></section><section id="paper/section-introduction" tabindex="-1"><h3>Introduction</h3><div id="paper/treeness" tabindex="-1"><p>Most applications of the F-statistic-framework can be phrased in terms of the following six questions:</p></div></section><section id="paper/section-results" tabindex="-1"><h3>Methods and Results</h3><h4>Methods and Results · F₃ and tree metrics</h4><div id="paper/paths" tabindex="-1"><p>If F₂ in Equation 20b is generalized to an arbitrary tree metric, Equation 20b is known as the Gromov product</p><aside class="annotation"><a href="#equations/three-point">Derivation · Eq. 20b</a></aside></div><h4>Methods and Results · Outgroup F₃</h4><div id="paper/divergence" tabindex="-1"><p>This measures the shared drift (or shared branch) of U with the populations from the panel, and high F₃-values imply close relatedness.</p><aside class="annotation"><a href="#claim-divergence">An outgroup contrast can track divergence under the model</a></aside></div><h4>Methods and Results · F₃ admixture test</h4><div id="paper/negative-f3" tabindex="-1"><p>I performed a small simulation study to test the accuracy of Equation 22.</p><aside class="annotation"><a href="#claim-admixture">A negative three-population contrast depends on the balance of drift</a></aside></div><h4>Methods and Results · Admixture proportion</h4><div id="paper/mixture" tabindex="-1"><p>Both estimators perform very well, but (31) performs slightly better in cases where the admixture proportion is low.</p><aside class="annotation"><a href="#claim-quartet">Four-population contrasts can test symmetry and estimate mixture</a> · <a href="#equations/quartet-contrast">Derivation · Eq. 24b</a></aside></div></section><section id="paper/section-discussion" tabindex="-1"><h3>Discussion</h3><div id="paper/population-structure" tabindex="-1"><p>There are three main ways to interpret F-statistics:</p><aside class="annotation"><a href="#claim-structure">Population structure can produce signals associated with admixture</a></aside></div></section></div></div><div class="view" data-view="outline" hidden><h2>Claim outline</h2><p>Editorial paraphrases in the author’s or authors’ voice.</p>
+<p><a href="#paper">Back to the paper</a></p>
+<label for="claim-search">Search claims and evidence</label>
+<input type="search" id="claim-search" placeholder="Search the outline">
+<p id="claim-count" role="status">5 claims</p><article id="claim-drift" class="claim ruled" data-claim tabindex="-1">
+<h3>The same drift contrast has several interpretations</h3><p class="status">Derivation checked</p>
+<h4>Motivation</h4><p>I connect differences in allele frequencies with loss of diversity, shared branches and the time until two copies of DNA share an ancestor.</p>
+<h4>Assumptions</h4><p>The branch interpretation uses additive drift on a tree. Alternative ancestry paths require weighting over possible ancestral paths.</p>
+<h4>Evidence</h4><p>Expand the allele-frequency contrasts and use the shared path terms to read off branch contributions. The deterministic checks confirm terminal-edge cancellation in the quartet contrasts.</p>
+<p><a href="#paper/drift">Paper passage</a> · <a href="../fstats-peter2016/materials/results/model-checks.json">Saved analysis output</a></p>
+<p>Compare figures · <a href="#1/methods?claim=drift">Figure 1</a> · <a href="#2/methods?claim=drift">Figure 2</a> · <a href="#3/methods?claim=drift">Figure 3</a> · <a href="#4/methods?claim=drift">Figure 4</a> · <a href="#S1/methods?claim=drift">Figure S1</a> · <a href="#S2/methods?claim=drift">Figure S2</a> · <a href="#S3/methods?claim=drift">Figure S3</a></p>
+<h4>Connections</h4><ul><li>The drift interpretation supplies the shared-history measure. <a href="#claim-divergence">An outgroup contrast can track divergence under the model</a></li><li>Ancestry paths explain the sign of the three-population statistic. <a href="#claim-admixture">A negative three-population contrast depends on the balance of drift</a></li><li>Signed overlap explains the symmetry contrast. <a href="#claim-quartet">Four-population contrasts can test symmetry and estimate mixture</a></li></ul></article><article id="claim-divergence" class="claim ruled" data-claim tabindex="-1">
+<h3>An outgroup contrast can track divergence under the model</h3><p class="status">Ranking recovered under the reconstruction, effect sizes discrepant</p>
+<h4>Motivation</h4><p>With a suitable distant reference, I compare which populations share more genetic history and how this behaves when errors vary across samples.</p>
+<h4>Assumptions</h4><p>The theoretical proportionality assumes the stipulated outgroup tree. The rerun uses a reconstructed sequencing-error process because the realized errors are unavailable.</p>
+<h4>Evidence</h4><p>Figure 5A’s published distance versus outgroup F₃ R² values are 0.73 and 0.90. The rerun’s clean values are 0.986 and 0.995. With errors, their ranges across 11 seeds are 0.002–0.438 and 0.902–0.987.</p>
+<p><a href="#paper/divergence">Paper passage</a> · <a href="../fstats-peter2016/materials/results/figure5a-seeds.csv">Saved analysis output</a></p>
+<p>Compare figures · <a href="#5/methods?claim=divergence">Figure 5</a></p>
+<h4>Connections</h4><ul><li>The outgroup example applies the drift contrast to a restricted tree. <a href="#claim-drift">The same drift contrast has several interpretations</a></li></ul></article><article id="claim-admixture" class="claim ruled" data-claim tabindex="-1">
+<h3>A negative three-population contrast depends on the balance of drift</h3><p class="status">Sign transition reproduced</p>
+<h4>Motivation</h4><p>Mixing can produce a negative F₃. Drift after mixing can hide that signal.</p>
+<h4>Assumptions</h4><p>The prediction uses a pulse and specified split times. Positive post-mixture drift competes with the negative contribution from pairs of lineages tracing to different sources.</p>
+<h4>Evidence</h4><p>In Figure 5B, simulated and predicted mean F₃ first fall below zero at 0.075 on the saved 0.025-spaced grid. The wider reproduced replicate spread leaves the original dispersion unresolved.</p>
+<p><a href="#paper/negative-f3">Paper passage</a> · <a href="../fstats-peter2016/materials/results/figure5b.csv">Saved analysis output</a></p>
+<p>Compare figures · <a href="#5/methods?claim=admixture">Figure 5</a> · <a href="#S2/methods?claim=admixture">Figure S2</a></p>
+<h4>Connections</h4><ul><li>The negative test applies the path interpretation to a pulse. <a href="#claim-drift">The same drift contrast has several interpretations</a></li><li>The admixture sign has a structured-population alternative. <a href="#claim-structure">Population structure can produce signals associated with admixture</a></li></ul></article><article id="claim-quartet" class="claim ruled" data-claim tabindex="-1">
+<h3>Four-population contrasts can test symmetry and estimate mixture</h3><p class="status">Derivation checked with pooling sensitivity</p>
+<h4>Motivation</h4><p>A quartet can expose asymmetry in a proposed tree. With an appropriate reference graph, a ratio of two quartet contrasts can translate shared drift into ancestry fraction.</p>
+<h4>Assumptions</h4><p>The ratio relies on the ancestry-weighted numerator and matching reference denominator. The admixture-rank argument uses disjoint contrasts.</p>
+<h4>Evidence</h4><p>The deterministic quartet coefficients have opposite signs for the two incompatible splits. In Figure 5C the F₄ ratio’s mean grid-point absolute error drops from 0.680 for one region to 0.0207 when numerators and denominators are pooled over 100 regions.</p>
+<p><a href="#paper/mixture">Paper passage</a> · <a href="../fstats-peter2016/materials/results/figure5c-pooled.csv">Saved analysis output</a></p>
+<p>Compare figures · <a href="#6/methods?claim=quartet">Figure 6</a> · <a href="#5/methods?claim=quartet">Figure 5</a> · <a href="#S3/methods?claim=quartet">Figure S3</a></p>
+<h4>Connections</h4><ul><li>The quartet compares two paths in the drift representation. <a href="#claim-drift">The same drift contrast has several interpretations</a></li><li>Quartet asymmetry can arise in the finite line. <a href="#claim-structure">Population structure can produce signals associated with admixture</a></li></ul></article><article id="claim-structure" class="claim ruled" data-claim tabindex="-1">
+<h3>Population structure can produce signals associated with admixture</h3><p class="status">Qualitative signs supported with coefficient discrepancies</p>
+<h4>Motivation</h4><p>Spatial structure and how we combine sampling locations can change the sign of a test. Interpretation requires an explicit demographic alternative.</p>
+<h4>Assumptions</h4><p>The examples solve expected pairwise meeting or coalescence times in idealized demes and average across the sampling groups drawn in the figure.</p>
+<h4>Evidence</h4><p>The finite-line example gives nonzero F₄ and pooling six demes as three adjacent pairs gives negative F₃. The four-deme first-meeting calculation gives −1/(7M), versus −8/(7M) in the artwork for its F₄ ordering.</p>
+<p><a href="#paper/population-structure">Paper passage</a> · <a href="../fstats-peter2016/materials/results/model-checks.json">Saved analysis output</a></p>
+<p>Compare figures · <a href="#7/methods?claim=structure">Figure 7</a></p>
+<h4>Connections</h4><ul><li>The finite line limits how specifically a negative F₃ diagnoses a pulse. <a href="#claim-admixture">A negative three-population contrast depends on the balance of drift</a></li><li>Spatial structure supplies an alternative to the quartet pulse interpretation. <a href="#claim-quartet">Four-population contrasts can test symmetry and estimate mixture</a></li></ul></article></div><div class="view" data-view="equations" hidden><h2>Equations</h2><nav class="section-links" aria-label="Equation index"><a href="#equations/drift-definition">Squared difference measures drift</a> <a href="#equations/three-point">Recovering the three-population contrast</a> <a href="#equations/quartet-contrast">Quartet symmetry as a distance difference</a></nav><article id="equations/drift-definition" class="ruled" tabindex="-1">
+<h3>Squared difference measures drift</h3><p><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=4">Eq. 1</a> · <a href="#paper/drift">Related paper passage</a>
+· <a href="#claim-drift">Linked claim</a></p>
+<div class="formula" tabindex="0" aria-label="Squared difference measures drift"><math display="block"><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo><mo>=</mo><mi>E</mi><mo>[</mo><msup><mrow><mo>(</mo><msub><mi>p</mi><mi>A</mi></msub><mo>−</mo><msub><mi>p</mi><mi>B</mi></msub><mo>)</mo></mrow><mn>2</mn></msup><mo>]</mo></math></div>
+<p>Square the frequency difference so positive and negative changes both contribute. In a drift-only descendant model, conditional mean frequency equals ancestral frequency. The cross term with the ancestral frequency therefore vanishes, leaving the increase in variance used in Eq. 2.</p><details class="symbols" open><summary>Symbols</summary><p>A and B are population labels, p is an allele frequency, and E averages over the evolutionary process.</p></details>
+</article><article id="equations/three-point" class="ruled" tabindex="-1">
+<h3>Recovering the three-population contrast</h3><p><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=8">Eq. 20b</a> · <a href="#paper/paths">Related paper passage</a>
+· <a href="#claim-admixture">Linked claim</a></p>
+<div class="formula" tabindex="0" aria-label="Recovering the three-population contrast"><math display="block"><msub><mi>F</mi><mn>3</mn></msub><mo>(</mo><mi>A</mi><mo>;</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>A</mi><mo>,</mo><mi>B</mi><mo>)</mo><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>A</mi><mo>,</mo><mi>C</mi><mo>)</mo><mo>−</mo><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>)</mo></mrow><mn>2</mn></mfrac></math></div>
+<p>Expand the three squares. The terms reduce to twice the product of the A–B and A–C frequency differences. On an additive three-tip tree the branch shared by both paths contributes positively. Under a pulse, different ancestry paths can give an opposing overlap.</p><details class="symbols" open><summary>Symbols</summary><p>A is the tested population. B and C are references. The contrasts are in squared allele-frequency units.</p></details>
+</article><article id="equations/quartet-contrast" class="ruled" tabindex="-1">
+<h3>Quartet symmetry as a distance difference</h3><p><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=9">Eq. 24b</a> · <a href="#paper/mixture">Related paper passage</a>
+· <a href="#claim-quartet">Linked claim</a></p>
+<div class="formula" tabindex="0" aria-label="Quartet symmetry as a distance difference"><math display="block"><mn>2</mn><msub><mi>F</mi><mn>4</mn></msub><mo>=</mo><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>A</mi><mo>,</mo><mi>D</mi><mo>)</mo><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>B</mi><mo>,</mo><mi>C</mi><mo>)</mo><mo>−</mo><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>A</mi><mo>,</mo><mi>C</mi><mo>)</mo><mo>−</mo><msub><mi>F</mi><mn>2</mn></msub><mo>(</mo><mi>B</mi><mo>,</mo><mi>D</mi><mo>)</mo></math></div>
+<p>The difference of sums cancels each terminal contribution on an additive tree. The AB|CD split also cancels the internal contribution. The other two splits give equal-magnitude, opposite-signed coefficients.</p><details class="symbols" open><summary>Symbols</summary><p>F₄ is ordered (A, B; C, D). Swapping one pair reverses its sign.</p></details>
+</article><p><a href="../fstats-peter2016/#equations">Extended derivation record</a></p></div><div class="view" data-view="figures" hidden><div id="figure-index"><h2>Figures</h2><ul><li><a href="#1">1 · Population phylogeny and admixture graph</a></li><li><a href="#2">2 · Interpretation of F-statistics</a></li><li><a href="#3">3 · Measures of genetic drift</a></li><li><a href="#4">4 · F₂ in individual genealogies</a></li><li><a href="#5">5 · Simulation results</a></li><li><a href="#6">6 · Applications of F₄</a></li><li><a href="#7">7 · Expectations under population structure</a></li><li><a href="#S1">S1 · Path interpretation of F₂</a></li><li><a href="#S2">S2 · F₃ conditioned on the gene tree</a></li><li><a href="#S3">S3 · F₄ conditioned on the gene tree</a></li></ul></div><article id="figure-1" data-figure="1" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure 1 · Population phylogeny and admixture graph</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/1.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/1.png" width="1349" height="1900" alt="Published Figure 1"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/1-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/1-rerun.png" width="1500" height="600" alt="Saved comparison for Figure 1"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-1" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Sketches models with tree branches and ancestry edges.</p>
+<h4>Archived analysis</h4><p>The path explorer evaluates signed edge overlaps on editable schematic geometry.</p>
+<h4>Agreement and limits</h4><p>Schematic geometry uses illustrative edge lengths.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=2">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/19">Equation 19</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-drift">The same drift contrast has several interpretations</a></li></ul></section>
+</article><article id="figure-2" data-figure="2" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure 2 · Interpretation of F-statistics</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/2.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/2.png" width="1900" height="1432" alt="Published Figure 2"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/2-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/2-rerun.png" width="1950" height="675" alt="Saved comparison for Figure 2"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-2" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Compares population branches, path overlap, and internal gene-tree branches.</p>
+<h4>Archived analysis</h4><p>Switch among tree, admixture graph, and gene topology in the path explorer.</p>
+<h4>Agreement and limits</h4><p>The interactive examples expose individual terms using editable illustrative inputs.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=3">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/20b">Equation 20b</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-drift">The same drift contrast has several interpretations</a></li></ul></section>
+</article><article id="figure-3" data-figure="3" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure 3 · Measures of genetic drift</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/3.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/3.png" width="1264" height="1900" alt="Published Figure 3"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/3-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/3-rerun.png" width="1650" height="540" alt="Saved comparison for Figure 3"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-3" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Relates allele frequency variance, heterozygosity loss, and coalescence in one population.</p>
+<h4>Archived analysis</h4><p>Evaluate the conditional drift identities while changing the ancestral frequency and coalescence probability.</p>
+<h4>Agreement and limits</h4><p>The variables are editable model inputs. The original sketch provides the reference artwork.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=5">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/8a">Equation 8a</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-drift">The same drift contrast has several interpretations</a></li></ul></section>
+</article><article id="figure-4" data-figure="4" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure 4 · F₂ in individual genealogies</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/4.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/4.png" width="1900" height="1060" alt="Published Figure 4"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/4-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/4-rerun.png" width="1710" height="787" alt="Saved comparison for Figure 4"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-4" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Tracks internal branch contributions in concordant and discordant gene trees.</p>
+<h4>Archived analysis</h4><p>Select a quartet arrangement and inspect signed branch contributions.</p>
+<h4>Agreement and limits</h4><p>Interactive branch lengths are illustrative.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=7">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/18">Equation 18</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-drift">The same drift contrast has several interpretations</a></li></ul></section>
+</article><article id="figure-5" data-figure="5" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure 5 · Simulation results</h2>
+<p class="status">Simulation results</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/5.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/5.png" width="1900" height="867" alt="Published Figure 5"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/5-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/5-rerun.png" width="1920" height="668" alt="Saved comparison for Figure 5"></a></figure>
+</div>
+<details class="interactive" data-plot="5"><summary>Explore saved results</summary>
+<p data-plot-description>Interactive comparison using the archived analysis inputs and outputs.</p>
+<div class="plot-controls"></div><div class="chart" aria-label="Figure 5 interactive comparison"></div></details>
+<section class="ruled" id="figure-methods-5" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Compares divergence statistics, an admixture F₃ prediction, and two mixture estimators.</p>
+<h4>Archived analysis</h4><p>I compare three simulation designs. 5A. Finite-sample-corrected outgroup F₃ and between-population differences. Eleven seeds vary the simulation and population error draws. Reconstructed errors reverse the reported ranking across all seeds. 5B. Use 200 datasets per fraction and compare F₃ per segregating site with the analytical curve. Both means fall below zero at 0.075. Reproduced interquartile ranges are wider. 5C. Use 200 one-region estimates per fraction. The sensitivity run uses 24 estimates per fraction, each pooling 100 regions before division. Pooled mean errors of 0.0207 and 0.0186 recover the order of magnitude. The original batching is unspecified.</p>
+<h4>Agreement and limits</h4><p>The 5A error process is reconstructed. The 5B sign change agrees and the dispersion differs. The 5C error scale agrees in the pooled sensitivity run.</p>
+<pre><code>python replication/audit.py</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=10">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/21">Equation 21</a></li><li><a href="../fstats-peter2016/materials/audit.py">Rendering code</a></li><li><a href="../fstats-peter2016/materials/results/figure5a-clean.csv">Clean counts</a></li><li><a href="../fstats-peter2016/materials/results/figure5a-errors.csv">Error counts</a></li><li><a href="../fstats-peter2016/materials/results/figure5a-seeds.csv">Seed sensitivity</a></li><li><a href="../fstats-peter2016/materials/results/figure5b.csv">Figure 5B values</a></li><li><a href="../fstats-peter2016/materials/results/figure5c-single.csv">Single-region values</a></li><li><a href="../fstats-peter2016/materials/results/figure5c-pooled.csv">Pooled values</a></li><li><a href="../fstats-peter2016/materials/results/figure5b.csv">Saved Figure 5B data</a></li><li><a href="../fstats-peter2016/materials/reproduce.py">Simulation code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-divergence">An outgroup contrast can track divergence under the model</a></li><li><a href="#claim-admixture">A negative three-population contrast depends on the balance of drift</a></li><li><a href="#claim-quartet">Four-population contrasts can test symmetry and estimate mixture</a></li></ul></section>
+</article><article id="figure-6" data-figure="6" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure 6 · Applications of F₄</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/6.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/6.png" width="1900" height="527" alt="Published Figure 6"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/6-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/6-rerun.png" width="1770" height="570" alt="Saved comparison for Figure 6"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-6" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Illustrates the rank test and the quartet model for a mixture ratio.</p>
+<h4>Archived analysis</h4><p>The quartet and mixture controls evaluate the equations on explicit user-adjustable inputs.</p>
+<h4>Agreement and limits</h4><p>Rank examples use disjoint contrasts. Figure 5C provides the numerical estimator comparison.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=12">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/29">Equation 29</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-quartet">Four-population contrasts can test symmetry and estimate mixture</a></li></ul></section>
+</article><article id="figure-7" data-figure="7" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure 7 · Expectations under population structure</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/7.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/7.png" width="1900" height="1499" alt="Published Figure 7"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/7-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/7-rerun.png" width="1875" height="720" alt="Saved comparison for Figure 7"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-7" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Lists expected F₃ and F₄ for seven demographic models.</p>
+<h4>Archived analysis</h4><p>Compute pairwise coalescence or first-meeting times, then apply the F₃ and F₄ contrasts.</p>
+<h4>Agreement and limits</h4><p>The four-deme F₄ coefficient is −1/(7M) versus the archived −8/(7M). The six-deme F₄ contrast is −14/(55M) for the text grouping, opposite the archived sign.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf#page=14">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/35">Equation 35</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li><li><a href="../fstats-peter2016/materials/results/model-checks.json">Model contrasts</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-structure">Population structure can produce signals associated with admixture</a></li></ul></section>
+</article><article id="figure-S1" data-figure="S1" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure S1 · Path interpretation of F₂</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/S1.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/S1.png" width="1900" height="480" alt="Published Figure S1"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/S1-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/S1-rerun.png" width="1500" height="570" alt="Saved comparison for Figure S1"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-S1" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Weights possible ancestry-path pairs across an admixture edge.</p>
+<h4>Archived analysis</h4><p>The graph explorer computes weighted signed overlaps at the selected ancestry fraction.</p>
+<h4>Agreement and limits</h4><p>The caption reverses the edge associated with α². The explorer uses the explicit edge probabilities.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/supplementary_material.pdf#page=1">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/1">Equation 1</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-drift">The same drift contrast has several interpretations</a></li></ul></section>
+</article><article id="figure-S2" data-figure="S2" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure S2 · F₃ conditioned on the gene tree</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/S2.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/S2.png" width="1900" height="1048" alt="Published Figure S2"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/S2-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/S2-rerun.png" width="1710" height="787" alt="Saved comparison for Figure S2"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-S2" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Shows supporting and discordant internal branches contributing to F₃.</p>
+<h4>Archived analysis</h4><p>Use the quartet topology controls to inspect how the internal branch enters the contrast.</p>
+<h4>Agreement and limits</h4><p>Editable branch geometry illustrates the sign accounting.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/supplementary_material.pdf#page=1">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/23">Equation 23</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-drift">The same drift contrast has several interpretations</a></li><li><a href="#claim-admixture">A negative three-population contrast depends on the balance of drift</a></li></ul></section>
+</article><article id="figure-S3" data-figure="S3" hidden>
+<div class="study-links"><a href="#figures">All figures</a> <span class="return-claim" hidden></span></div>
+<h2>Figure S3 · F₄ conditioned on the gene tree</h2>
+<p class="status">Analytical or schematic figure</p>
+<div class="comparison">
+<figure><figcaption>Published artwork</figcaption><a href="../fstats-peter2016/materials/figures/S3.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/S3.png" width="1900" height="1426" alt="Published Figure S3"></a></figure>
+<figure><figcaption>Saved comparison</figcaption><a href="../fstats-peter2016/materials/figures/S3-rerun.png"><img loading="lazy" src="../fstats-peter2016/materials/figures/S3-rerun.png" width="1710" height="1140" alt="Saved comparison for Figure S3"></a></figure>
+</div>
+
+<section class="ruled" id="figure-methods-S3" tabindex="-1">
+<h3>How it was made</h3>
+<p class="return-claim" hidden></p>
+<h4>Published setup</h4><p>Shows the cancellation on a concordant tree and opposite signs on the discordant arrangements.</p>
+<h4>Archived analysis</h4><p>Count internal-edge crossings for the Eq. 24c contrast on all three quartet splits.</p>
+<h4>Agreement and limits</h4><p>The equation printed in S3 is the negative of Eq. 24c. With Eq. 24c, the AC|BD split contributes +2 and AD|BC contributes −2 in the doubled contrast. All terminal terms cancel.</p>
+<pre><code>python replication/render_schematics.py --out rendered-figures</code></pre>
+<ul><li><a href="../fstats-peter2016/materials/supplementary_material.pdf#page=2">Published source</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record</a></li><li><a href="../fstats-peter2016/#equations/28">Equation 28</a></li><li><a href="../fstats-peter2016/materials/render_schematics.py">Rendering code</a></li></ul></section>
+<section class="ruled"><h3>Linked claims</h3><ul><li><a href="#claim-drift">The same drift contrast has several interpretations</a></li><li><a href="#claim-quartet">Four-population contrasts can test symmetry and estimate mixture</a></li></ul></section>
+</article></div><div class="view" data-view="tables" hidden><h2>Tables</h2><p>Values are rounded for display. The CSVs retain their stored precision.</p><section class="ruled"><h3>Figure 5B · Simulated versus predicted F₃</h3><p>The saved means and quantiles across the mixture grid.</p>
+<p><a href="../fstats-peter2016/materials/results/figure5b.csv">Download full CSV</a></p>
+<div class="table-wrap" tabindex="0" aria-label="Figure 5B · Simulated versus predicted F₃"><table><thead><tr><th scope="col">alpha</th><th scope="col">p5</th><th scope="col">q1</th><th scope="col">median</th><th scope="col">q3</th><th scope="col">p95</th><th scope="col">observed mean per site</th><th scope="col">expected per site</th><th scope="col">observed sum mean</th><th scope="col">expected sum</th></tr></thead>
+<tbody><tr><td>0</td><td>-0.00436798</td><td>-0.000319938</td><td>0.00148748</td><td>0.0040951</td><td>0.0154137</td><td>0.00324878</td><td>0.00249014</td><td>0.415452</td><td>0.3</td></tr><tr><td>0.025</td><td>-0.00885534</td><td>-0.00149044</td><td>0.000980429</td><td>0.0051959</td><td>0.0129449</td><td>0.00182278</td><td>0.00126986</td><td>0.221904</td><td>0.154529</td></tr><tr><td>0.05</td><td>-0.00906521</td><td>-0.00266696</td><td>-0.000422636</td><td>0.00258813</td><td>0.0107352</td><td>0.000180653</td><td>0.000134645</td><td>0.0294636</td><td>0.0165175</td></tr><tr><td>0.075</td><td>-0.0119889</td><td>-0.00346993</td><td>-0.000960818</td><td>0.00164695</td><td>0.00914879</td><td>-0.00119508</td><td>-0.000917296</td><td>-0.142612</td><td>-0.114034</td></tr><tr><td>0.1</td><td>-0.0134932</td><td>-0.0048607</td><td>-0.00157119</td><td>0.00127721</td><td>0.00702382</td><td>-0.00189543</td><td>-0.00190286</td><td>-0.246402</td><td>-0.237125</td></tr><tr><td>0.125</td><td>-0.0154815</td><td>-0.0060241</td><td>-0.00230837</td><td>-0.000312065</td><td>0.00523643</td><td>-0.00316558</td><td>-0.00289097</td><td>-0.389466</td><td>-0.352756</td></tr><tr><td>0.15</td><td>-0.0153175</td><td>-0.00573357</td><td>-0.00289154</td><td>-0.000398354</td><td>0.00684307</td><td>-0.00319938</td><td>-0.00368697</td><td>-0.418258</td><td>-0.460927</td></tr><tr><td>0.175</td><td>-0.014822</td><td>-0.00611615</td><td>-0.00311051</td><td>-0.00103291</td><td>0.00577368</td><td>-0.00352508</td><td>-0.00447253</td><td>-0.460874</td><td>-0.561638</td></tr><tr><td>0.2</td><td>-0.0197576</td><td>-0.00694401</td><td>-0.00319864</td><td>-0.000573849</td><td>0.00395361</td><td>-0.00478289</td><td>-0.00517187</td><td>-0.632909</td><td>-0.654888</td></tr><tr><td>0.225</td><td>-0.0210983</td><td>-0.00783388</td><td>-0.00351705</td><td>-0.0011899</td><td>0.00489163</td><td>-0.00531439</td><td>-0.0058605</td><td>-0.671982</td><td>-0.740679</td></tr><tr><td>0.25</td><td>-0.0192645</td><td>-0.00856442</td><td>-0.00435658</td><td>-0.00203174</td><td>0.00255795</td><td>-0.0060796</td><td>-0.00639227</td><td>-0.802948</td><td>-0.81901</td></tr><tr><td>0.275</td><td>-0.0205971</td><td>-0.00825128</td><td>-0.00436954</td><td>-0.00220663</td><td>0.00244834</td><td>-0.00618782</td><td>-0.00704939</td><td>-0.796209</td><td>-0.88988</td></tr><tr><td>0.3</td><td>-0.0200577</td><td>-0.00897554</td><td>-0.00419727</td><td>-0.00114978</td><td>0.0035367</td><td>-0.00600439</td><td>-0.00748472</td><td>-0.783146</td><td>-0.953291</td></tr><tr><td>0.325</td><td>-0.0239011</td><td>-0.0098797</td><td>-0.00545294</td><td>-0.00291801</td><td>0.00104536</td><td>-0.00803031</td><td>-0.00788809</td><td>-1.05002</td><td>-1.00924</td></tr><tr><td>0.35</td><td>-0.0325608</td><td>-0.0125191</td><td>-0.00586062</td><td>-0.00245122</td><td>0.00107247</td><td>-0.00927813</td><td>-0.00813108</td><td>-1.2593</td><td>-1.05773</td></tr><tr><td>0.375</td><td>-0.0218619</td><td>-0.0108884</td><td>-0.00625265</td><td>-0.00313945</td><td>-0.00013414</td><td>-0.00831887</td><td>-0.0085737</td><td>-1.0823</td><td>-1.09876</td></tr><tr><td>0.4</td><td>-0.0239322</td><td>-0.0101405</td><td>-0.00643997</td><td>-0.00345119</td><td>4.69712e-05</td><td>-0.00845292</td><td>-0.00883358</td><td>-1.10565</td><td>-1.13233</td></tr><tr><td>0.425</td><td>-0.0343644</td><td>-0.0129725</td><td>-0.00781188</td><td>-0.00356257</td><td>-0.00065433</td><td>-0.0109222</td><td>-0.00898993</td><td>-1.45886</td><td>-1.15844</td></tr><tr><td>0.45</td><td>-0.0312319</td><td>-0.0111934</td><td>-0.00666312</td><td>-0.00368015</td><td>5.59696e-06</td><td>-0.0091876</td><td>-0.0092992</td><td>-1.18425</td><td>-1.17709</td></tr><tr><td>0.475</td><td>-0.0246879</td><td>-0.0108326</td><td>-0.00597314</td><td>-0.00354017</td><td>1.53996e-05</td><td>-0.0082501</td><td>-0.00935803</td><td>-1.0555</td><td>-1.18828</td></tr><tr><td>0.5</td><td>-0.0281383</td><td>-0.0118001</td><td>-0.00645245</td><td>-0.00371194</td><td>-0.000811753</td><td>-0.00945401</td><td>-0.00923325</td><td>-1.25993</td><td>-1.19201</td></tr></tbody></table></div></section><section class="ruled"><h3>Figure 5A · Error sensitivity</h3><p>R² across independent simulation and reconstructed error seeds.</p>
+<p><a href="../fstats-peter2016/materials/results/figure5a-seeds.csv">Download full CSV</a></p>
+<div class="table-wrap" tabindex="0" aria-label="Figure 5A · Error sensitivity"><table><thead><tr><th scope="col">seed</th><th scope="col">clean f3 r2</th><th scope="col">clean pi r2</th><th scope="col">error f3 r2</th><th scope="col">error pi r2</th><th scope="col">population 1 error</th><th scope="col">population 2 error</th><th scope="col">population 3 error</th><th scope="col">population 4 error</th><th scope="col">population 5 error</th><th scope="col">population 6 error</th><th scope="col">population 7 error</th><th scope="col">population 8 error</th><th scope="col">population 9 error</th><th scope="col">population 10 error</th><th scope="col">population 11 error</th><th scope="col">population 12 error</th></tr></thead>
+<tbody><tr><td>2016</td><td>0.985637</td><td>0.994514</td><td>0.926868</td><td>0.165638</td><td>0.00854028</td><td>0.040967</td><td>0.0100178</td><td>0.0336405</td><td>0.0424595</td><td>0.0131411</td><td>0.0121066</td><td>0.0305981</td><td>0.0204055</td><td>0.0401019</td><td>0.0318474</td><td>0.0284785</td></tr><tr><td>2017</td><td>0.984526</td><td>0.98858</td><td>0.947445</td><td>0.127126</td><td>0.0167298</td><td>0.0285685</td><td>0.0412813</td><td>0.0458004</td><td>0.0488452</td><td>0.00877027</td><td>0.0354294</td><td>0.0308033</td><td>0.040887</td><td>0.00489916</td><td>0.00198199</td><td>0.0361695</td></tr><tr><td>2018</td><td>0.978116</td><td>0.988459</td><td>0.9019</td><td>0.00554274</td><td>0.00490861</td><td>0.0243651</td><td>0.0490611</td><td>0.0390614</td><td>0.0225666</td><td>0.0444397</td><td>0.0328588</td><td>0.00405857</td><td>0.0451675</td><td>0.0132209</td><td>0.0387676</td><td>0.0271442</td></tr><tr><td>2019</td><td>0.966079</td><td>0.995018</td><td>0.950753</td><td>0.131785</td><td>0.0458875</td><td>0.0434001</td><td>0.0441413</td><td>0.0128494</td><td>0.0273796</td><td>0.0185033</td><td>0.0499807</td><td>0.035525</td><td>0.0358902</td><td>0.0422218</td><td>0.0259913</td><td>0.0193428</td></tr><tr><td>2020</td><td>0.961232</td><td>0.964361</td><td>0.950317</td><td>0.0207347</td><td>0.021792</td><td>0.047747</td><td>0.0129799</td><td>0.0378747</td><td>0.0416849</td><td>0.0226621</td><td>0.0179773</td><td>0.0162228</td><td>0.0464186</td><td>0.00705288</td><td>0.0169497</td><td>0.0305982</td></tr><tr><td>2021</td><td>0.977661</td><td>0.972791</td><td>0.975157</td><td>0.438021</td><td>0.019491</td><td>0.0151542</td><td>0.0279358</td><td>0.0136691</td><td>0.0429039</td><td>0.0244755</td><td>0.0249181</td><td>0.0303514</td><td>0.0212996</td><td>0.03587</td><td>0.0261775</td><td>0.00416369</td></tr><tr><td>2022</td><td>0.949876</td><td>0.980564</td><td>0.95481</td><td>0.290798</td><td>0.0425695</td><td>0.0140073</td><td>0.00436922</td><td>0.0405183</td><td>0.00336544</td><td>0.0287475</td><td>0.0448942</td><td>0.02923</td><td>0.015039</td><td>0.00844073</td><td>0.0398922</td><td>0.0370906</td></tr><tr><td>2023</td><td>0.979406</td><td>0.967327</td><td>0.973221</td><td>0.0670137</td><td>0.0482218</td><td>0.0343445</td><td>0.0371756</td><td>0.0103382</td><td>0.035188</td><td>0.00601882</td><td>0.0212215</td><td>0.0356933</td><td>0.0145816</td><td>0.0331962</td><td>0.0241281</td><td>0.0136635</td></tr><tr><td>2024</td><td>0.973443</td><td>0.987801</td><td>0.920377</td><td>0.160408</td><td>0.00459173</td><td>0.00434175</td><td>0.0446999</td><td>0.014512</td><td>0.0398836</td><td>0.0306653</td><td>0.00508575</td><td>0.020275</td><td>0.0274957</td><td>0.0136074</td><td>0.0441633</td><td>0.0269825</td></tr><tr><td>2025</td><td>0.992085</td><td>0.993667</td><td>0.98686</td><td>0.0859469</td><td>0.047601</td><td>0.0342848</td><td>0.00415928</td><td>0.00897825</td><td>0.0365274</td><td>0.0369302</td><td>0.0246533</td><td>0.003771</td><td>0.0186973</td><td>0.0115716</td><td>0.0322628</td><td>0.0269057</td></tr><tr><td>2026</td><td>0.987661</td><td>0.985817</td><td>0.969401</td><td>0.0020247</td><td>0.0245117</td><td>0.0451277</td><td>0.0364264</td><td>0.036631</td><td>0.041753</td><td>0.0224176</td><td>0.0179568</td><td>0.0248584</td><td>0.0225542</td><td>0.0290043</td><td>0.042015</td><td>0.0310505</td></tr></tbody></table></div></section></div><div class="view" data-view="background" hidden><h2>Background &amp; references</h2><ul><li><strong><a href="https://doi.org/10.1534/genetics.112.145037">Patterson et al. (2012)</a></strong><p>Defines and applies the admixture statistics used here, including the negative F₃ test.</p></li><li><strong><a href="https://link.springer.com/article/10.1007/s11538-020-00850-8">Oteo-García and Oteo (2021), A Geometrical Framework for f-Statistics</a></strong><p>Derives the four-population tree constraints in a geometric formulation and connects them to coalescence-time contrasts and mixture ratios.</p></li><li><strong><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9014194/">Peter (2022), A geometric relationship with principal component analysis</a></strong><p>Represents the three statistics as distances and projections in principal-component space, and examines how a low-dimensional projection can change the displayed contrasts.</p></li></ul><p><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf">Full article bibliography (PDF)</a></p></div><div class="view" data-view="build" hidden><h2>How this was built</h2>
+<p>The local source is the author’s copyedited manuscript and accompanying supplement. The figure comparisons use saved deterministic redraws and an independently seeded msprime reconstruction of Figure 5. The paper names Hudson’s ms and TreeMix for the original calculation. The saved workflow records where ambiguities in error simulation and pooling matter.</p>
+<p>Codex prepared the new claim records, evidence links, derivation guide and reader. The browser presents published artwork beside the saved analysis. Where an interactive chart is available it starts at the archived settings. Controls marked for exploration evaluate other settings.</p>
+<p>This is a new static reader dated November 29, 2026. It uses the published materials, existing transcriptions, saved outputs and their associated plotting assets. The original workflows were run for the earlier companion. This reader build did not execute fresh simulations or fits.</p>
+<p>The static app and its original analysis assets are served from adjacent Hugo directories. For local file viewing, keep the same directory layout.</p>
+<ul><li><a href="https://doi.org/10.1534/genetics.115.183913">Published article</a></li><li><a href="../fstats-peter2016/materials/fstat_copyeditor.pdf">Local paper (PDF)</a></li><li><a href="../fstats-peter2016/materials/supplementary_material.pdf">Supporting material</a></li><li><a href="../fstats-peter2016/materials/replication-record.md">Analysis record and commands</a></li><li><a href="../fstats-peter2016/workflow.zip" download>Download analysis workflow (ZIP)</a></li></ul></div></main>
+<footer class="site-footer"><div class="shell footer-inner">Peter Lab · UCLA <a href="../">Annotated Papers</a></div></footer>
+</body></html>

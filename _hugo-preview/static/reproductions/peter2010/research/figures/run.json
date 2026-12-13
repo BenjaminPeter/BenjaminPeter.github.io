@@ -1,0 +1,36 @@
+{
+  "reference_per_model": 1000000,
+  "test_per_model": 250,
+  "endpoint_replicates": 300,
+  "calibration_per_model": 500,
+  "model_neighbors": 300,
+  "parameter_neighbors": 100,
+  "seed": 2010,
+  "simulation_versions": {
+    "msprime": "1.4.5",
+    "tskit": "1.0.2",
+    "numpy": "2.0.2",
+    "scipy": "1.15.1",
+    "numba": "0.60.0",
+    "matplotlib": "3.10.8"
+  },
+  "reference_extension": {
+    "seed": 20101000,
+    "batch_size": 2500,
+    "archived_per_model": 100000,
+    "previous_extension": {
+      "seed": 2010100,
+      "batch_size": 2500,
+      "archived_per_model": 1500
+    }
+  },
+  "figure_5_loci": 200,
+  "versions": {
+    "msprime": "1.4.5",
+    "tskit": "1.0.2",
+    "numpy": "2.0.2",
+    "scipy": "1.15.1",
+    "numba": "0.60.0",
+    "matplotlib": "3.10.8"
+  }
+}

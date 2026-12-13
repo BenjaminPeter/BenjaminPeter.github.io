@@ -1,3 +1,19 @@
+- title: admixslug
+  image: admixslug-model.png
+  image_alt: Schematic of the admixslug model showing how it estimates contamination and population relationships.
+  image_credit: "Figure 2 from Sümer et al. (2026), bioRxiv"
+  image_license: { label: CC BY-NC-ND 4.0, url: "https://creativecommons.org/licenses/by-nc-nd/4.0/" }
+  description: "A Python tool for estimating contamination and population relationships from low-coverage archaic human DNA."
+  authors: Sümer et al.
+  language: Python
+  journal: bioRxiv preprint
+  year: 2026
+  link:
+    paper: https://doi.org/10.64898/2026.08.10.743885
+    paper_label: Read preprint
+    program: https://github.com/BenjaminPeter/admixslug
+  highlight: 1
+
 - title: "admixfrog"
   image: admixfrog.png
   description: "A program for local ancestry inference from low-coverage ancient DNA"

@@ -1,0 +1,287 @@
+.site-header {
+  position: relative;
+  z-index: 3;
+}
+
+.study-header {
+  padding-block: clamp(1.6rem, 5vw, 4rem) 1.6rem;
+}
+
+.study-header h1 {
+  max-width: 27ch;
+  font-size: clamp(2rem, 5.15vw, 4.4rem);
+  overflow-wrap: anywhere;
+}
+
+.study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.3rem;
+}
+
+.reader-nav {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  gap: .1rem 1.25rem;
+  border-block: 1px solid var(--line);
+  background: var(--paper);
+  padding: .45rem .2rem;
+}
+
+.reader-nav a {
+  padding: .2rem 0;
+  text-decoration: none;
+}
+
+.reader-nav a[aria-current] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: .15em;
+  font-weight: 650;
+}
+
+.view {
+  padding: 2.2rem 0 3.4rem;
+}
+
+.view > section + section {
+  margin-top: 2rem;
+}
+
+.view :is(h4, summary) {
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.view h4 {
+  margin: 1.1rem 0 .25rem;
+}
+
+.view > :is(p, ul), .prose, .claim, .ruled, .lead {
+  max-width: 74ch;
+}
+
+.lead {
+  font-size: 1.13rem;
+}
+
+.findings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0 2.2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.findings li, .ruled {
+  border-top: 1px solid var(--line);
+  margin-top: .55rem;
+  padding-top: 1rem;
+}
+
+.status, .muted {
+  color: var(--muted);
+}
+
+.status {
+  font-weight: 600;
+}
+
+.attention {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: .65rem;
+}
+
+.attention h2 {
+  margin: 0;
+}
+
+.attention .altmetric-embed {
+  margin: 4px;
+}
+
+.attention .altmetric-embed:empty {
+  display: none;
+}
+
+.altmetric-details {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  padding: .3rem .6rem;
+  font-size: .88rem;
+}
+
+.altmetric-embed:has(img, svg, iframe) + .altmetric-details img {
+  display: none;
+}
+
+.section-links {
+  border-block: 1px solid var(--line);
+  padding-block: .65rem;
+  margin-block: 1rem 1.5rem;
+}
+
+.prose section {
+  margin-top: 2.2rem;
+}
+
+.prose svg {
+  max-width: 100%;
+}
+
+.annotation {
+  border-left: 4px solid var(--accent);
+  background: var(--soft);
+  padding: .65rem .9rem;
+  margin: .2rem 0 1.1rem;
+}
+
+.claim {
+  margin-top: 1.4rem;
+}
+
+#claim-search {
+  display: block;
+  width: min(100%, 32rem);
+  margin: .4rem 0;
+  padding: .58rem;
+  border: 1px solid var(--muted);
+  border-radius: .3rem;
+  font: inherit;
+}
+
+.view :is([id], [tabindex="-1"]) {
+  scroll-margin-top: var(--reader-offset, 8rem);
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+  margin: 1.25rem 0;
+}
+
+.comparison figure {
+  border: 1px solid var(--line);
+  padding: .75rem;
+}
+
+.comparison figcaption {
+  font-weight: 650;
+  margin: 0 0 .6rem;
+}
+
+.comparison img {
+  margin-inline: auto;
+  height: auto;
+  max-height: 46rem;
+  object-fit: contain;
+}
+
+.interactive {
+  margin: 1.3rem 0;
+  padding: .7rem;
+  border: 1px solid var(--line);
+}
+
+.interactive[open] summary {
+  margin-bottom: .6rem;
+}
+
+summary {
+  cursor: pointer;
+}
+
+.plot-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1rem;
+  margin: .45rem 0;
+}
+
+.plot-controls label {
+  display: grid;
+  gap: .15rem;
+  max-width: 100%;
+}
+
+.plot-controls select {
+  max-width: 100%;
+  padding: .25rem;
+  font: inherit;
+}
+
+.chart {
+  min-height: 415px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.formula, .table-wrap, pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+.formula {
+  padding: .7rem 0;
+  font-size: 1.12rem;
+}
+
+math[display="block"] {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.symbols {
+  padding: .5rem .8rem;
+  background: var(--soft);
+  margin-bottom: 1rem;
+}
+
+.symbols p {
+  margin: .3rem 0 0;
+}
+
+pre {
+  background: var(--soft);
+  padding: .6rem;
+}
+
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: .875rem;
+}
+
+th, td {
+  text-align: left;
+  padding: .45rem .6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: var(--soft);
+}
+
+@media (max-width: 42rem) {
+  .reader-nav {
+    gap: .1rem .85rem;
+    font-size: .88rem;
+  }
+
+  .comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .view {
+    padding-top: 1.55rem;
+  }
+}

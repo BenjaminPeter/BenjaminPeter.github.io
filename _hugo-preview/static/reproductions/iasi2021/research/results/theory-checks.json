@@ -1,0 +1,15 @@
+{
+  "mean": 1500,
+  "shape": 6,
+  "distance_morgan": 0.0009,
+  "ald_integral": 0.2959262343537005,
+  "ald_closed_form": 0.2959262343537003,
+  "density_integral": 345.10348029586066,
+  "density_closed_form": 345.1034802958604,
+  "figure_1D_log_equation_20_at_half_cM": -12.626817588743812,
+  "figure_1D_log_archived_kernel_at_half_cM": -13.46063209879373,
+  "segment_kl_closed_form_at_duration_1000": 0.0003719471610874117,
+  "segment_kl_quadrature_at_duration_1000": 0.00037194716108751493,
+  "two_locus_recursion": 0.029441748212311047,
+  "two_locus_sum_of_cohorts": 0.029441748212311047
+}

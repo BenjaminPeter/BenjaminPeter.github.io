@@ -1,0 +1,9 @@
+{{ define "main" }}
+  <div class="shell page-intro"><h1>{{ .Title }}</h1></div>
+  <div class="shell prose">
+    {{ .Content }}
+    {{ range .RegularPages }}
+      <article><h2><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>{{ .Summary }}</article>
+    {{ end }}
+  </div>
+{{ end }}

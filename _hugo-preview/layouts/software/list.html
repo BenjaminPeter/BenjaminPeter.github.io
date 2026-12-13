@@ -1,0 +1,42 @@
+{{ define "main" }}
+  <div class="shell page-intro">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </div>
+  <div class="shell software-grid">
+    {{ range site.Data.software }}
+      {{ $tool := .title }}
+      {{ $paperURL := .link.paper }}
+      {{ $paperLabel := default "Read paper" .link.paper_label }}
+      <article class="software-card">
+        {{ if .image }}
+          {{ $imageURL := printf "images/pubpic/%s" .image | relURL }}
+          <figure>
+            <div class="software-figure">
+              {{ if .image_credit }}
+                <a class="source-figure" href="{{ $imageURL }}" aria-label="View full-size figure for {{ $tool }}">
+                  <img src="{{ $imageURL }}" alt="{{ .image_alt }}" loading="lazy">
+                </a>
+              {{ else }}
+                <img src="{{ $imageURL }}" alt="" loading="lazy">
+              {{ end }}
+            </div>
+          </figure>
+        {{ end }}
+        <div class="software-copy">
+          <h2>{{ .title }}</h2>
+          {{ with default .languate .language }}<p class="citation">{{ . | humanize }}</p>{{ end }}
+          <p>{{ .description }}</p>
+          <p class="byline">{{ .authors | markdownify }}<br>{{ .journal }}{{ with .year }} · {{ . }}{{ end }}</p>
+          {{ if .image_credit }}
+            <p class="figure-attribution"><a href="{{ $paperURL }}">{{ .image_credit }}</a>{{ with .image_license }} · <a href="{{ .url }}">{{ .label }}</a>{{ end }}</p>
+          {{ end }}
+          <div class="page-links">
+            {{ with .link.program }}<a href="{{ strings.TrimSpace . }}" aria-label="Source code for {{ $tool }}">Source code</a>{{ end }}
+            {{ with .link.paper }}<a href="{{ . }}" aria-label="{{ $paperLabel }} for {{ $tool }}">{{ $paperLabel }}</a>{{ end }}
+          </div>
+        </div>
+      </article>
+    {{ end }}
+  </div>
+{{ end }}

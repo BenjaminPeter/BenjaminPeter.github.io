@@ -1,0 +1,13 @@
+{
+  "build_dir": "build-100k",
+  "reuse_banks": false,
+  "simulation_overrides": {
+    "main": {"reference_per_model": 100000},
+    "s10": {"reference_sizes": [500, 10000, 100000]}
+  },
+  "reference_extension": {
+    "seed": 2010100,
+    "batch_size": 2500,
+    "workers_per_batch": 4
+  }
+}

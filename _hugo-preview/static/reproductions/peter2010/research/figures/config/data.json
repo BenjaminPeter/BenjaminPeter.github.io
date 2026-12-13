@@ -1,0 +1,14 @@
+{
+  "paper": "references/peter-wegmann-excoffier-2010.pdf",
+  "genotypes": "references/becquet-2007-genotypes.txt",
+  "marker_table": "references/becquet-2007-marker-table.pdf",
+  "source_directories": ["references", "original_supplement"],
+  "samples": {
+    "east_6": {"population": "eastern", "figure": "S5", "ids": [17, 18, 19, 20, 21, 22]},
+    "west_49": {"population": "western", "figure": "S6", "ids": [24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 66, 67, 69, 70, 71, 72, 73, 74, 75]}
+  },
+  "published_coverage": {
+    "PSC": {"tau": {"0.5": 65.2, "0.9": 92.1, "0.95": 95.2}, "theta": {"0.5": 56.4, "0.9": 90.7, "0.95": 94.8}, "a": {"0.5": 49.4, "0.9": 92.6, "0.95": 96.6}},
+    "RFI": {"Nm": {"0.5": 41.2, "0.9": 84.5, "0.95": 90.6}, "T": {"0.5": 41.0, "0.9": 83.3, "0.95": 89.9}, "S": {"0.5": 49.3, "0.9": 84.9, "0.95": 89.2}}
+  }
+}

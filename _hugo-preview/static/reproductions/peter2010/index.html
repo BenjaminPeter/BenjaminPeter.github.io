@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An annotated reading and reproduction of Peter, Wegmann &amp; Excoffier (2010).">
+<title>Peter et al. 2010 · Paper and figures</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="site-header.css">
+<link rel="stylesheet" href="annotated-paper/styles.css">
+<script defer src="assets/content.js"></script>
+<script defer src="assets/plots-data.js"></script>
+<script defer src="assets/plotly.min.js"></script>
+<script defer src="plots.js"></script>
+<script defer src="overview-data.js"></script>
+<script defer src="run-data.js"></script>
+<script defer src="background-data.js"></script>
+<script defer src="background.js"></script>
+<script defer src="legends-data.js"></script>
+<script defer src="tables-data.js"></script>
+<script defer src="tables.js"></script>
+<script defer src="annotated-paper/paper.js"></script>
+<script defer src="annotated-paper/original.js"></script>
+<script defer src="annotated-paper/reader.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" id="skip-workspace" href="#paper-overview">Skip to content</a>
+<header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="https://bpeter.org/" data-lab-page="">Peter Lab <span>UCLA</span></a>
+      <nav aria-label="Main navigation">
+            <a href="https://bpeter.org/" data-lab-page="">Home</a>
+            <a href="https://bpeter.org/people/" data-lab-page="people/">Team</a>
+            <a href="https://bpeter.org/publications/" data-lab-page="publications/">Publications</a>
+            <a href="https://bpeter.org/software/" data-lab-page="software/">Software</a>
+            <a href="https://bpeter.org/ai-teaching/" data-lab-page="ai-teaching/">AI Teaching</a>
+            <details class="nav-dropdown">
+              <summary>Annotated Papers</summary>
+              <ul>
+                <li><a href="https://bpeter.org/reproductions/" data-lab-page="reproductions/">All annotated papers</a></li>
+                  <li><a href="https://bpeter.org/reproductions/peter2010/" data-lab-page="reproductions/peter2010/" aria-current="page">Peter et al. 2010</a></li>
+                  <li><a href="https://bpeter.org/reproductions/fstats-peter2016/" data-lab-page="reproductions/fstats-peter2016/">Peter 2016</a></li>
+                  <li><a href="https://bpeter.org/reproductions/peter2019/" data-lab-page="reproductions/peter2019/">Peter et al. 2019</a></li>
+                  <li><a href="https://bpeter.org/reproductions/iasi2021/" data-lab-page="reproductions/iasi2021/">Iasi et al. 2021</a></li>
+              </ul>
+            </details>
+            <a href="https://bpeter.org/news/" data-lab-page="news/">News</a>
+            <a href="https://bpeter.org/join/" data-lab-page="join/" class="nav-join">Join the Lab</a>
+      </nav>
+    </div>
+  </header>
+<div id="paper-attention" class="paper-attention" hidden>
+  <div class="altmetric-embed" data-badge-type="donut" data-altmetric-id="240157"></div>
+  <a href="https://www.altmetric.com/details/240157" target="_blank" rel="noopener">Online attention on Altmetric</a>
+</div>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="study">Molecular Ecology · 2010 · 19, 4648–4660</p>
+    <h1>Distinguishing between population bottleneck and population subdivision by a Bayesian model choice procedure</h1>
+    <p class="study-authors">Benjamin M. Peter, Daniel Wegmann and Laurent Excoffier</p>
+    <p id="simulation-summary"></p>
+    <div class="paper-links">
+      <a href="research/references/peter-wegmann-excoffier-2010.pdf" target="_blank" rel="noopener">Original paper (PDF)</a>
+      <a href="#paper/build">How this was built</a>
+    </div>
+  </div>
+</header>
+<div class="study-navigation">
+  <nav aria-label="Study views">
+    <a id="paper-tab" href="#paper" aria-current="page">Overview</a>
+    <a id="annotated-tab" href="#article">Paper</a>
+    <a id="figures-tab" href="#1/explore">Figures</a>
+    <a id="tables-tab" href="#tables">Tables</a>
+    <a id="background-tab" href="#background">Background &amp; references</a>
+  </nav>
+</div>
+<main id="annotated-main" aria-label="Annotated paper" tabindex="-1" hidden>
+    <div class="reader-grid">
+      <nav class="contents" aria-label="Paper contents">
+        <h2>Contents</h2>
+        <ul id="sections"></ul>
+      </nav>
+      <div class="reading">
+        <div class="reading-modes" role="group" aria-label="Reading view">
+          <button id="original-mode" type="button" aria-pressed="true" aria-controls="original-passages">Original text</button>
+          <button id="outline-mode" type="button" aria-pressed="false" aria-controls="passages">Claim outline</button>
+        </div>
+        <div class="search" id="outline-search" hidden>
+          <label for="claim-search">Find a claim</label>
+          <input id="claim-search" type="search" placeholder="Try “migration” or “coverage”" autocomplete="off">
+          <div id="search-status" role="status"></div>
+        </div>
+        <article id="original-passages" aria-label="Original paper text"></article>
+        <article id="passages" aria-label="Claim outline" hidden></article>
+        <footer id="references"></footer>
+      </div>
+      <div id="inspector-column">
+        <aside id="inspector" aria-labelledby="trace-heading">
+          <div class="trace-header">
+            <div class="trace-kicker">
+              <span id="claim-kind"></span>
+              <button id="close-trace" type="button">Close details</button>
+            </div>
+            <h2 id="trace-heading" tabindex="-1"></h2>
+            <div id="claim-source"></div>
+            <nav id="claim-figures" aria-label="Compare figures for this claim" hidden></nav>
+          </div>
+          <div class="trace-tabs" role="group" aria-label="Claim details view">
+            <button id="motivation-tab" type="button" aria-pressed="true" aria-controls="motivation-panel">Motivation</button>
+            <button id="assumptions-tab" type="button" aria-pressed="false" aria-controls="assumptions-panel">Assumptions <span></span></button>
+            <button id="evidence-tab" type="button" aria-pressed="false" aria-controls="evidence-panel">Evidence <span></span></button>
+            <button id="connections-tab" type="button" aria-pressed="false" aria-controls="connections-panel">Connections <span></span></button>
+          </div>
+          <section class="trace-panel" id="motivation-panel" aria-label="Claim motivation">
+            <div class="motivation-copy">
+              <p id="claim-motivation"></p>
+              <p class="evidence-meta">Editorial paraphrase</p>
+            </div>
+          </section>
+          <section class="trace-panel" id="assumptions-panel" aria-label="Claim assumptions" hidden>
+            <div id="assumptions-list"></div>
+            <details class="note-form">
+              <summary>Add a reader assumption</summary>
+              <form id="note-form">
+                <p>Reader assumptions are saved in this browser for this claim.</p>
+                <label for="note-statement">Assumption</label>
+                <input id="note-statement" name="statement" maxlength="200" required>
+                <label for="note-relevance">Why it matters</label>
+                <textarea id="note-relevance" name="relevance" maxlength="1000" rows="3" required></textarea>
+                <button type="submit">Save assumption</button>
+              </form>
+            </details>
+            <p id="note-status" role="status"></p>
+          </section>
+          <section class="trace-panel" id="evidence-panel" aria-label="Claim evidence" hidden></section>
+          <section class="trace-panel" id="connections-panel" aria-label="Connections to other claims" hidden></section>
+        </aside>
+      </div>
+    </div>
+  <noscript><p>Enable JavaScript to read the annotations or open the original paper above.</p></noscript>
+</main>
+<div class="workspace" id="paper-workspace">
+  <aside class="sidebar overview-sidebar">
+    <div class="sidebar-title"><h2>In this paper</h2></div>
+    <nav id="topic-index" aria-label="Paper overview pages"></nav>
+  </aside>
+  <main id="paper-overview" aria-labelledby="overview-title" tabindex="-1">
+    <header class="overview-intro">
+      <h2 id="overview-title">Paper overview</h2>
+    </header>
+    <article id="topic"></article>
+    <template id="build-overview">
+      <section class="build-notes" aria-labelledby="build-title">
+        <h3 id="build-title">How this was built</h3>
+        <p><strong>November 29, 2026 verification.</strong> Refit the analysis from the archived one-million-reference simulation banks and regenerated the main, supplementary, and chimpanzee results. The regenerated numerical tables match the companion’s results. The reference simulations were reused. <a href="research/README.md">Reproduction record</a>.</p>
+        <p>The companion puts the published paper, an independently rerun analysis, and editorial annotations in one place. Each has a different source.</p>
+        <ol class="build-steps">
+          <li>
+            <h4>Recover the published material</h4>
+            <p>The journal PDF supplies the main prose and figures. The supplemental files supply the additional figures and tables. The chimpanzee analysis starts from the genotypes and marker metadata published by Becquet and colleagues.</p>
+            <div class="evidence-links"><a href="research/references/peter-wegmann-excoffier-2010.pdf">Published paper</a><a href="research/original_supplement/mec_4783_sm_supplementarymaterial.doc">Published supplement</a><a href="#background/data">Data sources</a></div>
+          </li>
+          <li>
+            <h4>Rerun the analyses in Python</h4>
+            <p>The reconstruction simulates microsatellites, calculates genetic summaries, and applies approximate Bayesian computation for the size-change and island models. Separate scripts reproduce the main experiments, the supplement, and the chimpanzee analysis.</p>
+            <p id="bank-provenance" hidden>The workflow ZIP includes the archived seed banks, simulation settings, and code for extending them. Regenerating the enlarged banks is a separate computation. A completed project run saves the full banks under its results directory.</p>
+            <div class="evidence-links"><a href="research/reproduce.py">Main analysis</a><a href="research/supplement.py">Supplement analysis</a><a href="research/chimpanzees.py">Chimpanzee analysis</a><a href="research/figures/run.json">Run settings</a></div>
+          </li>
+          <li>
+            <h4>Compare each result with the original</h4>
+            <p>The comparison places the two figure images side by side. Interactive plots read the reproduced data. Each figure’s methods view records the commands, inputs, and discrepancies. The validation sets in the reproduction are smaller than in the paper. The recovered chimpanzee sample and marker counts also differ.</p>
+            <div class="evidence-links"><a href="#2">See Figure 2</a><a href="#2/explore">Explore the data</a><a href="#2/methods">Read the methods</a><a href="research/README.md">Reproduction details and limits</a></div>
+          </li>
+          <li>
+            <h4>Annotate the paper</h4>
+            <p>The reader preserves the main prose from the PDF. The claim outline and annotations were developed with AI assistance. Claim records point to source passages, evidence, methods, assumptions, and related claims. Shared figure IDs create the links between the reader and the comparison. Motivations are editorial paraphrases in the authors’ voice.</p>
+            <div class="evidence-links"><a href="#article">Read the annotated paper</a><a href="annotated-paper/paper.js">Claim and evidence records</a><a href="annotated-paper/reader.js">Reader source</a></div>
+          </li>
+          <li>
+            <h4>Assemble the companion for Hugo</h4>
+            <p>The asset preparation script extracts the published figure images, collects the reproduced outputs, and packages the analysis inputs and code. Hugo serves the result under Paper Reproductions. The site uses relative links so the same files can be opened locally.</p>
+            <div class="evidence-links"><a href="research/prepare_assets.py">Asset preparation source</a><a href="./workflow.zip" download>Download the analysis workflow (ZIP)</a></div>
+          </li>
+        </ol>
+      </section>
+    </template>
+  </main>
+</div>
+<div class="workspace" id="tables-workspace" hidden>
+  <aside class="sidebar overview-sidebar">
+    <div class="sidebar-title"><h2>Table index</h2></div>
+    <nav id="tables-index" aria-label="Tables in the paper and companion"></nav>
+  </aside>
+  <main id="tables-main" tabindex="-1" aria-labelledby="tables-title">
+    <h2 id="tables-title" class="background-title">Tables</h2>
+    <article id="table-detail"></article>
+  </main>
+</div>
+<div class="workspace" id="background-workspace" hidden>
+  <aside class="sidebar overview-sidebar">
+    <div class="sidebar-title"><h2>Reading guide</h2></div>
+    <nav id="background-index" aria-label="Background topics"></nav>
+  </aside>
+  <main id="background-main" tabindex="-1" aria-label="Background and concepts"></main>
+</div>
+<div class="workspace" id="figure-workspace" hidden>
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-title"><h2>Figure index</h2><span>16 figures</span></div>
+      <label class="sr-only" for="figure-search">Filter figures</label>
+      <input id="figure-search" type="search" placeholder="Filter figures…" autocomplete="off">
+    </div>
+    <nav id="figure-index" aria-label="Figures"></nav>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div class="figure-top">
+      <div class="figure-kicker"><strong id="figure-number"></strong><span id="figure-kind"></span></div>
+      <div class="paging">
+        <button id="previous" aria-label="Previous figure" title="Previous figure">‹</button>
+        <button id="next" aria-label="Next figure" title="Next figure">›</button>
+      </div>
+      <h2 id="figure-title"></h2>
+      <p id="figure-summary"></p>
+      <p id="return-to-claim" hidden></p>
+      <details id="figure-claims" hidden>
+        <summary id="figure-claims-heading">Linked claims</summary>
+        <ul id="figure-claims-list"></ul>
+      </details>
+      <nav id="related-topics" aria-label="Related points in the paper"></nav>
+    </div>
+    <div class="sections" aria-label="Figure views">
+      <button class="section" data-section="compare" aria-pressed="true">Compare figures</button>
+      <button class="section" data-section="explore" aria-pressed="false">Interactive plot</button>
+      <button class="section" data-section="methods" aria-pressed="false">How it was made</button>
+    </div>
+    <section id="compare" aria-label="Compare figures">
+      <div class="comparison-tools">
+        <span>Published and reproduced artwork</span>
+        <div class="segment" aria-label="Comparison layout">
+          <button id="side" aria-pressed="true">Side by side</button>
+          <button id="stack" aria-pressed="false">Stacked</button>
+        </div>
+      </div>
+      <div class="comparison" id="comparison">
+        <article class="plate">
+          <header><div><span class="marker published"></span><h3>Published</h3></div><a id="original-pdf" target="_blank" rel="noopener">Open PDF</a></header>
+          <figure class="figure-plate">
+            <div class="figure-image"><img id="original-image" alt=""></div>
+            <figcaption id="original-legend">
+              <strong>Published legend</strong>
+              <p id="original-legend-text"></p>
+              <p id="original-legend-note" class="legend-note" hidden></p>
+            </figcaption>
+          </figure>
+          <footer><span id="original-source"></span></footer>
+        </article>
+        <article class="plate">
+          <header><div><span class="marker replicate"></span><h3>Reproduction</h3></div><a id="replica-pdf" target="_blank" rel="noopener">Open PDF</a></header>
+          <figure class="figure-plate">
+            <div class="figure-image"><img id="replica-image" alt=""></div>
+            <figcaption id="replica-legend">
+              <strong>Reproduction legend</strong>
+              <p id="replica-legend-text"></p>
+            </figcaption>
+          </figure>
+          <footer><span>Python reproduction</span></footer>
+        </article>
+      </div>
+      <aside class="note"><div><h3>What changed</h3><p id="difference"></p></div><button id="details-link">View methods</button></aside>
+    </section>
+    <section id="explore" aria-label="Interactive replicate plot" hidden>
+      <div class="plot-intro"><h3>Explore the reproduced data</h3><p id="plot-description"></p></div>
+      <div class="plot-controls" id="plot-controls"></div>
+      <div class="plot-frame" id="plot-frame"><div id="chart" aria-label="Interactive plot of reproduced figure"></div></div>
+    </section>
+    <section id="methods" aria-label="Reproduction methods" hidden>
+      <div class="method-panel">
+        <h3>Published setup</h3><p id="published-method"></p>
+        <h3>Reproduction method</h3><p id="method-text"></p>
+        <h3>Inputs and outputs</h3><div class="resources" id="resources"></div>
+        <h3>Run locally</h3>
+        <p>Extract <a href="workflow.zip" download>the Snakemake workflow</a>, install the dependencies listed in its README, then run this command from the extracted folder to regenerate this analysis.</p>
+        <div class="code-block"><button id="copy-command">Copy command</button><pre><code id="command"></code></pre></div>
+        <h3>Source code</h3>
+        <div id="source-sections"></div>
+        <p id="copy-status" class="sr-only" role="status"></p>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="site-footer"><span>Peter, Wegmann &amp; Excoffier (2010)</span><a href="research/figures/recreated-figures.pdf">All recreated figures (PDF)</a><a href="research/README.md">Reproduction notes</a><a href="./workflow.zip" download>Download workflow (ZIP)</a></footer>
+</body>
+</html>

@@ -1,0 +1,128 @@
+{
+  "build_dir": "build",
+  "published_figures": "figures",
+  "reuse_banks": true,
+  "workers_per_bank": 8,
+  "data_config": "config/data.json",
+  "simulation_config": "config/simulation.json",
+  "companion_source": "figure-compare",
+  "reader_source": "hypertext-paper",
+  "stages": {
+    "main": {
+      "script": "reproduce.py",
+      "subdirectory": "",
+      "banks": [
+        "simulation-bank.npz"
+      ],
+      "outputs": [
+        "figure-1.pdf",
+        "figure-1.png",
+        "figure-2.pdf",
+        "figure-2.png",
+        "figure-3.pdf",
+        "figure-3.png",
+        "figure-4.pdf",
+        "figure-4.png",
+        "figure-5.pdf",
+        "figure-5.png",
+        "figure-S4.pdf",
+        "figure-S4.png",
+        "figure-S11.pdf",
+        "figure-S11.png",
+        "run.json",
+        "figure-2-expansion.csv",
+        "figure-3-model-probabilities.csv",
+        "figure-4-assignments.csv",
+        "figure-5-calibration.csv",
+        "figure-S4-assignments.csv",
+        "figure-S11-fis-comparison.csv"
+      ]
+    },
+    "supplement": {
+      "script": "supplement.py",
+      "subdirectory": "supplement",
+      "banks": [
+        "supplement-simulation-bank.npz"
+      ],
+      "outputs": [
+        "figure-S1.pdf",
+        "figure-S1.png",
+        "figure-S2.pdf",
+        "figure-S2.png",
+        "figure-S3.pdf",
+        "figure-S3.png",
+        "figure-S4.pdf",
+        "figure-S4.png",
+        "figure-S7.pdf",
+        "figure-S7.png",
+        "figure-S8.pdf",
+        "figure-S8.png",
+        "figure-S9.pdf",
+        "figure-S9.png",
+        "figure-S11.pdf",
+        "figure-S11.png",
+        "figure-S1-modes.csv",
+        "figure-S2-modes.csv",
+        "figure-S3-coverage-bins.csv",
+        "figure-S4-assignments.csv",
+        "figure-S7-classification.csv",
+        "figure-S8-classification.csv",
+        "figure-S9-probabilities.csv",
+        "figure-S11-probabilities.csv",
+        "table-S1-coverage.csv"
+      ]
+    },
+    "s10": {
+      "script": "supplement.py",
+      "subdirectory": "supplement",
+      "banks": [
+        "figure-S10-reference-bank.npz"
+      ],
+      "outputs": [
+        "figure-S10.pdf",
+        "figure-S10.png",
+        "figure-S10-probabilities.csv"
+      ]
+    },
+    "chimpanzees": {
+      "script": "chimpanzees.py",
+      "subdirectory": "chimpanzees",
+      "banks": [
+        "east_6-simulations.npz",
+        "west_49-simulations.npz"
+      ],
+      "outputs": [
+        "figure-S5.pdf",
+        "figure-S5.png",
+        "figure-S6.pdf",
+        "figure-S6.png",
+        "east_6-loci.csv",
+        "west_49-loci.csv",
+        "observed.csv",
+        "model-probabilities.csv"
+      ]
+    }
+  },
+  "archive_config_sha256": {
+    "data": "291616d672bde6f707b3a3ffcfeb4b2ddece099193e269aacebb97e072dae7b3",
+    "simulation": "8f80ee48cd594496d833db424b3b6100c2aaa4e1819a8fb875ca1b8c9d16fc6d"
+  },
+  "figure_order": [
+    "figure-1.pdf",
+    "figure-2.pdf",
+    "figure-3.pdf",
+    "figure-4.pdf",
+    "figure-5.pdf",
+    "supplement/figure-S1.pdf",
+    "supplement/figure-S2.pdf",
+    "supplement/figure-S3.pdf",
+    "supplement/figure-S4.pdf",
+    "chimpanzees/figure-S5.pdf",
+    "chimpanzees/figure-S6.pdf",
+    "supplement/figure-S7.pdf",
+    "supplement/figure-S8.pdf",
+    "supplement/figure-S9.pdf",
+    "supplement/figure-S10.pdf",
+    "supplement/figure-S11.pdf"
+  ]
+}

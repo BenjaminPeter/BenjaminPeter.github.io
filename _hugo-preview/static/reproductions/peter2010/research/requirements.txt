@@ -1,0 +1,8 @@
+msprime==1.4.5
+tskit==1.0.2
+numpy==2.0.2
+scipy==1.15.1
+numba==0.60.0
+matplotlib==3.10.8
+snakemake==8.28.0
+Pillow==12.2.0

@@ -1,0 +1,9 @@
+panel,feature,edges,median_log10_weight,fraction_below_global_geomean
+AEA,Sahara,36,0.30649074059195347,0.1111111111111111
+AEA,Mediterranean,30,-0.056472443048536936,0.5333333333333333
+AEA,Himalayas,26,-0.034622125603478215,0.5
+AEA-coarse,Sahara,18,0.4382857721363522,0.1111111111111111
+AEA-coarse,Mediterranean,16,0.19580414387554929,0.375
+AEA-coarse,Himalayas,14,-0.2748188010368136,0.6428571428571429
+AFR,Eastern African comparison transect,14,-0.048640663139185414,0.5
+AFR-exclusions,Eastern African comparison transect,14,0.031435941001934586,0.5

@@ -1,0 +1,23 @@
+/* Equation view using the Peter 2010 layout and typography. */
+.equation-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,15rem);gap:1.5rem;align-items:start}
+.equation-intro{max-width:65ch;color:var(--muted)}
+#equation-index{display:grid;margin-top:.7rem;max-height:65vh;overflow:auto}
+#equation-detail h3,.equation-symbols h3{font-family:var(--serif);color:var(--ink);margin:.15rem 0 .55rem}
+#equation-detail h4{margin:1.15rem 0 .35rem}
+.equation-number{font-size:.78rem;font-weight:650;color:var(--accent);margin:0}
+.equation-formula{background:var(--soft);border:1px solid var(--line);border-radius:.25rem;padding:.75rem;overflow:auto}
+.equation-formula math{font-family:math;font-size:1.2rem;width:max-content;margin-inline:auto}
+.equation-note,.equation-basis{border-left:3px solid var(--accent);padding:.45rem .65rem;background:var(--soft)}
+.equation-erratum{margin-top:1.15rem;border-left:3px solid #a35636;padding:.6rem .85rem;background:#faf5f0}
+.equation-erratum h4,.equation-erratum h5{margin:0 0 .35rem!important}
+.equation-erratum-kind{color:var(--muted);font-size:.87rem;margin:0 0 .5rem}
+.equation-erratum .equation-formula{background:#fff;margin:0 0 .65rem}
+.equation-links{padding-left:1.2rem}
+.equation-symbols{border:1px solid var(--line);border-radius:.35rem;padding:.65rem .8rem}
+.equation-symbols dl{margin:.2rem 0}
+.equation-symbols dl div{padding:.4rem .2rem;border-top:1px solid var(--line);scroll-margin-top:1rem}
+.equation-symbols dt{color:var(--accent-dark);font:600 1.05rem var(--serif)}
+.equation-symbols dd{margin:.1rem 0 0;font-size:.82rem;color:var(--muted)}
+.reader-edition{color:var(--muted);font-size:.88rem;max-width:64ch}
+@media(max-width:900px){.equation-layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){#equation-index{max-height:12rem}.equation-layout{gap:1rem}}

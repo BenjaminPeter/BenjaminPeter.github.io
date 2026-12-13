@@ -1,0 +1,24 @@
+PAPER AND FIGURES
+Peter, Wegmann & Excoffier (2010)
+
+1. Extract the entire ZIP into one folder.
+2. Open index.html in a web browser.
+
+The app works offline from the extracted folder. It includes Plotly, the published
+figure artwork, the reproduced PDFs, plot data, and the analysis source. Use
+“How it was made” on a figure for its commands and inputs.
+
+Use “Paper” to read the article with claim annotations. Each figure’s
+“Linked claims” list leads to the specific claims that cite it. From a claim,
+“Compare Figure” opens the matching published and reproduced artwork.
+
+To serve it over localhost instead, open a terminal in this folder and run
+
+    python -m http.server 8000 --bind 127.0.0.1
+
+Then open http://127.0.0.1:8000 in the browser.
+
+Python is only needed to run the server or regenerate the research outputs.
+For analysis setup, see research/README.md or extract workflow.zip. The
+companion identifies the run it displays. The workflow archive includes the
+archived seed banks and settings for regenerating the reference extensions.
